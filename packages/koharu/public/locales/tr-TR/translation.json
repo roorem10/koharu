@@ -61,7 +61,40 @@
   },
   "errors": {
     "actionFailed": "İşlem tamamlanamadı",
+    "copy": "Ayrıntıları kopyala",
+    "details": "Ayrıntılar",
     "fatalTitle": "Koharu devam edemedi",
+    "kind": {
+      "answer": {
+        "fix": "Yeniden çalıştırın veya Ayarlar’dan başka bir model seçin.",
+        "title": "Modelin yanıtı kullanılamadı"
+      },
+      "disk": {
+        "fix": "Biraz yer açıp yeniden deneyin.",
+        "title": "Disk dolu"
+      },
+      "file": {
+        "fix": "Bir görsel, görsel arşivi veya PDF kullanın.",
+        "title": "Koharu bu dosyayı açamıyor"
+      },
+      "memory": {
+        "fix": "GPU kullanan diğer uygulamaları kapatın veya Ayarlar’dan daha küçük bir model seçin.",
+        "title": "Bu model için yeterli bellek yok"
+      },
+      "network": {
+        "fix": "İnternet bağlantınızı veya proxy’nizi kontrol edip yeniden deneyin.",
+        "title": "Sunucuya ulaşılamadı"
+      },
+      "permission": {
+        "fix": "Dosyanın başka bir uygulamada açık olmadığını ve klasörüne yazabildiğinizi kontrol edin.",
+        "title": "Koharu’nun bu dosyayı kullanma izni yok"
+      },
+      "sign_in": {
+        "fix": "Ayarlar’da bu sağlayıcı için oturum açın veya bir API anahtarı girin.",
+        "title": "Oturum açma veya API anahtarı gerekli"
+      }
+    },
+    "troubleshooting": "Sorun giderme",
     "tryAgain": "Tekrar dene",
     "unknown": "Yerel uygulama bilinmeyen bir hata döndürdü."
   },

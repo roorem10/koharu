@@ -5,6 +5,7 @@ import { persist } from 'zustand/middleware'
 
 import type {
   Bounds,
+  Failure,
   LayerId,
   Loading,
   PageId,
@@ -16,6 +17,8 @@ import type {
   Transfer,
   Typed,
 } from '@koharu/ipc/protocol'
+
+import type { Explained } from './failure'
 
 export type CanvasTool = Tool
 export const MIN_BRUSH_DIAMETER = 1
@@ -53,7 +56,7 @@ export interface Job {
   /** The stage started last, and its page. */
   stage: Stage | null
   page: PageId | null
-  error: string | null
+  error: Failure | null
   /** The pages a stage failed on. */
   failed: PageId[]
 }
@@ -95,6 +98,8 @@ interface KoharuStore {
   reading: boolean
   /** How far an extension's chapter loading into the open project went. */
   loading: Loading | null
+  /** The failure whose details show. */
+  failure: Explained | null
   selectPages: (pages: PageId[]) => void
   showPanel: (panel: Panel) => void
   setStoryHover: (layer: LayerId | null) => void
@@ -138,6 +143,7 @@ export const useKoharuStore = create<KoharuStore>()(
       galleryOpen: false,
       reading: false,
       loading: null,
+      failure: null,
       selectPages: (selectedPages) => set({ selectedPages: [...new Set(selectedPages)] }),
       showPanel: (panel) => set({ panel, storyHover: null }),
       setStoryHover: (storyHover) => set({ storyHover }),
@@ -193,7 +199,7 @@ export function receivePipeline(event: PipelineEvent): void {
 }
 
 /** `job` with a page a stage failed on, which shows once the run ends. */
-function failed(job: Job, { page, reason }: { page: PageId; reason: string }): Job {
+function failed(job: Job, { page, reason }: { page: PageId; reason: Failure }): Job {
   return { ...job, error: reason, failed: [...job.failed, page] }
 }
 

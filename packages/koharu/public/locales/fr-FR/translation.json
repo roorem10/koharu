@@ -61,7 +61,40 @@
   },
   "errors": {
     "actionFailed": "Impossible de terminer cette action",
+    "copy": "Copier les détails",
+    "details": "Détails",
     "fatalTitle": "Koharu ne peut pas continuer",
+    "kind": {
+      "answer": {
+        "fix": "Relancez-le, ou choisissez un autre modèle dans Paramètres.",
+        "title": "La réponse du modèle est inutilisable"
+      },
+      "disk": {
+        "fix": "Libérez de l’espace, puis réessayez.",
+        "title": "Le disque est plein"
+      },
+      "file": {
+        "fix": "Utilisez une image, une archive d’images ou un PDF.",
+        "title": "Koharu ne peut pas ouvrir ce fichier"
+      },
+      "memory": {
+        "fix": "Fermez les autres applications qui utilisent le GPU, ou choisissez un modèle plus petit dans Paramètres.",
+        "title": "Mémoire insuffisante pour ce modèle"
+      },
+      "network": {
+        "fix": "Vérifiez votre connexion internet ou votre proxy, puis réessayez.",
+        "title": "Impossible de joindre le serveur"
+      },
+      "permission": {
+        "fix": "Vérifiez que le fichier n’est pas ouvert dans une autre application et que vous pouvez écrire dans son dossier.",
+        "title": "Koharu n’est pas autorisé à utiliser ce fichier"
+      },
+      "sign_in": {
+        "fix": "Connectez-vous ou saisissez une clé API pour ce fournisseur dans Paramètres.",
+        "title": "Connexion ou clé API requise"
+      }
+    },
+    "troubleshooting": "Dépannage",
     "tryAgain": "Réessayer",
     "unknown": "L’application native a renvoyé une erreur inconnue."
   },

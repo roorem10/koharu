@@ -10,10 +10,17 @@ import { Choice } from '@/components/controls/Choice'
 import { Markdown } from '@/components/controls/Markdown'
 import { ModelPicker } from '@/components/controls/ModelPicker'
 import { useConversation, type Part, type Turn } from '@/lib/agent'
+import { explain, failureOf } from '@/lib/failure'
 import { modelName, REASONING } from '@/lib/models'
 import { send, useModels, usePreferences, useSavePreferences } from '@/lib/queries'
 import { useKoharuStore } from '@/lib/store'
-import { commands, type AgentConfig, type AgentEvent, type Event } from '@koharu/ipc/protocol'
+import {
+  commands,
+  type AgentConfig,
+  type AgentEvent,
+  type Event,
+  type Failure,
+} from '@koharu/ipc/protocol'
 import { Button } from '@koharu/ui/components/button'
 import {
   Collapsible,
@@ -282,7 +289,7 @@ export function AgentPanel() {
         ...turn,
         parts: settle(turn.parts),
         state: 'failed',
-        error: error instanceof Error ? error.message : t('agent.failed'),
+        error: failureOf(error, t),
       }))
       useConversation.setState({ running: null })
     }
@@ -415,11 +422,7 @@ function AssistantTurn({ turn }: { turn: Extract<Turn, { role: 'assistant' }> })
       {waiting && (
         <p className='animate-pulse text-[11px] text-muted-foreground'>{t('agent.working')}</p>
       )}
-      {turn.state === 'failed' && (
-        <p className='text-xs leading-5 text-destructive select-text'>
-          {turn.error || t('agent.failed')}
-        </p>
-      )}
+      {turn.state === 'failed' && <Failed error={turn.error} />}
       {turn.state === 'cancelled' && (
         <p className='text-[11px] text-muted-foreground'>{t('agent.cancelled')}</p>
       )}
@@ -450,5 +453,29 @@ function Fold({
       </CollapsibleTrigger>
       <CollapsibleContent className='pt-1 pl-4'>{children}</CollapsibleContent>
     </Collapsible>
+  )
+}
+
+/** Why a turn failed: what happened, what to do about it or else the desktop's message, and a way
+ * to its details. */
+function Failed({ error }: { error?: Failure }) {
+  const { t } = useTranslation()
+  if (!error) return <p className='text-xs leading-5 text-destructive'>{t('agent.failed')}</p>
+  const failure = explain(error, t('agent.failed'), t)
+  return (
+    <div className='text-xs leading-5'>
+      <p className='text-destructive'>{failure.title}</p>
+      <p className='line-clamp-3 break-words text-muted-foreground select-text'>
+        {failure.fix ?? failure.message}
+      </p>
+      <Button
+        size='xs'
+        variant='link'
+        className='h-auto p-0'
+        onClick={() => useKoharuStore.setState({ failure })}
+      >
+        {t('errors.details')}
+      </Button>
+    </div>
   )
 }

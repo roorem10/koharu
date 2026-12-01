@@ -9,6 +9,7 @@ use std::{
     time::Duration,
 };
 
+use koharu_runtime::Failure;
 use koharu_scene::PageId;
 use parking_lot::Mutex;
 use schemars::JsonSchema;
@@ -58,7 +59,7 @@ pub enum Event {
         run: RunId,
         page: PageId,
         stage: Stage,
-        reason: String,
+        reason: Failure,
     },
     Ended {
         run: RunId,
@@ -75,7 +76,7 @@ pub enum Outcome {
     Failed {
         page: PageId,
         stage: Stage,
-        reason: String,
+        reason: Failure,
     },
     Stopped,
 }
@@ -152,12 +153,12 @@ impl Events {
                     reason,
                     ..
                 } => {
-                    tracing::warn!("a page failed: {reason}");
+                    tracing::warn!("a page failed: {}", reason.message);
                     record.stages.remove(&(*page, *stage));
                 }
                 Event::Ended { outcome, .. } => {
                     if let Outcome::Failed { reason, .. } = outcome {
-                        tracing::warn!("a run failed: {reason}");
+                        tracing::warn!("a run failed: {}", reason.message);
                     }
                     record.ended.send_replace(true);
                     // A failed or stopped run leaves stages it never finished.

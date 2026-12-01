@@ -17,6 +17,7 @@ use koharu_llama::{
     mtmd::{MtmdContext, MtmdContextParams},
 };
 use koharu_llama_sys::GGML_LOG_LEVEL_WARN;
+use koharu_runtime::Kind;
 
 use super::Files;
 use crate::local::Size;
@@ -76,7 +77,8 @@ fn fit(files: &Files, size: Size) -> Result<(Pin<Box<LlamaModelParams>>, u32)> {
             GGML_LOG_LEVEL_WARN,
         )
     }
-    .with_context(|| format!("{} doesn't fit in free memory", files.model.display()))?;
+    .with_context(|| format!("{} doesn't fit in free memory", files.model.display()))
+    .map_err(|error| Kind::Memory.of(error))?;
     let context = fitted
         .n_ctx
         .min(size.sequences.saturating_mul(size.context))

@@ -57,7 +57,7 @@ impl Activity {
     pub(crate) fn finish<T>(&self, result: Result<T>) -> Result<T> {
         match &result {
             Ok(_) => self.send(State::Finished),
-            Err(error) => self.send(State::Failed(format!("{error:#}"))),
+            Err(error) => self.send(State::Failed(error.into())),
         }
         result
     }

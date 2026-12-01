@@ -15,6 +15,7 @@ mod processing;
 mod project;
 mod scene;
 
+use koharu_runtime::Failure;
 use serde::Serialize;
 use specta::{
     Type, Types,
@@ -23,14 +24,14 @@ use specta::{
 use tauri::ipc::{Invoke, InvokeResponseBody, IpcResponse};
 use tauri_runtime_cef::CefRuntime;
 
-/// A command's failure, as its message with its causes.
+/// A command's failure: its kind, and its message with its causes.
 #[derive(Debug, Serialize, Type)]
 #[serde(transparent)]
-pub struct Error(String);
+pub struct Error(Failure);
 
 impl<E: Into<anyhow::Error>> From<E> for Error {
     fn from(error: E) -> Self {
-        Self(format!("{:#}", error.into()))
+        Self(Failure::from(&error.into()))
     }
 }
 

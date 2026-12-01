@@ -1,6 +1,7 @@
 //! Gets Koharu ready to run models on this machine's GPU.
 
 mod device;
+mod failure;
 mod hardware;
 mod huggingface;
 mod packages;
@@ -18,6 +19,7 @@ use anyhow::Context;
 use tokio::sync::OnceCell;
 
 pub use device::{Backend, Device, Memory};
+pub use failure::{Failure, Kind};
 pub use huggingface::Repository;
 pub use transfer::{State, Transfer, transfers};
 pub use turn::{Library, Turn};

@@ -6,14 +6,14 @@ describe('editor state', () => {
   it('retains failed downloads until they are dismissed', () => {
     useKoharuStore.setState({ downloads: {} })
     receiveDownload({
-      state: { Failed: 'network unavailable' },
+      state: { Failed: { kind: 'network', message: 'network unavailable' } },
       id: 9,
       name: 'weights.bin',
       completed: 0,
       total: 0,
     })
     expect(useKoharuStore.getState().downloads[9]).toMatchObject({
-      state: { Failed: 'network unavailable' },
+      state: { Failed: { kind: 'network', message: 'network unavailable' } },
       name: 'weights.bin',
     })
 

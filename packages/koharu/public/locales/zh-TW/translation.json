@@ -61,7 +61,40 @@
   },
   "errors": {
     "actionFailed": "無法完成該操作",
+    "copy": "複製詳細資訊",
+    "details": "詳細資訊",
     "fatalTitle": "Koharu 無法繼續執行",
+    "kind": {
+      "answer": {
+        "fix": "請重新執行，或在設定中選擇其他模型。",
+        "title": "模型的回答無法使用"
+      },
+      "disk": {
+        "fix": "請釋出一些空間，然後再試一次。",
+        "title": "磁碟已滿"
+      },
+      "file": {
+        "fix": "請使用圖片、圖片壓縮檔或 PDF。",
+        "title": "Koharu 無法開啟此檔案"
+      },
+      "memory": {
+        "fix": "請關閉其他使用 GPU 的應用程式，或在設定中選擇較小的模型。",
+        "title": "記憶體不足，無法執行此模型"
+      },
+      "network": {
+        "fix": "請檢查網路連線或代理伺服器，然後再試一次。",
+        "title": "無法連線到伺服器"
+      },
+      "permission": {
+        "fix": "請確認該檔案未被其他應用程式開啟，且您可以寫入其所在資料夾。",
+        "title": "Koharu 無權使用此檔案"
+      },
+      "sign_in": {
+        "fix": "請在設定中登入此供應商或填寫 API 金鑰。",
+        "title": "需要登入或 API 金鑰"
+      }
+    },
+    "troubleshooting": "疑難排解",
     "tryAgain": "再試一次",
     "unknown": "原生應用程式傳回了未知錯誤。"
   },

@@ -9,7 +9,8 @@ pub(crate) mod openai_compatible;
 
 use std::{collections::BTreeMap, num::NonZeroU32};
 
-use anyhow::{Context, Result, bail, ensure};
+use anyhow::{Context, Result, anyhow, bail};
+use koharu_runtime::Kind;
 use rig_core::{
     catalog::{Catalog, ModelFacts, ModelSpec, ReasoningSupport},
     driver::{DynModel, Model, Transport},
@@ -154,10 +155,9 @@ pub(crate) fn connect(vendor: &str, id: &str) -> Result<DynModel<Completion>> {
             // Given a key, even an empty one, rig reads no environment
             // variable; an optional bearer then sends none.
             let key = key(vendor)?;
-            ensure!(
-                key.is_some() || !filed.requires_credential(),
-                "{vendor} has no API key"
-            );
+            if key.is_none() && filed.requires_credential() {
+                return Err(Kind::SignIn.of(anyhow!("{vendor} has no API key")));
+            }
             (key.unwrap_or_default(), Http::default())
         }
     };

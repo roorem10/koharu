@@ -27,7 +27,9 @@ import {
 } from '@koharu/ipc/protocol'
 import { toast } from '@koharu/ui/components/toast'
 
+import { explain, failureOf } from './failure'
 import i18n from './i18n'
+import { useKoharuStore } from './store'
 
 export const projectKey = ['project'] as const
 export const pageKey = ['page'] as const
@@ -61,15 +63,19 @@ declare module '@tanstack/react-query' {
   }
 }
 
-/** A failed command's toast: the desktop rejects with its error's message. */
+/** A failed command's toast: what the failure's kind says happened and what to do, or its message
+ * when the kind says nothing, and a way to its details either way. */
 function report(error: unknown): void {
-  const description =
-    error instanceof Error
-      ? error.message
-      : typeof error === 'string'
-        ? error
-        : i18n.t('errors.unknown')
-  toast.add({ type: 'error', title: i18n.t('errors.actionFailed'), description })
+  const failure = explain(failureOf(error, i18n.t), i18n.t('errors.actionFailed'), i18n.t)
+  toast.add({
+    type: 'error',
+    title: failure.title,
+    description: failure.fix ?? failure.message,
+    actionProps: {
+      children: i18n.t('errors.details'),
+      onClick: () => useKoharuStore.setState({ failure }),
+    },
+  })
 }
 
 /** Every command runs as a query or a mutation, whose failure shows here. Commands go to the

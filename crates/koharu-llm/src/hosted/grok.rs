@@ -8,10 +8,11 @@
 
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use anyhow::{Context as _, Result, bail};
+use anyhow::{Context as _, Result, anyhow, bail};
 use base64::{Engine as _, prelude::BASE64_URL_SAFE_NO_PAD};
 use futures::future::BoxFuture;
 use http::{HeaderMap, HeaderValue, header::AUTHORIZATION, request::Parts};
+use koharu_runtime::Kind;
 use oauth2::{
     AccessToken, ClientId, DeviceAuthorizationUrl, EndpointNotSet, EndpointSet, HttpClientError,
     HttpRequest, HttpResponse, RefreshToken, RevocationUrl, Scope,
@@ -132,7 +133,9 @@ async fn send(request: HttpRequest) -> Result<HttpResponse, HttpClientError<reqw
 }
 
 fn load() -> Result<Tokens> {
-    let record = koharu_config::secrets::get(PROVIDER_NAME)?.context("Grok isn't signed in")?;
+    let record = koharu_config::secrets::get(PROVIDER_NAME)?
+        .context("Grok isn't signed in")
+        .map_err(|error| Kind::SignIn.of(error))?;
     Ok(serde_json::from_str(record.expose_secret())?)
 }
 
@@ -205,7 +208,8 @@ async fn access_token() -> Result<String> {
     if tokens.expires_at <= now() + SKEW.as_secs() {
         let refresh_token = tokens
             .refresh_token
-            .context("Grok's sign-in has expired; sign in again")?;
+            .context("Grok's sign-in has expired; sign in again")
+            .map_err(|error| Kind::SignIn.of(error))?;
         let response = client()?
             .exchange_refresh_token(&RefreshToken::new(refresh_token.clone()))
             .request_async(&send)
@@ -268,7 +272,7 @@ fn spec(id: &str) -> Result<ModelSpec> {
 /// endpoint.
 pub(super) fn connect(id: &str, base_url: Option<String>) -> Result<DynModel<Completion>> {
     if koharu_config::secrets::get(PROVIDER_NAME)?.is_none() {
-        bail!("Grok isn't signed in");
+        return Err(Kind::SignIn.of(anyhow!("Grok isn't signed in")));
     }
     // The HTTP client puts the sign-in's token on each request.
     let mut model = OpenAIConfig::with_key(&xai::DIALECT, String::new())

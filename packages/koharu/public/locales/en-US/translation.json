@@ -61,7 +61,40 @@
   },
   "errors": {
     "actionFailed": "Could not complete that action",
+    "copy": "Copy details",
+    "details": "Details",
     "fatalTitle": "Koharu could not continue",
+    "kind": {
+      "answer": {
+        "fix": "Run it again, or choose another model in Settings.",
+        "title": "The model's answer couldn't be used"
+      },
+      "disk": {
+        "fix": "Free up some space, then try again.",
+        "title": "The disk is full"
+      },
+      "file": {
+        "fix": "Use an image, an archive of images, or a PDF.",
+        "title": "Koharu can't open this file"
+      },
+      "memory": {
+        "fix": "Close other apps that use the GPU, or choose a smaller model in Settings.",
+        "title": "Not enough memory for this model"
+      },
+      "network": {
+        "fix": "Check your internet connection or proxy, then try again.",
+        "title": "Couldn't reach the server"
+      },
+      "permission": {
+        "fix": "Check that the file isn't open in another app and that you can write to its folder.",
+        "title": "Koharu isn't allowed to use this file"
+      },
+      "sign_in": {
+        "fix": "Sign in or enter an API key for this provider in Settings.",
+        "title": "Sign-in or API key needed"
+      }
+    },
+    "troubleshooting": "Troubleshooting",
     "tryAgain": "Try again",
     "unknown": "The native application returned an unknown error."
   },

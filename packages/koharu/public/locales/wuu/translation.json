@@ -61,7 +61,40 @@
   },
   "errors": {
     "actionFailed": "迭个操作做弗好",
+    "copy": "拷贝详细信息",
+    "details": "详细",
     "fatalTitle": "Koharu 运行弗下去哉",
+    "kind": {
+      "answer": {
+        "fix": "再跑一趟，或者勒设置里换只模型。",
+        "title": "模型个回答用弗来"
+      },
+      "disk": {
+        "fix": "腾点空间出来，再试一趟。",
+        "title": "磁盘满哉"
+      },
+      "file": {
+        "fix": "请用图片、图片压缩包或者 PDF。",
+        "title": "Koharu 打弗开迭个文件"
+      },
+      "memory": {
+        "fix": "拿用 GPU 个别个应用关脱，或者勒设置里拣只小点个模型。",
+        "title": "内存弗够跑迭个模型"
+      },
+      "network": {
+        "fix": "检查网络连接或者代理，再试一趟。",
+        "title": "连弗上服务器"
+      },
+      "permission": {
+        "fix": "看看文件阿是拨别个应用开勒海，文件夹阿好写。",
+        "title": "Koharu 呒没权限用迭个文件"
+      },
+      "sign_in": {
+        "fix": "勒设置里登录迭个服务商，或者填 API 密钥。",
+        "title": "要登录或者 API 密钥"
+      }
+    },
+    "troubleshooting": "故障排查",
     "tryAgain": "再试一趟",
     "unknown": "原生应用返转来一个弗晓得个错误。"
   },

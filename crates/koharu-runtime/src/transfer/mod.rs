@@ -16,6 +16,8 @@ use tokio_stream::wrappers::BroadcastStream;
 pub(crate) use activity::Activity;
 pub(crate) use download::BACKOFF;
 
+use crate::Failure;
+
 /// The user agent every transfer sends.
 pub(crate) const USER_AGENT: &str = concat!("koharu/", env!("CARGO_PKG_VERSION"));
 
@@ -41,7 +43,7 @@ pub struct Transfer {
 pub enum State {
     Running,
     Finished,
-    Failed(String),
+    Failed(Failure),
 }
 
 /// Every transfer's states from now on; a receiver that falls behind skips

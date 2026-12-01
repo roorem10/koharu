@@ -61,7 +61,40 @@
   },
   "errors": {
     "actionFailed": "无法完成该操作",
+    "copy": "复制详情",
+    "details": "详情",
     "fatalTitle": "Koharu 无法继续运行",
+    "kind": {
+      "answer": {
+        "fix": "请重新运行，或在设置中选择其他模型。",
+        "title": "模型的回答无法使用"
+      },
+      "disk": {
+        "fix": "请释放一些空间，然后重试。",
+        "title": "磁盘已满"
+      },
+      "file": {
+        "fix": "请使用图片、图片压缩包或 PDF。",
+        "title": "Koharu 无法打开此文件"
+      },
+      "memory": {
+        "fix": "请关闭其他占用 GPU 的应用，或在设置中选择更小的模型。",
+        "title": "内存不足，无法运行此模型"
+      },
+      "network": {
+        "fix": "请检查网络连接或代理，然后重试。",
+        "title": "无法连接到服务器"
+      },
+      "permission": {
+        "fix": "请确认该文件未被其他应用打开，并且您可以写入其所在文件夹。",
+        "title": "Koharu 无权使用此文件"
+      },
+      "sign_in": {
+        "fix": "请在设置中登录此服务商或填写 API 密钥。",
+        "title": "需要登录或 API 密钥"
+      }
+    },
+    "troubleshooting": "故障排查",
     "tryAgain": "重试",
     "unknown": "原生应用返回了未知错误。"
   },

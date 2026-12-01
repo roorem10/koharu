@@ -188,7 +188,7 @@ function ToastList() {
         <ToastIcon type={toastItem.type} />
         <div className="flex min-w-0 flex-1 flex-col gap-1">
           <ToastTitle />
-          <ToastDescription />
+          <ToastDescription className="line-clamp-3 break-words" />
         </div>
         <ToastAction />
         <ToastClose />

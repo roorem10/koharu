@@ -142,7 +142,7 @@ async fn main() -> Result<()> {
                 println!("{elapsed:7.1}s page {} {stage} finished", number(page))
             }
             Event::Failed { page, reason, .. } => {
-                println!("{elapsed:7.1}s page {} {reason}", number(page))
+                println!("{elapsed:7.1}s page {} {}", number(page), reason.message)
             }
             Event::Ended {
                 run: ended,
@@ -150,7 +150,7 @@ async fn main() -> Result<()> {
             } if ended == run => {
                 println!("{elapsed:7.1}s ended: {outcome:?}");
                 if let Outcome::Failed { reason, .. } = outcome {
-                    bail!(reason);
+                    bail!(reason.message);
                 }
                 break;
             }
