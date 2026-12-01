@@ -1,6 +1,5 @@
 'use client'
 
-import { openUrl } from '@tauri-apps/plugin-opener'
 import { useTranslation } from 'react-i18next'
 
 import { useKoharuStore } from '@/lib/store'
@@ -13,8 +12,6 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@koharu/ui/components/dialog'
-
-const troubleshooting = 'https://koharu.rs/reference/troubleshooting'
 
 /** A failure in full: what a toast or a row said of it, over the desktop's own message, which a
  * report needs whole. */
@@ -39,12 +36,6 @@ export function FailureDialog() {
             {failure.message}
           </pre>
           <DialogFooter>
-            <Button
-              variant='outline'
-              onClick={() => void openUrl(troubleshooting).catch(() => undefined)}
-            >
-              {t('errors.troubleshooting')}
-            </Button>
             <Button
               onClick={() =>
                 void navigator.clipboard.writeText(failure.message).catch(() => undefined)
