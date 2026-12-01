@@ -114,19 +114,24 @@ async fn fetch_ranges(
         .map(|(start, end)| {
             let completed = Arc::clone(&completed);
             async move {
-                (|| fetch_range(client, url, destination, total, start, end))
-                    .retry(BACKOFF)
-                    .when(retryable)
-                    .notify(|error, delay| {
-                        tracing::warn!(start, end, ?delay, "retrying a range of {url}: {error:#}");
-                    })
-                    .await?;
-                let length = end - start + 1;
-                activity.progress(
-                    completed.fetch_add(length, Ordering::Relaxed) + length,
-                    total,
-                );
-                Ok::<(), anyhow::Error>(())
+                (|| {
+                    fetch_range(
+                        activity,
+                        &completed,
+                        client,
+                        url,
+                        destination,
+                        total,
+                        start,
+                        end,
+                    )
+                })
+                .retry(BACKOFF)
+                .when(retryable)
+                .notify(|error, delay| {
+                    tracing::warn!(start, end, ?delay, "retrying a range of {url}: {error:#}");
+                })
+                .await
             }
         })
         .buffer_unordered(connections())
@@ -134,7 +139,13 @@ async fn fetch_ranges(
         .await
 }
 
+/// Fetches one range, reporting the file's progress as its bytes arrive, so
+/// a slow transfer shows that it moves; a range that fails takes back what
+/// it reported, since it is fetched again from its start.
+#[allow(clippy::too_many_arguments)]
 async fn fetch_range(
+    activity: &Activity,
+    completed: &AtomicU64,
     client: &Client,
     url: &str,
     destination: &Path,
@@ -160,12 +171,27 @@ async fn fetch_range(
     let mut file = OpenOptions::new().write(true).open(destination).await?;
     file.seek(std::io::SeekFrom::Start(start)).await?;
     let mut file = BufWriter::with_capacity(WRITE_BUFFER_SIZE, file);
-    let received = write(response, &mut file, |_| {}).await?;
-    ensure!(
-        received == end - start + 1,
-        "a range ended after {received} bytes"
-    );
-    Ok(())
+    let mut reported = 0;
+    let received = write(response, &mut file, |written| {
+        let arrived = written - reported;
+        reported = written;
+        activity.progress(
+            completed.fetch_add(arrived, Ordering::Relaxed) + arrived,
+            total,
+        );
+    })
+    .await
+    .and_then(|received| {
+        ensure!(
+            received == end - start + 1,
+            "a range ended after {received} bytes"
+        );
+        Ok(())
+    });
+    if received.is_err() {
+        completed.fetch_sub(reported, Ordering::Relaxed);
+    }
+    received
 }
 
 /// Writes `response`'s body to `output`, passing the bytes written so far to

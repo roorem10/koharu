@@ -2,7 +2,7 @@
 
 import { useMutationState } from '@tanstack/react-query'
 import { CircleAlert, Download, LoaderCircle, Square, X } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { send, usePages } from '@/lib/queries'
@@ -10,11 +10,21 @@ import { useKoharuStore, type Job } from '@/lib/store'
 import { commands, type Transfer } from '@koharu/ipc/protocol'
 import { Button } from '@koharu/ui/components/button'
 import { Progress, ProgressLabel, ProgressValue } from '@koharu/ui/components/progress'
+import { cn } from '@koharu/ui/lib/utils'
+
+/** The bytes from which a download's row says how fast it goes: a model or a runtime package
+ * reaches them, and a font or a model's small files, done in a moment, don't. */
+const MEASURED = 32e6
+/** How long no bytes arrive before the row says it waits for the connection. */
+const STALLED = 3000
+/** How long the amount done and the time left each stay before the other takes its place. */
+const TURN = 6000
 
 export function ActivityCenter() {
   const { t } = useTranslation()
   const jobs = useKoharuStore((state) => state.jobs)
   const downloads = useKoharuStore((state) => state.downloads)
+  const dismissDownload = useKoharuStore((state) => state.dismissDownload)
   // A chapter's pages still coming; a failure stops it, and its toast says why.
   const loading = useKoharuStore((state) => state.loading)
   const chapter = loading && !loading.error && loading.loaded < loading.total ? loading : null
@@ -69,13 +79,13 @@ export function ActivityCenter() {
           total={chapter.total}
         />
       )}
-      {runningDownloads.length > 1 ? (
-        <DownloadGroup downloads={runningDownloads} />
-      ) : (
-        runningDownloads.map((download) => <DownloadItem key={download.id} download={download} />)
-      )}
+      {runningDownloads.length > 0 && <Downloads downloads={runningDownloads} />}
       {failedDownloads.map((download) => (
-        <DownloadItem key={download.id} download={download} />
+        <Failure
+          key={download.id}
+          message={failure(download) || t('activity.downloadFailed')}
+          onDismiss={() => dismissDownload(download.id)}
+        />
       ))}
       {visibleJobs.map((job) => (
         <JobItem key={job.id} job={job} />
@@ -84,18 +94,136 @@ export function ActivityCenter() {
   )
 }
 
-function DownloadGroup({ downloads }: { downloads: Transfer[] }) {
+/** The downloads under way, as one row, so what it measures carries on as files come and go. */
+function Downloads({ downloads }: { downloads: Transfer[] }) {
   const { t } = useTranslation()
   const total = downloads.reduce((sum, download) => sum + download.total, 0)
   const completed = downloads.reduce((sum, download) => sum + download.completed, 0)
+  const known = downloads.every((download) => download.total > 0)
   return (
     <ProgressRow
       icon={<Download className='mt-0.5 size-3.5 justify-self-center text-primary' />}
-      label={t('activity.downloadingFiles', { count: downloads.length })}
-      completed={downloads.every((download) => download.total > 0) ? completed : null}
+      label={
+        downloads.length > 1
+          ? t('activity.downloadingFiles', { count: downloads.length })
+          : downloads[0].name || t('activity.modelDownload')
+      }
+      completed={known ? completed : null}
       total={total}
+      footer={
+        Math.max(total, completed) >= MEASURED && (
+          <DownloadRate downloads={downloads} completed={completed} total={known ? total : 0} />
+        )
+      }
     />
   )
+}
+
+/** The line under a download's bar: on the right how fast it goes, and on the left how much is
+ * done and how long is left, taking turns. While no bytes arrive it says only that it waits, so a
+ * slow download doesn't look like a stuck one. `total` is 0 while the size isn't known. */
+function DownloadRate({
+  downloads,
+  completed,
+  total,
+}: {
+  downloads: Transfer[]
+  completed: number
+  total: number
+}) {
+  const { t, i18n } = useTranslation()
+  const latest = useRef(downloads)
+  useEffect(() => {
+    latest.current = downloads
+  })
+  // The speed stays at its last reading while nothing arrives, so the time left fades out whole.
+  const [rate, setRate] = useState({ speed: 0, stalled: false, turn: 0 })
+  useEffect(() => {
+    // Bytes are counted per download, since the row's own sum falls when one of them finishes.
+    const seen = new Map(latest.current.map((download) => [download.id, download.completed]))
+    const start = performance.now()
+    let received = 0
+    let arrived = start
+    // The last three seconds' readings, which the speed is averaged over.
+    let samples = [{ at: start, received }]
+    const timer = setInterval(() => {
+      const now = performance.now()
+      for (const download of latest.current) {
+        // A file that starts over is at fewer bytes than before, which isn't an arrival.
+        const gained = download.completed - (seen.get(download.id) ?? 0)
+        seen.set(download.id, download.completed)
+        if (gained > 0) {
+          received += gained
+          arrived = now
+        }
+      }
+      samples = [...samples.slice(-3), { at: now, received }]
+      const speed = ((received - samples[0].received) * 1000) / (now - samples[0].at)
+      setRate((rate) => ({
+        speed: speed > 0 ? speed : rate.speed,
+        stalled: now - arrived >= STALLED,
+        turn: Math.floor((now - start) / TURN) % 2,
+      }))
+    }, 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const left = total > completed && rate.speed > 0 ? (total - completed) / rate.speed : null
+  const shown = rate.stalled ? null : left !== null && rate.turn === 1 ? 'left' : 'amount'
+  const amount = bytes(completed, i18n.language)
+  // One side fades out before the other fades in.
+  const side = (visible: boolean) =>
+    cn(
+      'col-start-1 row-start-1 truncate transition-opacity duration-400 motion-reduce:transition-none',
+      visible ? 'opacity-100 delay-400' : 'opacity-0',
+    )
+  return (
+    <div className='mt-1.5 flex gap-2 text-[10px] text-muted-foreground tabular-nums'>
+      <div className='grid min-w-0'>
+        <span aria-hidden={shown !== 'amount'} className={side(shown === 'amount')}>
+          {total > 0
+            ? t('activity.downloaded', {
+                completed: amount,
+                total: bytes(total, i18n.language),
+              })
+            : amount}
+        </span>
+        <span aria-hidden={shown !== 'left'} className={side(shown === 'left')}>
+          {left !== null && t('activity.timeLeft', { time: duration(left, i18n.language) })}
+        </span>
+      </div>
+      <span className='ml-auto shrink-0'>
+        {rate.stalled
+          ? t('activity.waitingForConnection')
+          : rate.speed > 0 && bytes(rate.speed, i18n.language, '-per-second')}
+      </span>
+    </div>
+  )
+}
+
+/** Bytes as `locale` writes them, in the largest decimal unit they fill. */
+function bytes(count: number, locale: string, per = ''): string {
+  const [unit, scale] =
+    count >= 1e9 ? ['gigabyte', 1e9] : count >= 1e6 ? ['megabyte', 1e6] : ['kilobyte', 1e3]
+  const digits = scale === 1e3 ? 0 : 1
+  return new Intl.NumberFormat(locale, {
+    style: 'unit',
+    unit: unit + per,
+    unitDisplay: 'short',
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  }).format(count / scale)
+}
+
+/** Seconds as `locale` writes a wait: hours and minutes, minutes, or under a minute and a half
+ * seconds. */
+function duration(seconds: number, locale: string): string {
+  const part = (value: number, unit: string) =>
+    new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'short' }).format(value)
+  const minutes = Math.round(seconds / 60)
+  if (minutes >= 60)
+    return `${part(Math.floor(minutes / 60), 'hour')} ${part(minutes % 60, 'minute')}`
+  return seconds >= 90 ? part(minutes, 'minute') : part(Math.max(1, Math.round(seconds)), 'second')
 }
 
 function JobItem({ job }: { job: Job }) {
@@ -141,28 +269,6 @@ function JobItem({ job }: { job: Job }) {
   )
 }
 
-function DownloadItem({ download }: { download: Transfer }) {
-  const { t } = useTranslation()
-  const dismiss = useKoharuStore((state) => state.dismissDownload)
-  const error = failure(download)
-  if (error !== null) {
-    return (
-      <Failure
-        message={error || t('activity.downloadFailed')}
-        onDismiss={() => dismiss(download.id)}
-      />
-    )
-  }
-  return (
-    <ProgressRow
-      icon={<Download className='mt-0.5 size-3.5 justify-self-center text-primary' />}
-      label={download.name || t('activity.modelDownload')}
-      completed={download.completed}
-      total={download.total}
-    />
-  )
-}
-
 /** A row of work under way: its name and how far along it is, in the interface's language, over
  * its bar, which runs on its own while the total is unknown. */
 function ProgressRow({
@@ -172,6 +278,7 @@ function ProgressRow({
   completed,
   total,
   action,
+  footer,
 }: {
   icon: ReactNode
   label: string
@@ -180,23 +287,28 @@ function ProgressRow({
   completed: number | null
   total: number
   action?: ReactNode
+  /** Under the bar. */
+  footer?: ReactNode
 }) {
   const { i18n } = useTranslation()
   return (
     <div className='grid grid-cols-[1rem_minmax(0,1fr)_1.5rem] items-start gap-x-2.5 border-b p-3 last:border-b-0'>
       {icon}
-      <Progress
-        value={completed !== null && total > 0 ? Math.min(completed, total) : null}
-        max={total || 100}
-        locale={i18n.language}
-        className='min-w-0 gap-x-2 gap-y-1.5'
-      >
-        <ProgressLabel className='min-w-0 flex-1 truncate text-[11px] font-medium'>
-          {label}
-        </ProgressLabel>
-        <ProgressValue className='text-[10px] text-foreground' />
-        {detail && <p className='w-full truncate text-[10px] text-muted-foreground'>{detail}</p>}
-      </Progress>
+      <div className='min-w-0'>
+        <Progress
+          value={completed !== null && total > 0 ? Math.min(completed, total) : null}
+          max={total || 100}
+          locale={i18n.language}
+          className='min-w-0 gap-x-2 gap-y-1.5'
+        >
+          <ProgressLabel className='min-w-0 flex-1 truncate text-[11px] font-medium'>
+            {label}
+          </ProgressLabel>
+          <ProgressValue className='text-[10px] text-foreground' />
+          {detail && <p className='w-full truncate text-[10px] text-muted-foreground'>{detail}</p>}
+        </Progress>
+        {footer}
+      </div>
       {action ?? <span aria-hidden='true' />}
     </div>
   )
