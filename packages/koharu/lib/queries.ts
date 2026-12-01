@@ -16,6 +16,7 @@ import { useDebouncedCallback } from 'use-debounce'
 
 import {
   commands,
+  type Failure,
   type FontFamily,
   type History,
   type LayerId,
@@ -66,7 +67,12 @@ declare module '@tanstack/react-query' {
 /** A failed command's toast: what the failure's kind says happened and what to do, or its message
  * when the kind says nothing, and a way to its details either way. */
 function report(error: unknown): void {
-  const failure = explain(failureOf(error, i18n.t), i18n.t('errors.actionFailed'), i18n.t)
+  tell(failureOf(error, i18n.t), i18n.t('errors.actionFailed'))
+}
+
+/** A failure's toast, titled `fallback` when its kind says nothing more. */
+export function tell(error: Failure, fallback: string): void {
+  const failure = explain(error, fallback, i18n.t)
   toast.add({
     type: 'error',
     title: failure.title,

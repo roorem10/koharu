@@ -569,6 +569,10 @@ export type Kind =
   | 'file'
   /**  A model's answer wasn't the one asked for. */
   | 'answer'
+  /**  A provider is taking no more requests for now. */
+  | 'limit'
+  /**  The request is longer than the model reads. */
+  | 'context'
   /**  Anything else, which only its message explains. */
   | 'other'
 
@@ -653,7 +657,7 @@ export type Loading = {
   loaded: number
   total: number
   /**  Why it stopped, when it failed. */
-  error: string | null
+  error: Failure | null
 }
 
 /**
@@ -1457,6 +1461,10 @@ export const commands = {
     runner('get_keyboard', (options) =>
       invoke<{ [key in string]: Place }>('get_keyboard', {}, options),
     ),
+  /** Koharu's version and the system's name over the log's last lines, with the user's home folder written `~`, which keeps their name out of a report. */
+  getReport: () => runner('get_report', (options) => invoke<string>('get_report', {}, options)),
+  /** Shows the folder the log is in, in the system's file manager. */
+  openLogs: () => runner('open_logs', (options) => invoke<null>('open_logs', {}, options)),
   /** The canvas element's rectangle, in CSS pixels from the window's corner. */
   setViewport: (x: number, y: number, width: number, height: number) =>
     runner('set_viewport', (options) =>

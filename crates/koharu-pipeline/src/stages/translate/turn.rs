@@ -227,7 +227,7 @@ fn failure(error: PromptError) -> anyhow::Error {
     let refused = Refusal::of(&error).is_some();
     let error = match error {
         PromptError::Cancelled { reason, .. } => anyhow!(reason),
-        error => error.into(),
+        error => koharu_llm::failure(error),
     };
     match refused {
         true => Failed(error).into(),

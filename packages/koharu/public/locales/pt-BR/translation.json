@@ -69,6 +69,10 @@
         "fix": "Execute novamente ou escolha outro modelo em Configurações.",
         "title": "Não foi possível usar a resposta do modelo"
       },
+      "context": {
+        "fix": "Escolha em Configurações um modelo com janela de contexto maior.",
+        "title": "O texto é longo demais para este modelo"
+      },
       "disk": {
         "fix": "Libere espaço e tente novamente.",
         "title": "O disco está cheio"
@@ -76,6 +80,10 @@
       "file": {
         "fix": "Use uma imagem, um arquivo compactado de imagens ou um PDF.",
         "title": "O Koharu não consegue abrir este arquivo"
+      },
+      "limit": {
+        "fix": "Aguarde um momento e tente novamente, ou verifique o uso do seu plano com o provedor.",
+        "title": "O provedor está limitando as solicitações"
       },
       "memory": {
         "fix": "Feche outros aplicativos que usam a GPU ou escolha um modelo menor em Configurações.",
@@ -94,6 +102,7 @@
         "title": "É preciso entrar ou informar uma chave de API"
       }
     },
+    "openLogs": "Abrir pasta de logs",
     "tryAgain": "Tentar novamente",
     "unknown": "O aplicativo nativo retornou um erro desconhecido."
   },

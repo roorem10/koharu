@@ -69,6 +69,10 @@
         "fix": "Hãy chạy lại, hoặc chọn mô hình khác trong Cài đặt.",
         "title": "Không dùng được câu trả lời của mô hình"
       },
+      "context": {
+        "fix": "Hãy chọn mô hình có cửa sổ ngữ cảnh lớn hơn trong Cài đặt.",
+        "title": "Văn bản quá dài đối với mô hình này"
+      },
       "disk": {
         "fix": "Hãy giải phóng dung lượng rồi thử lại.",
         "title": "Ổ đĩa đã đầy"
@@ -76,6 +80,10 @@
       "file": {
         "fix": "Hãy dùng ảnh, tệp nén chứa ảnh hoặc PDF.",
         "title": "Koharu không mở được tệp này"
+      },
+      "limit": {
+        "fix": "Hãy đợi một lát rồi thử lại, hoặc kiểm tra mức sử dụng gói của bạn với nhà cung cấp.",
+        "title": "Nhà cung cấp đang giới hạn yêu cầu"
       },
       "memory": {
         "fix": "Hãy đóng các ứng dụng khác đang dùng GPU, hoặc chọn mô hình nhỏ hơn trong Cài đặt.",
@@ -94,6 +102,7 @@
         "title": "Cần đăng nhập hoặc khóa API"
       }
     },
+    "openLogs": "Mở thư mục nhật ký",
     "tryAgain": "Thử lại",
     "unknown": "Ứng dụng gặp lỗi chưa xác định."
   },

@@ -69,6 +69,10 @@
         "fix": "Yeniden çalıştırın veya Ayarlar’dan başka bir model seçin.",
         "title": "Modelin yanıtı kullanılamadı"
       },
+      "context": {
+        "fix": "Ayarlar’dan bağlam penceresi daha büyük bir model seçin.",
+        "title": "Metin bu model için çok uzun"
+      },
       "disk": {
         "fix": "Biraz yer açıp yeniden deneyin.",
         "title": "Disk dolu"
@@ -76,6 +80,10 @@
       "file": {
         "fix": "Bir görsel, görsel arşivi veya PDF kullanın.",
         "title": "Koharu bu dosyayı açamıyor"
+      },
+      "limit": {
+        "fix": "Biraz bekleyip yeniden deneyin veya sağlayıcıdan plan kullanımınızı kontrol edin.",
+        "title": "Sağlayıcı istekleri sınırlıyor"
       },
       "memory": {
         "fix": "GPU kullanan diğer uygulamaları kapatın veya Ayarlar’dan daha küçük bir model seçin.",
@@ -94,6 +102,7 @@
         "title": "Oturum açma veya API anahtarı gerekli"
       }
     },
+    "openLogs": "Günlük klasörünü aç",
     "tryAgain": "Tekrar dene",
     "unknown": "Yerel uygulama bilinmeyen bir hata döndürdü."
   },

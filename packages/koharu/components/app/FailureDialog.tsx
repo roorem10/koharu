@@ -2,7 +2,9 @@
 
 import { useTranslation } from 'react-i18next'
 
+import { send } from '@/lib/queries'
 import { useKoharuStore } from '@/lib/store'
+import { commands } from '@koharu/ipc/protocol'
 import { Button } from '@koharu/ui/components/button'
 import {
   Dialog,
@@ -36,9 +38,20 @@ export function FailureDialog() {
             {failure.message}
           </pre>
           <DialogFooter>
+            <Button variant='outline' onClick={() => send(commands.openLogs)}>
+              {t('errors.openLogs')}
+            </Button>
             <Button
               onClick={() =>
-                void navigator.clipboard.writeText(failure.message).catch(() => undefined)
+                // The message alone when the log can't be read: it is still worth pasting.
+                void commands
+                  .getReport()
+                  .then(
+                    (report) => `${failure.message}\n\n${report}`,
+                    () => failure.message,
+                  )
+                  .then((text) => navigator.clipboard.writeText(text))
+                  .catch(() => undefined)
               }
             >
               {t('errors.copy')}

@@ -69,6 +69,10 @@
         "fix": "Run it again, or choose another model in Settings.",
         "title": "The model's answer couldn't be used"
       },
+      "context": {
+        "fix": "Choose a model with a larger context window in Settings.",
+        "title": "The text is too long for this model"
+      },
       "disk": {
         "fix": "Free up some space, then try again.",
         "title": "The disk is full"
@@ -76,6 +80,10 @@
       "file": {
         "fix": "Use an image, an archive of images, or a PDF.",
         "title": "Koharu can't open this file"
+      },
+      "limit": {
+        "fix": "Wait a moment and try again, or check your plan's usage with the provider.",
+        "title": "The provider is limiting requests"
       },
       "memory": {
         "fix": "Close other apps that use the GPU, or choose a smaller model in Settings.",
@@ -94,6 +102,7 @@
         "title": "Sign-in or API key needed"
       }
     },
+    "openLogs": "Open log folder",
     "tryAgain": "Try again",
     "unknown": "The native application returned an unknown error."
   },

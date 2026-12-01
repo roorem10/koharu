@@ -13,6 +13,7 @@ mod pages;
 mod preferences;
 mod processing;
 mod project;
+mod report;
 mod scene;
 
 use koharu_runtime::Failure;
@@ -101,6 +102,8 @@ pub fn handler() -> impl Fn(Invoke<CefRuntime>) -> bool + Send + Sync + 'static 
         import::import,
         export::export,
         keyboard::get_keyboard,
+        report::get_report,
+        report::open_logs,
         canvas::set_viewport,
         canvas::set_tool,
         canvas::set_brush,
@@ -185,6 +188,8 @@ pub fn bindings(types: &mut Types) -> Vec<Function> {
         import::import,
         export::export,
         keyboard::get_keyboard,
+        report::get_report,
+        report::open_logs,
         canvas::set_viewport,
         canvas::set_tool,
         canvas::set_brush,

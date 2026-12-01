@@ -9,10 +9,12 @@ use std::{
     sync::LazyLock,
 };
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, anyhow};
 
 use lock::lock;
 pub(crate) use remove::remove_others;
+
+use crate::Kind;
 
 /// The one store everything downloads into: Koharu's root's `store`, and the
 /// OS cache folder's `koharu/store` otherwise, which is a per-user install's
@@ -65,10 +67,9 @@ where
         .prefix(".stage-")
         .tempdir_in(parent)?;
     let staged = write(stage.path().to_owned()).await?;
-    ensure!(
-        valid(&staged),
-        "the download produced an incomplete package"
-    );
+    if !valid(&staged) {
+        return Err(Kind::Network.of(anyhow!("the download produced an incomplete package")));
+    }
     fs_err::rename(&staged, &target)?;
     Ok(target)
 }

@@ -9,7 +9,7 @@ use std::{
     sync::{Mutex, OnceLock, PoisonError},
 };
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, anyhow, ensure};
 use koharu_llama::{
     context::{LlamaContext, params::LlamaContextParams},
     llama_backend::LlamaBackend,
@@ -83,7 +83,9 @@ fn fit(files: &Files, size: Size) -> Result<(Pin<Box<LlamaModelParams>>, u32)> {
         .n_ctx
         .min(size.sequences.saturating_mul(size.context))
         / size.sequences;
-    ensure!(context > 0, "{} got no context", files.model.display());
+    if context == 0 {
+        return Err(Kind::Memory.of(anyhow!("{} got no context", files.model.display())));
+    }
     Ok((params, context))
 }
 

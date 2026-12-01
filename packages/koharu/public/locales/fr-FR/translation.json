@@ -69,6 +69,10 @@
         "fix": "Relancez-le, ou choisissez un autre modèle dans Paramètres.",
         "title": "La réponse du modèle est inutilisable"
       },
+      "context": {
+        "fix": "Choisissez dans Paramètres un modèle avec une fenêtre de contexte plus grande.",
+        "title": "Le texte est trop long pour ce modèle"
+      },
       "disk": {
         "fix": "Libérez de l’espace, puis réessayez.",
         "title": "Le disque est plein"
@@ -76,6 +80,10 @@
       "file": {
         "fix": "Utilisez une image, une archive d’images ou un PDF.",
         "title": "Koharu ne peut pas ouvrir ce fichier"
+      },
+      "limit": {
+        "fix": "Patientez un instant puis réessayez, ou vérifiez l’utilisation de votre forfait auprès du fournisseur.",
+        "title": "Le fournisseur limite les requêtes"
       },
       "memory": {
         "fix": "Fermez les autres applications qui utilisent le GPU, ou choisissez un modèle plus petit dans Paramètres.",
@@ -94,6 +102,7 @@
         "title": "Connexion ou clé API requise"
       }
     },
+    "openLogs": "Ouvrir le dossier des journaux",
     "tryAgain": "Réessayer",
     "unknown": "L’application native a renvoyé une erreur inconnue."
   },

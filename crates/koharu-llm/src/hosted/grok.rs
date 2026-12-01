@@ -214,7 +214,8 @@ async fn access_token() -> Result<String> {
             .exchange_refresh_token(&RefreshToken::new(refresh_token.clone()))
             .request_async(&send)
             .await
-            .context("xAI didn't renew Grok's sign-in; sign in again")?;
+            .context("xAI didn't renew Grok's sign-in; sign in again")
+            .map_err(|error| Kind::SignIn.of(error))?;
         tokens = Tokens::new(&response, Some(refresh_token))?;
         save(&tokens)?;
     }

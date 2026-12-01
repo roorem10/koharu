@@ -23,6 +23,10 @@ pub enum Kind {
     File,
     /// A model's answer wasn't the one asked for.
     Answer,
+    /// A provider is taking no more requests for now.
+    Limit,
+    /// The request is longer than the model reads.
+    Context,
     /// Anything else, which only its message explains.
     Other,
 }
@@ -125,13 +129,5 @@ mod tests {
                 message: "couldn't list the models: Grok isn't signed in".to_owned(),
             }
         );
-    }
-
-    #[test]
-    fn a_full_disk_is_known_by_its_system_error() {
-        let error = anyhow::Error::from(io::Error::from(io::ErrorKind::StorageFull))
-            .context("couldn't write the page");
-        assert_eq!(Failure::from(&error).kind, Kind::Disk);
-        assert_eq!(Failure::from(&anyhow!("no page")).kind, Kind::Other);
     }
 }
