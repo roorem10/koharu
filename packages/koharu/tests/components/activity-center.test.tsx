@@ -43,6 +43,24 @@ describe('a download under way', () => {
     expect(screen.queryByText('Waiting for the connection…')).not.toBeInTheDocument()
   })
 
+  it('says a runtime package is one, whatever its progress', () => {
+    receiveDownload({
+      id: 3,
+      name: 'x86_64-pc-windows-msvc-cuda.tar.gz',
+      completed: 0,
+      total: 2e9,
+      state: 'Running',
+    })
+    render(
+      <QueryClientProvider client={queryClient}>
+        <ActivityCenter />
+      </QueryClientProvider>,
+    )
+    act(() => void vi.advanceTimersByTime(5000))
+    expect(screen.getByText('Downloading runtime packages')).toBeInTheDocument()
+    expect(screen.queryByText('Waiting for the connection…')).not.toBeInTheDocument()
+  })
+
   it('shows a small file, such as a font, with its percentage alone', () => {
     receiveDownload({ id: 2, name: 'font.ttf', completed: 4e6, total: 16e6, state: 'Running' })
     render(
