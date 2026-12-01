@@ -43,15 +43,10 @@ export function FailureDialog() {
             </Button>
             <Button
               onClick={() =>
-                // The message alone when the log can't be read: it is still worth pasting.
-                void commands
-                  .getReport()
-                  .then(
-                    (report) => `${failure.message}\n\n${report}`,
-                    () => failure.message,
-                  )
-                  .then((text) => navigator.clipboard.writeText(text))
-                  .catch(() => undefined)
+                // A command, so a report that can't be made or copied says so.
+                send(async () =>
+                  navigator.clipboard.writeText(await commands.getReport(failure.message)),
+                )
               }
             >
               {t('errors.copy')}

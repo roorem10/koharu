@@ -1461,8 +1461,9 @@ export const commands = {
     runner('get_keyboard', (options) =>
       invoke<{ [key in string]: Place }>('get_keyboard', {}, options),
     ),
-  /** Koharu's version and the system's name over the log's last lines, with the user's home folder written `~`, which keeps their name out of a report. */
-  getReport: () => runner('get_report', (options) => invoke<string>('get_report', {}, options)),
+  /** `message`, a failure's, over Koharu's version, the system's name, and the log's last lines, all with the user's home folder written `~`, which keeps their name out of a report. */
+  getReport: (message: string) =>
+    runner('get_report', (options) => invoke<string>('get_report', { message }, options)),
   /** Shows the folder the log is in, in the system's file manager. */
   openLogs: () => runner('open_logs', (options) => invoke<null>('open_logs', {}, options)),
   /** The canvas element's rectangle, in CSS pixels from the window's corner. */

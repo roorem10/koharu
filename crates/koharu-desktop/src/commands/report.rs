@@ -11,21 +11,25 @@ use super::Result;
 /// enough to paste into an issue.
 const LINES: usize = 200;
 
-/// Koharu's version and the system's name over the log's last lines, with the
-/// user's home folder written `~`, which keeps their name out of a report.
+/// `message`, a failure's, over Koharu's version, the system's name, and the
+/// log's last lines, all with the user's home folder written `~`, which keeps
+/// their name out of a report.
 #[tauri::command]
 #[specta::specta]
-pub async fn get_report(handle: AppHandle<CefRuntime>) -> Result<String> {
+pub async fn get_report(handle: AppHandle<CefRuntime>, message: String) -> Result<String> {
     let package = handle.package_info();
     // Where tauri-plugin-log writes with no file name of its own.
     let log = handle
         .path()
         .app_log_dir()?
         .join(format!("{}.log", package.name));
-    let log = String::from_utf8_lossy(&fs_err::tokio::read(log).await?).into_owned();
+    // A log that can't be read leaves the report its message, which is worth
+    // pasting alone.
+    let log = fs_err::tokio::read(log).await.unwrap_or_default();
+    let log = String::from_utf8_lossy(&log);
     let lines: Vec<_> = log.lines().collect();
     let report = format!(
-        "Koharu {} on {} {}\n\n{}",
+        "{message}\n\nKoharu {} on {} {}\n\n{}",
         package.version,
         std::env::consts::OS,
         std::env::consts::ARCH,
