@@ -2,7 +2,7 @@
 
 import { useMutationState } from '@tanstack/react-query'
 import { CircleAlert, Download, LoaderCircle, Square, X } from 'lucide-react'
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { send, usePages } from '@/lib/queries'
@@ -121,7 +121,7 @@ function Downloads({ downloads }: { downloads: Transfer[] }) {
           </p>
         ) : (
           Math.max(total, completed) >= MEASURED && (
-            <DownloadRate downloads={downloads} completed={completed} total={known ? total : 0} />
+            <DownloadRate completed={completed} total={known ? total : 0} />
           )
         )
       }
@@ -132,41 +132,37 @@ function Downloads({ downloads }: { downloads: Transfer[] }) {
 /** The line under a download's bar: on the right how fast it goes, and on the left how much is
  * done and how long is left, taking turns. While no bytes arrive it says only that it waits, so a
  * slow download doesn't look like a stuck one. `total` is 0 while the size isn't known. */
-function DownloadRate({
-  downloads,
-  completed,
-  total,
-}: {
-  downloads: Transfer[]
-  completed: number
-  total: number
-}) {
+function DownloadRate({ completed, total }: { completed: number; total: number }) {
   const { t, i18n } = useTranslation()
-  const latest = useRef(downloads)
-  useEffect(() => {
-    latest.current = downloads
-  })
   // The speed stays at its last reading while nothing arrives, so the time left fades out whole.
   const [rate, setRate] = useState({ speed: 0, stalled: false, turn: 0 })
   useEffect(() => {
-    // Bytes are counted per download, since the row's own sum falls when one of them finishes.
-    const seen = new Map(latest.current.map((download) => [download.id, download.completed]))
     const start = performance.now()
     let received = 0
     let arrived = start
     // The last three seconds' readings, which the speed is averaged over.
     let samples = [{ at: start, received }]
+    // Bytes are counted as each download tells of them, since the row's own sum falls when one
+    // finishes, and a finished one is gone from the store with its last bytes.
+    const unsubscribe = useKoharuStore.subscribe(({ downloads }, previous) => {
+      if (downloads === previous.downloads) return
+      let gained = 0
+      for (const download of Object.values(downloads)) {
+        // A file that starts over is at fewer bytes than before, which isn't an arrival.
+        const was = previous.downloads[String(download.id)]?.completed ?? 0
+        gained += Math.max(0, download.completed - was)
+      }
+      for (const [id, was] of Object.entries(previous.downloads)) {
+        if (!(id in downloads) && was.state === 'Running')
+          gained += Math.max(0, was.total - was.completed)
+      }
+      if (gained > 0) {
+        received += gained
+        arrived = performance.now()
+      }
+    })
     const timer = setInterval(() => {
       const now = performance.now()
-      for (const download of latest.current) {
-        // A file that starts over is at fewer bytes than before, which isn't an arrival.
-        const gained = download.completed - (seen.get(download.id) ?? 0)
-        seen.set(download.id, download.completed)
-        if (gained > 0) {
-          received += gained
-          arrived = now
-        }
-      }
       samples = [...samples.slice(-3), { at: now, received }]
       const speed = ((received - samples[0].received) * 1000) / (now - samples[0].at)
       setRate((rate) => ({
@@ -175,12 +171,29 @@ function DownloadRate({
         turn: Math.floor((now - start) / TURN) % 2,
       }))
     }, 1000)
-    return () => clearInterval(timer)
+    return () => {
+      unsubscribe()
+      clearInterval(timer)
+    }
   }, [])
 
   const left = total > completed && rate.speed > 0 ? (total - completed) / rate.speed : null
   const shown = rate.stalled ? null : left !== null && rate.turn === 1 ? 'left' : 'amount'
   const amount = bytes(completed, i18n.language)
+  // Hours and minutes, minutes, or under a minute and a half seconds, as the language writes them.
+  const unit = (value: number, unit: string) =>
+    new Intl.NumberFormat(i18n.language, { style: 'unit', unit, unitDisplay: 'short' }).format(
+      value,
+    )
+  const minutes = Math.round((left ?? 0) / 60)
+  const time =
+    left === null
+      ? null
+      : minutes >= 60
+        ? `${unit(Math.floor(minutes / 60), 'hour')} ${unit(minutes % 60, 'minute')}`
+        : left >= 90
+          ? unit(minutes, 'minute')
+          : unit(Math.max(1, Math.round(left)), 'second')
   // One side fades out before the other fades in.
   const side = (visible: boolean) =>
     cn(
@@ -199,7 +212,7 @@ function DownloadRate({
             : amount}
         </span>
         <span aria-hidden={shown !== 'left'} className={side(shown === 'left')}>
-          {left !== null && t('activity.timeLeft', { time: duration(left, i18n.language) })}
+          {time !== null && t('activity.timeLeft', { time })}
         </span>
       </div>
       <span className='ml-auto shrink-0'>
@@ -223,17 +236,6 @@ function bytes(count: number, locale: string, per = ''): string {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   }).format(count / scale)
-}
-
-/** Seconds as `locale` writes a wait: hours and minutes, minutes, or under a minute and a half
- * seconds. */
-function duration(seconds: number, locale: string): string {
-  const part = (value: number, unit: string) =>
-    new Intl.NumberFormat(locale, { style: 'unit', unit, unitDisplay: 'short' }).format(value)
-  const minutes = Math.round(seconds / 60)
-  if (minutes >= 60)
-    return `${part(Math.floor(minutes / 60), 'hour')} ${part(minutes % 60, 'minute')}`
-  return seconds >= 90 ? part(minutes, 'minute') : part(Math.max(1, Math.round(seconds)), 'second')
 }
 
 function JobItem({ job }: { job: Job }) {
