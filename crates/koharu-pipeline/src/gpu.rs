@@ -16,7 +16,7 @@ use std::{
 };
 
 use bytesize::ByteSize;
-use koharu_runtime::{Device, Kind};
+use koharu_runtime::Device;
 use koharu_torch::Cuda;
 use tokio::runtime::Handle;
 use tokio_util::sync::CancellationToken;
@@ -250,14 +250,6 @@ fn failure(key: &Key, device: &Device, cuda: bool, source: anyhow::Error) -> Err
     let held = cuda
         .then(|| Cuda::memory(device.index as i64).ok())
         .flatten();
-    // libtorch says an allocation failed only in its message: "CUDA out of
-    // memory" and "MPS backend out of memory" on a GPU, "not enough memory"
-    // on the CPU.
-    let message = format!("{source:#}");
-    let source = match message.contains("out of memory") || message.contains("not enough memory") {
-        true => Kind::Memory.of(source),
-        false => source,
-    };
     Error::Load {
         model: key.name.clone(),
         device: device.description.clone(),

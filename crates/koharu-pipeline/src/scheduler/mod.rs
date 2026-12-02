@@ -12,7 +12,7 @@ use std::{
     time::Duration,
 };
 
-use koharu_runtime::Failure;
+use koharu_runtime::{Failure, Kind};
 use koharu_scene::{PageId, ProjectId};
 use parking_lot::RwLock;
 use petgraph::{Direction::Incoming, stable_graph::NodeIndex};
@@ -193,7 +193,17 @@ impl Scheduler {
                 let cause = error
                     .downcast_ref::<Failed>()
                     .map_or(&error, |failed| &failed.0);
-                let reason = Failure::new(format_args!("{} failed", task.stage), cause);
+                let mut reason = Failure::new(format_args!("{} failed", task.stage), cause);
+                // libtorch says an allocation failed only in its message,
+                // loading a model or running one: "CUDA out of memory" and
+                // "MPS backend out of memory" on a GPU, "not enough memory"
+                // on the CPU.
+                if reason.kind == Kind::Other
+                    && (reason.message.contains("out of memory")
+                        || reason.message.contains("not enough memory"))
+                {
+                    reason.kind = Kind::Memory;
+                }
                 match error.is::<Failed>() {
                     true => self.leave(&task, Some(&reason)),
                     false => self.fail(&task, &reason),
