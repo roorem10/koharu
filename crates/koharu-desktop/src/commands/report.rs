@@ -34,7 +34,7 @@ pub async fn get_report(handle: AppHandle<CefRuntime>, message: String) -> Resul
         .filter(|line| !line.contains("[tauri::manager]"))
         .collect();
     let report = format!(
-        "{message}\n\nKoharu {} on {} {}\n\n{}",
+        "Error: {message}\n\nKoharu {} on {} {}\n\nRecent log:\n{}",
         package.version,
         std::env::consts::OS,
         std::env::consts::ARCH,

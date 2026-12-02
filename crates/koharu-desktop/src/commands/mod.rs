@@ -32,7 +32,11 @@ pub struct Error(Failure);
 
 impl<E: Into<anyhow::Error>> From<E> for Error {
     fn from(error: E) -> Self {
-        Self(Failure::from(&error.into()))
+        let failure = Failure::from(&error.into());
+        // In the log too, which otherwise says only that the command began. A
+        // warning, since an error would report every refused name as an issue.
+        tracing::warn!("{}", failure.message);
+        Self(failure)
     }
 }
 
