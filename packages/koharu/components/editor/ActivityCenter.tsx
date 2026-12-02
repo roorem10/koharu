@@ -5,6 +5,8 @@ import { CircleAlert, Download, LoaderCircle, Square, X } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { CopyReport } from '@/components/app/CopyReport'
+import { explain, type Explained } from '@/lib/failure'
 import { cldrLocales } from '@/lib/i18n'
 import { send, usePages } from '@/lib/queries'
 import { useKoharuStore, type Job } from '@/lib/store'
@@ -84,7 +86,7 @@ export function ActivityCenter() {
       {failedDownloads.map((download) => (
         <Failure
           key={download.id}
-          message={failure(download) || t('activity.downloadFailed')}
+          failure={explain(failure(download)!, t('activity.downloadFailed'), t)}
           onDismiss={() => dismissDownload(download.id)}
         />
       ))}
@@ -241,7 +243,11 @@ function JobItem({ job }: { job: Job }) {
   if (job.state === 'failed') {
     return (
       <Failure
-        message={job.error || t('activity.processingFailed')}
+        failure={explain(
+          job.error ?? { kind: 'other', message: '' },
+          t('activity.processingFailed'),
+          t,
+        )}
         detail={detail}
         onDismiss={() => dismiss(String(job.id))}
       />
@@ -316,13 +322,14 @@ function ProgressRow({
   )
 }
 
-/** A failure's row: why, and under it where, as a running row names its page. */
+/** A failure's row: what happened, what to do about it or else the desktop's message, its report
+ * to copy, and under them where, as a running row names its page. */
 function Failure({
-  message,
+  failure,
   detail,
   onDismiss,
 }: {
-  message: string
+  failure: Explained
   detail?: string
   onDismiss: () => void
 }) {
@@ -331,7 +338,15 @@ function Failure({
     <div className='grid grid-cols-[1rem_minmax(0,1fr)_2.25rem_1.5rem] items-start gap-x-2.5 border-b p-3 text-[11px] last:border-b-0'>
       <CircleAlert className='mt-0.5 size-3.5 justify-self-center text-destructive' />
       <div className='col-start-2 col-end-4 min-w-0'>
-        <p className='text-destructive'>{message}</p>
+        <p className='text-destructive'>{failure.title}</p>
+        {failure.message && (
+          <>
+            <p className='mt-0.5 line-clamp-3 text-[10px] break-words text-muted-foreground'>
+              {failure.fix ?? failure.message}
+            </p>
+            <CopyReport message={failure.message} className='text-[10px]' />
+          </>
+        )}
         {detail ? (
           <p className='mt-0.5 truncate text-[10px] text-muted-foreground'>{detail}</p>
         ) : null}
@@ -350,6 +365,6 @@ function Failure({
 }
 
 /** Why a download failed, or `null` while it hasn't. */
-function failure(download: Transfer): string | null {
+function failure(download: Transfer) {
   return typeof download.state === 'object' ? download.state.Failed : null
 }

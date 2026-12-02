@@ -10,7 +10,7 @@ use std::{
     sync::{Arc, LazyLock},
 };
 
-use anyhow::{Context as _, bail};
+use anyhow::{Context as _, anyhow};
 use fs_err::File;
 use globset::{GlobBuilder, GlobSet, GlobSetBuilder};
 use hayro::{
@@ -21,6 +21,7 @@ use hayro::{
     vello_cpu::{Pixels, color::palette::css::WHITE, peniko::ImageAlphaType},
 };
 use image::{ExtendedColorType, ImageEncoder as _, ImageFormat, codecs::png::PngEncoder};
+use koharu_runtime::Kind;
 use koharu_scene::{Edit, Hash, Op};
 use rars::ArchiveReader;
 use rayon::prelude::*;
@@ -130,9 +131,11 @@ pub async fn import(
         let pages: Vec<Vec<u8>> = paths
             .into_par_iter()
             .map(|path| {
-                let read = reader(&path).with_context(|| {
-                    format!("{} isn't an image, an archive, or a PDF", path.display())
-                })?;
+                let read = reader(&path)
+                    .with_context(|| {
+                        format!("{} isn't an image, an archive, or a PDF", path.display())
+                    })
+                    .map_err(|error| Kind::File.of(error))?;
                 read(&path)
             })
             .collect::<anyhow::Result<Vec<_>>>()?
@@ -164,7 +167,7 @@ pub async fn import(
 /// An archive's images in name order, numbers by value.
 fn in_name_order(path: &Path, mut images: Members) -> anyhow::Result<Vec<Vec<u8>>> {
     if images.is_empty() {
-        bail!("{} holds no images", path.display());
+        return Err(Kind::File.of(anyhow!("{} holds no images", path.display())));
     }
     alphanumeric_sort::sort_slice_by_str_key(&mut images, |(name, _)| name);
     Ok(images.into_iter().map(|(_, bytes)| bytes).collect())
@@ -244,7 +247,7 @@ fn render_pdf(path: &Path) -> anyhow::Result<Vec<Vec<u8>>> {
         .map_err(|error| anyhow::anyhow!("failed to parse {}: {error:?}", path.display()))?;
     let pages = pdf.pages();
     if pages.is_empty() {
-        bail!("{} has no pages", path.display());
+        return Err(Kind::File.of(anyhow!("{} has no pages", path.display())));
     }
     let pixmap = PixmapSettings {
         x_scale: PDF_SCALE,

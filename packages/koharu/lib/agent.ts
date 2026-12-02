@@ -2,6 +2,8 @@
 
 import { create } from 'zustand'
 
+import type { Failure } from '@koharu/ipc/protocol'
+
 /** What a turn of the agent's showed, in the order it came. */
 export type Part =
   | { type: 'text'; text: string }
@@ -22,7 +24,7 @@ export type Turn =
       role: 'assistant'
       parts: Part[]
       state: 'running' | 'done' | 'failed' | 'cancelled'
-      error?: string
+      error?: Failure
     }
 
 interface Conversation {

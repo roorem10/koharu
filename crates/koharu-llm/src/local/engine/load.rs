@@ -9,7 +9,7 @@ use std::{
     sync::{Mutex, OnceLock, PoisonError},
 };
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, anyhow, ensure};
 use koharu_llama::{
     context::params::{LlamaContextParams, LlamaContextType},
     gguf::GgufContext,
@@ -19,6 +19,7 @@ use koharu_llama::{
     speculative::{MtpSpeculative, MtpSpeculativeParams},
 };
 use koharu_llama_sys::GGML_LOG_LEVEL_WARN;
+use koharu_runtime::Kind;
 
 use super::{Decoder, Files};
 use crate::local::Size;
@@ -83,12 +84,15 @@ fn fit(files: &Files, size: Size) -> Result<(Pin<Box<LlamaModelParams>>, u32)> {
             GGML_LOG_LEVEL_WARN,
         )
     }
-    .with_context(|| format!("{} doesn't fit in free memory", files.model.display()))?;
+    .with_context(|| format!("{} doesn't fit in free memory", files.model.display()))
+    .map_err(|error| Kind::Memory.of(error))?;
     let context = fitted
         .n_ctx
         .min(size.sequences.saturating_mul(size.context))
         / size.sequences;
-    ensure!(context > 0, "{} got no context", files.model.display());
+    if context == 0 {
+        return Err(Kind::Memory.of(anyhow!("{} got no context", files.model.display())));
+    }
     Ok((params, context))
 }
 

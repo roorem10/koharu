@@ -10,6 +10,7 @@ use std::sync::{
 use anyhow::Context as _;
 use koharu_agent::{Agent, AgentConfig};
 use koharu_llm::{Context, Size};
+use koharu_runtime::Failure;
 use serde::Serialize;
 use specta::Type;
 use tauri::{State, ipc::Channel};
@@ -29,7 +30,7 @@ static RUNS: AtomicU64 = AtomicU64::new(0);
 pub enum AgentEvent {
     Event { event: koharu_agent::Event },
     Completed { answer: String },
-    Failed { error: String },
+    Failed { error: Failure },
 }
 
 /// Runs `prompt` on the open project, in its conversation, in place of the
@@ -72,7 +73,7 @@ pub async fn run_agent(
             let _ = on_event.send(match result {
                 Ok(answer) => AgentEvent::Completed { answer },
                 Err(error) => AgentEvent::Failed {
-                    error: format!("{error:#}"),
+                    error: Failure::from(&error),
                 },
             });
             if let Some(project) = running.project.lock().as_mut()

@@ -6,10 +6,12 @@ import { ArrowUp, Bot, Check, ChevronDown, ChevronRight, Square, SquarePen, X } 
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { CopyReport } from '@/components/app/CopyReport'
 import { Choice } from '@/components/controls/Choice'
 import { Markdown } from '@/components/controls/Markdown'
 import { ModelPicker } from '@/components/controls/ModelPicker'
 import { useConversation, type Part, type Turn } from '@/lib/agent'
+import { explain, failureOf } from '@/lib/failure'
 import { modelName, REASONING } from '@/lib/models'
 import { send, useModels, usePreferences, useSavePreferences } from '@/lib/queries'
 import { useKoharuStore } from '@/lib/store'
@@ -282,7 +284,7 @@ export function AgentPanel() {
         ...turn,
         parts: settle(turn.parts),
         state: 'failed',
-        error: error instanceof Error ? error.message : t('agent.failed'),
+        error: failureOf(error, t),
       }))
       useConversation.setState({ running: null })
     }
@@ -350,6 +352,8 @@ function settle(parts: Part[]): Part[] {
 /** The agent's turn: its parts in order, then how it ended when not with its answer. */
 function AssistantTurn({ turn }: { turn: Extract<Turn, { role: 'assistant' }> }) {
   const { t } = useTranslation()
+  // What happened, what to do about it or else the desktop's message, and its report to copy.
+  const failure = turn.error && explain(turn.error, t('agent.failed'), t)
   const last = turn.parts.at(-1)
   // Something is on its way when nothing shows going on already.
   const waiting =
@@ -415,10 +419,14 @@ function AssistantTurn({ turn }: { turn: Extract<Turn, { role: 'assistant' }> })
       {waiting && (
         <p className='animate-pulse text-[11px] text-muted-foreground'>{t('agent.working')}</p>
       )}
-      {turn.state === 'failed' && (
-        <p className='text-xs leading-5 text-destructive select-text'>
-          {turn.error || t('agent.failed')}
-        </p>
+      {failure && (
+        <div className='text-xs leading-5'>
+          <p className='text-destructive'>{failure.title}</p>
+          <p className='line-clamp-3 break-words text-muted-foreground select-text'>
+            {failure.fix ?? failure.message}
+          </p>
+          <CopyReport message={failure.message} />
+        </div>
       )}
       {turn.state === 'cancelled' && (
         <p className='text-[11px] text-muted-foreground'>{t('agent.cancelled')}</p>

@@ -10,7 +10,7 @@ use std::{
     time::Duration,
 };
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, anyhow};
 use backon::{ExponentialBuilder, Retryable};
 use fs_err::tokio::{File, OpenOptions};
 use futures::{StreamExt, TryStreamExt, stream};
@@ -18,6 +18,7 @@ use reqwest::{Client, Response, StatusCode, header};
 use tokio::io::{AsyncSeekExt, AsyncWriteExt, BufWriter};
 
 use super::Activity;
+use crate::Kind;
 
 const RANGE_SIZE: u64 = 64 * 1024 * 1024;
 const WRITE_BUFFER_SIZE: usize = 256 * 1024;
@@ -69,11 +70,13 @@ async fn size(client: &Client, url: &str) -> Result<Option<u64>> {
     let range = probe
         .headers()
         .get(header::CONTENT_RANGE)
-        .context("the server took a range but sent no Content-Range")?
+        .context("the server took a range but sent no Content-Range")
+        .map_err(|error| Kind::Network.of(error))?
         .to_str()?;
     let (_, total) = range
         .split_once('/')
-        .with_context(|| format!("invalid Content-Range `{range}`"))?;
+        .with_context(|| format!("invalid Content-Range `{range}`"))
+        .map_err(|error| Kind::Network.of(error))?;
     Ok(Some(total.parse()?))
 }
 
@@ -153,18 +156,20 @@ async fn fetch_range(
     let actual = response
         .headers()
         .get(header::CONTENT_RANGE)
-        .context("a range came back without Content-Range")?
+        .context("a range came back without Content-Range")
+        .map_err(|error| Kind::Network.of(error))?
         .to_str()?;
-    ensure!(actual == expected, "asked for {expected}, got {actual}");
+    if actual != expected {
+        return Err(Kind::Network.of(anyhow!("asked for {expected}, got {actual}")));
+    }
 
     let mut file = OpenOptions::new().write(true).open(destination).await?;
     file.seek(std::io::SeekFrom::Start(start)).await?;
     let mut file = BufWriter::with_capacity(WRITE_BUFFER_SIZE, file);
     let received = write(response, &mut file, |_| {}).await?;
-    ensure!(
-        received == end - start + 1,
-        "a range ended after {received} bytes"
-    );
+    if received != end - start + 1 {
+        return Err(Kind::Network.of(anyhow!("a range ended after {received} bytes")));
+    }
     Ok(())
 }
 

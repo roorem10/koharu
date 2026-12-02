@@ -9,6 +9,7 @@ mod model;
 pub mod reasoning;
 
 use anyhow::{Context as _, Result};
+use koharu_runtime::Kind;
 use rig_core::{catalog::ModelSpec, driver::DynModel, operation::Completion};
 
 pub use context::{Context, SummaryPrompts};
@@ -26,6 +27,21 @@ pub const KOHARU: &str = "koharu";
 /// pipeline tag names one. rig keeps models.dev's kinds there, such as
 /// `image` and `embedding`.
 pub const TRANSLATION: &str = "translation";
+
+/// `error` as a failure, of the kind its provider's reply gives it.
+pub fn failure(error: PromptError) -> anyhow::Error {
+    let report = match &error {
+        PromptError::Provider(error) => error.report(),
+        PromptError::Report(report) => report.clone(),
+        _ => return error.into(),
+    };
+    match report.http_status {
+        _ if report.is_context_overflow() => Kind::Context.of(error),
+        Some(401 | 403) => Kind::SignIn.of(error),
+        Some(429) => Kind::Limit.of(error),
+        _ => error.into(),
+    }
+}
 
 /// The model `reference` names, `vendor/model` as rig's `ModelSpec::reference`
 /// writes it, its files fetched first for one of Koharu's own. One of those

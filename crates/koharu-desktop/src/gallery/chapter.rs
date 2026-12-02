@@ -6,6 +6,7 @@ use std::sync::Arc;
 
 use anyhow::{Context as _, Result};
 use koharu_extensions::{Chapter, Extension, PageSide, ReadingDirection};
+use koharu_runtime::Failure;
 use koharu_scene::{Created, Edit, Hash, Op, PageId, Session};
 use parking_lot::Mutex;
 use sanitize_filename::Options;
@@ -40,7 +41,7 @@ pub struct Loading {
     pub loaded: u32,
     pub total: u32,
     /// Why it stopped, when it failed.
-    pub error: Option<String>,
+    pub error: Option<Failure>,
 }
 
 /// Opens the chapter at `url` as the open project, named after it, and loads
@@ -129,7 +130,7 @@ async fn load(
     http: reqwest::Client,
     chapter: Chapter,
     session: Arc<Mutex<Session>>,
-    tell: impl Fn(u32, Option<String>) + Send,
+    tell: impl Fn(u32, Option<Failure>) + Send,
 ) {
     let mut loaded = 0;
     let mut previous = None;
@@ -142,9 +143,10 @@ async fn load(
                 tell(loaded, None);
             }
             Err(error) => {
-                let error = format!("failed to load page {}: {error:#}", loaded + 1);
-                tracing::error!("{error}");
-                tell(loaded, Some(error));
+                let failure =
+                    Failure::new(format_args!("failed to load page {}", loaded + 1), &error);
+                tracing::error!("{}", failure.message);
+                tell(loaded, Some(failure));
                 return;
             }
         }

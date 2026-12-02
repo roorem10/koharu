@@ -12,6 +12,7 @@ use std::{
     time::Duration,
 };
 
+use koharu_runtime::{Failure, Kind};
 use koharu_scene::{PageId, ProjectId};
 use parking_lot::RwLock;
 use petgraph::{Direction::Incoming, stable_graph::NodeIndex};
@@ -188,7 +189,21 @@ impl Scheduler {
         match result {
             Ok(()) => self.leave(&task, None),
             Err(error) => {
-                let reason = format!("{} failed: {error:#}", task.stage);
+                // `Failed` shows as the error it holds, whose kind is under it.
+                let cause = error
+                    .downcast_ref::<Failed>()
+                    .map_or(&error, |failed| &failed.0);
+                let mut reason = Failure::new(format_args!("{} failed", task.stage), cause);
+                // libtorch says an allocation failed only in its message,
+                // loading a model or running one: "CUDA out of memory" and
+                // "MPS backend out of memory" on a GPU, "not enough memory"
+                // on the CPU.
+                if reason.kind == Kind::Other
+                    && (reason.message.contains("out of memory")
+                        || reason.message.contains("not enough memory"))
+                {
+                    reason.kind = Kind::Memory;
+                }
                 match error.is::<Failed>() {
                     true => self.leave(&task, Some(&reason)),
                     false => self.fail(&task, &reason),
@@ -202,7 +217,7 @@ impl Scheduler {
 
     /// `task`'s jobs leave their runs, finished or failed for `reason`, and a
     /// run ends with its last.
-    fn leave(&mut self, task: &Running, reason: Option<&str>) {
+    fn leave(&mut self, task: &Running, reason: Option<&Failure>) {
         for mut run in std::mem::take(&mut self.runs) {
             for &(id, job) in &task.jobs {
                 if id == run.id
@@ -232,7 +247,7 @@ impl Scheduler {
     }
 
     /// The runs `task` worked for end, failed for `reason`.
-    fn fail(&mut self, task: &Running, reason: &str) {
+    fn fail(&mut self, task: &Running, reason: &Failure) {
         for run in std::mem::take(&mut self.runs) {
             if task.jobs.iter().any(|&(id, _)| id == run.id) {
                 run.cancel.cancel();
