@@ -13,6 +13,7 @@ use koharu_llm::{
         structured_output::json_in_text,
     },
 };
+use koharu_runtime::Kind;
 use serde_json::{Map, Value, json};
 
 use super::Conversation;
@@ -110,7 +111,8 @@ impl<'a> Turn<'a> {
             }
         }
         let response = answer.map_err(failure)?;
-        let translations = answers(&response.output(), &self.keys).map_err(Failed)?;
+        let translations = answers(&response.output(), &self.keys)
+            .map_err(|error| Failed(Kind::Answer.of(error)))?;
         // The first call's covers the history, the page, and an answer, as the
         // conversation keeps them; one asked again also read the first answer.
         let usage = response
@@ -225,7 +227,7 @@ fn failure(error: PromptError) -> anyhow::Error {
     let refused = Refusal::of(&error).is_some();
     let error = match error {
         PromptError::Cancelled { reason, .. } => anyhow!(reason),
-        error => error.into(),
+        error => koharu_llm::failure(error),
     };
     match refused {
         true => Failed(error).into(),

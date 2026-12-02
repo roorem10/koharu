@@ -16,6 +16,7 @@ import { useDebouncedCallback } from 'use-debounce'
 
 import {
   commands,
+  type Failure,
   type FontFamily,
   type History,
   type LayerId,
@@ -27,6 +28,7 @@ import {
 } from '@koharu/ipc/protocol'
 import { toast } from '@koharu/ui/components/toast'
 
+import { explain, failureOf } from './failure'
 import i18n from './i18n'
 
 export const projectKey = ['project'] as const
@@ -61,32 +63,34 @@ declare module '@tanstack/react-query' {
   }
 }
 
-/** An error's toast, whose message copies for a report. */
-export function showError(title: string, description: string): void {
+/** A failure's toast: what its kind says happened and what to do, or `fallback` over its message
+ * when the kind says nothing, and its report to copy. */
+export function showError(fallback: string, error: Failure): void {
+  const { title, fix, message } = explain(error, fallback, i18n.t)
   const copy = () =>
-    void navigator.clipboard
-      .writeText(description)
-      .then(() =>
-        toast.update(id, { actionProps: { children: i18n.t('common.copied'), onClick: copy } }),
-      )
+    copyReport(message, () =>
+      toast.update(id, { actionProps: { children: i18n.t('common.copied'), onClick: copy } }),
+    )
   const id = toast.add({
     type: 'error',
     title,
-    description,
+    description: fix ?? message,
     actionProps: { children: i18n.t('common.copy'), onClick: copy },
   })
 }
 
-/** A failed command's toast: the desktop rejects with its error's message. */
+/** Copies a failure's report, which the desktop writes around its message, then calls `copied`;
+ * one that can't be copied fails as a command does. */
+export function copyReport(message: string, copied: () => void): void {
+  void commands
+    .getReport(message)
+    .then((text) => navigator.clipboard.writeText(text))
+    .then(copied, report)
+}
+
+/** A failed command's toast. */
 function report(error: unknown): void {
-  showError(
-    i18n.t('errors.actionFailed'),
-    error instanceof Error
-      ? error.message
-      : typeof error === 'string'
-        ? error
-        : i18n.t('errors.unknown'),
-  )
+  showError(i18n.t('errors.actionFailed'), failureOf(error, i18n.t))
 }
 
 /** Every command runs as a query or a mutation, whose failure shows here. Commands go to the

@@ -67,6 +67,44 @@
   "errors": {
     "actionFailed": "No se pudo completar la acción",
     "fatalTitle": "Koharu no pudo continuar",
+    "kind": {
+      "answer": {
+        "fix": "Ejecútalo de nuevo o elige otro modelo en Ajustes.",
+        "title": "No se pudo usar la respuesta del modelo"
+      },
+      "context": {
+        "fix": "Elige en Ajustes un modelo con una ventana de contexto mayor.",
+        "title": "El texto es demasiado largo para este modelo"
+      },
+      "disk": {
+        "fix": "Libera espacio y vuelve a intentarlo.",
+        "title": "El disco está lleno"
+      },
+      "file": {
+        "fix": "Usa una imagen, un archivo comprimido de imágenes o un PDF.",
+        "title": "Koharu no puede abrir este archivo"
+      },
+      "limit": {
+        "fix": "Espera un momento y vuelve a intentarlo, o revisa el uso de tu plan con el proveedor.",
+        "title": "El proveedor está limitando las solicitudes"
+      },
+      "memory": {
+        "fix": "Cierra otras aplicaciones que usen la GPU o elige un modelo más pequeño en Ajustes.",
+        "title": "No hay memoria suficiente para este modelo"
+      },
+      "network": {
+        "fix": "Comprueba tu conexión a internet o el proxy y vuelve a intentarlo.",
+        "title": "No se pudo conectar con el servidor"
+      },
+      "permission": {
+        "fix": "Comprueba que el archivo no esté abierto en otra aplicación y que puedes escribir en su carpeta.",
+        "title": "Koharu no tiene permiso para usar este archivo"
+      },
+      "sign_in": {
+        "fix": "Inicia sesión o introduce una clave de API para este proveedor en Ajustes.",
+        "title": "Hace falta iniciar sesión o una clave de API"
+      }
+    },
     "tryAgain": "Intentar de nuevo",
     "unknown": "La aplicación nativa devolvió un error desconocido."
   },

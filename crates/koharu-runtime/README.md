@@ -85,6 +85,16 @@ a later start.
 - **Progress.** Every transfer's state goes to whoever is listening, which the
   app shows as its list of downloads.
 
+## 5. Failures
+
+- **A failure has a kind** beside its message: memory, network, disk,
+  permission, sign-in, file, answer, limit, context, or other. The interface
+  explains a kind in its own language; the message and its causes stay as they
+  were, for a report.
+- **The system's errors name their own kind**: a full disk, a refused file, a
+  connection that can't be made or times out. Any other kind is named where it
+  happens, with `Kind::of`, and the outermost one wins.
+
 ## Sources
 
 Read in November 2026.

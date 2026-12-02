@@ -5,6 +5,7 @@ import { persist } from 'zustand/middleware'
 
 import type {
   Bounds,
+  Failure,
   LayerId,
   Loading,
   PageId,
@@ -53,7 +54,7 @@ export interface Job {
   /** The stage started last, and its page. */
   stage: Stage | null
   page: PageId | null
-  error: string | null
+  error: Failure | null
   /** The pages a stage failed on. */
   failed: PageId[]
 }
@@ -193,7 +194,7 @@ export function receivePipeline(event: PipelineEvent): void {
 }
 
 /** `job` with a page a stage failed on, which shows once the run ends. */
-function failed(job: Job, { page, reason }: { page: PageId; reason: string }): Job {
+function failed(job: Job, { page, reason }: { page: PageId; reason: Failure }): Job {
   return { ...job, error: reason, failed: [...job.failed, page] }
 }
 

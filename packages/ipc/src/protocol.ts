@@ -45,7 +45,7 @@ export type AgentConfig = {
 export type AgentEvent =
   | { type: 'event'; event: Event }
   | { type: 'completed'; answer: string }
-  | { type: 'failed'; error: string }
+  | { type: 'failed'; error: Failure }
 
 export type Align = 'start' | 'center' | 'end' | 'justify'
 
@@ -319,8 +319,8 @@ export type Endpoint = {
   context_window?: number | null
 }
 
-/**  A command's failure, as its message with its causes. */
-export type Error = string
+/**  A command's failure: its kind, and its message with its causes. */
+export type Error = Failure
 
 /**  What the agent panel shows while a run goes on. */
 export type Event =
@@ -360,6 +360,12 @@ export type FacingPage = {
 }
 
 export type FillRule = 'non_zero' | 'even_odd'
+
+/**  A failure's kind and its message with its causes. */
+export type Failure = {
+  kind: Kind
+  message: string
+}
 
 /**  How a box's text meets the box. */
 export type Fit =
@@ -547,6 +553,29 @@ export type Kernel =
   /**  Decorative faces, such as horror's. */
   | 'decorative'
 
+/**  What went wrong, as far as the user can act on it. */
+export type Kind =
+  /**  A model didn't fit in free memory. */
+  | 'memory'
+  /**  A server couldn't be reached. */
+  | 'network'
+  /**  The disk is full. */
+  | 'disk'
+  /**  The system refused access to a file. */
+  | 'permission'
+  /**  A provider has no sign-in or key, or no longer takes it. */
+  | 'sign_in'
+  /**  A file isn't one Koharu reads. */
+  | 'file'
+  /**  A model's answer wasn't the one asked for. */
+  | 'answer'
+  /**  A provider is taking no more requests for now. */
+  | 'limit'
+  /**  The request is longer than the model reads. */
+  | 'context'
+  /**  Anything else, which only its message explains. */
+  | 'other'
+
 /**
  *  The names of the layers a PSD needs where the scene has none, in the app's
  *  language. A type layer takes its text as its name, as Photoshop names it.
@@ -628,7 +657,7 @@ export type Loading = {
   loaded: number
   total: number
   /**  Why it stopped, when it failed. */
-  error: string | null
+  error: Failure | null
 }
 
 /**
@@ -808,7 +837,7 @@ export type Outcome =
    *  A failure that isn't one page's alone ends the run; what it finished
    *  stays.
    */
-  | { kind: 'failed'; page: PageId; stage: Stage; reason: string }
+  | { kind: 'failed'; page: PageId; stage: Stage; reason: Failure }
   | { kind: 'stopped' }
 
 /**
@@ -892,7 +921,7 @@ export type PipelineEvent =
   | { kind: 'started'; run: RunId; page: PageId; stage: Stage }
   | { kind: 'finished'; run: RunId; page: PageId; stage: Stage }
   /**  A failure that is the page's alone: the run goes on. */
-  | { kind: 'failed'; run: RunId; page: PageId; stage: Stage; reason: string }
+  | { kind: 'failed'; run: RunId; page: PageId; stage: Stage; reason: Failure }
   | { kind: 'ended'; run: RunId; outcome: Outcome }
 
 /**
@@ -1135,7 +1164,7 @@ export type Span = {
 /**  A stage, in the order a page's stages run. */
 export type Stage = 'detect' | 'recognize' | 'inpaint' | 'translate'
 
-export type State = 'Running' | 'Finished' | { Failed: string }
+export type State = 'Running' | 'Finished' | { Failed: Failure }
 
 /**
  *  The Story panel as the canvas follows it: while it shows, every text's
@@ -1432,6 +1461,9 @@ export const commands = {
     runner('get_keyboard', (options) =>
       invoke<{ [key in string]: Place }>('get_keyboard', {}, options),
     ),
+  /** `message`, a failure's, over Koharu's version, the system's name, and the log's last lines, all with the user's home folder written `~`, which keeps their name out of a report. */
+  getReport: (message: string) =>
+    runner('get_report', (options) => invoke<string>('get_report', { message }, options)),
   /** The canvas element's rectangle, in CSS pixels from the window's corner. */
   setViewport: (x: number, y: number, width: number, height: number) =>
     runner('set_viewport', (options) =>

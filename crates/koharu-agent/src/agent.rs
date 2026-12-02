@@ -204,9 +204,9 @@ impl Agent {
             let item = match item {
                 Ok(item) => item,
                 Err(error) if overflowed(&error) && !acted.load(Ordering::Relaxed) => {
-                    return Err(Failure::Overflow(error.into()));
+                    return Err(Failure::Overflow(koharu_llm::failure(error)));
                 }
-                Err(error) => return Err(Failure::Other(error.into())),
+                Err(error) => return Err(Failure::Other(koharu_llm::failure(error))),
             };
             match item {
                 MultiTurnStreamItem::StreamAssistantItem(Item::Event(StreamEvent::Text {

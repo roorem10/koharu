@@ -13,8 +13,10 @@ mod pages;
 mod preferences;
 mod processing;
 mod project;
+mod report;
 mod scene;
 
+use koharu_runtime::Failure;
 use serde::Serialize;
 use specta::{
     Type, Types,
@@ -23,14 +25,18 @@ use specta::{
 use tauri::ipc::{Invoke, InvokeResponseBody, IpcResponse};
 use tauri_runtime_cef::CefRuntime;
 
-/// A command's failure, as its message with its causes.
+/// A command's failure: its kind, and its message with its causes.
 #[derive(Debug, Serialize, Type)]
 #[serde(transparent)]
-pub struct Error(String);
+pub struct Error(Failure);
 
 impl<E: Into<anyhow::Error>> From<E> for Error {
     fn from(error: E) -> Self {
-        Self(format!("{:#}", error.into()))
+        let failure = Failure::from(&error.into());
+        // In the log too, which otherwise says only that the command began. A
+        // warning, since an error would report every refused name as an issue.
+        tracing::warn!("{}", failure.message);
+        Self(failure)
     }
 }
 
@@ -100,6 +106,7 @@ pub fn handler() -> impl Fn(Invoke<CefRuntime>) -> bool + Send + Sync + 'static 
         import::import,
         export::export,
         keyboard::get_keyboard,
+        report::get_report,
         canvas::set_viewport,
         canvas::set_tool,
         canvas::set_brush,
@@ -184,6 +191,7 @@ pub fn bindings(types: &mut Types) -> Vec<Function> {
         import::import,
         export::export,
         keyboard::get_keyboard,
+        report::get_report,
         canvas::set_viewport,
         canvas::set_tool,
         canvas::set_brush,

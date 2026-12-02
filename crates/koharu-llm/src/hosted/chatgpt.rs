@@ -3,9 +3,10 @@
 
 use std::sync::Arc;
 
-use anyhow::{Context, Result, bail};
+use anyhow::{Context, Result, anyhow, bail};
 use futures::future::BoxFuture;
 use http::{HeaderValue, header::AUTHORIZATION, request::Parts};
+use koharu_runtime::Kind;
 use rig_core::{
     catalog::{Catalog, ModelSpec, ReasoningSupport},
     error::BoxError,
@@ -120,7 +121,7 @@ impl SignIn for Plan {
 /// The HTTP client for the signed-in plan's models.
 pub(super) fn http() -> Result<Http> {
     if koharu_config::secrets::get(PROVIDER_NAME)?.is_none() {
-        bail!("ChatGPT isn't signed in");
+        return Err(Kind::SignIn.of(anyhow!("ChatGPT isn't signed in")));
     }
     Ok(Http::signed_in(Plan(authenticator(
         DeviceCodeHandler::default(),

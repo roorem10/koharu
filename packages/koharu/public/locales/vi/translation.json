@@ -67,6 +67,44 @@
   "errors": {
     "actionFailed": "Không thể hoàn tất thao tác",
     "fatalTitle": "Koharu không thể tiếp tục",
+    "kind": {
+      "answer": {
+        "fix": "Hãy chạy lại, hoặc chọn mô hình khác trong Cài đặt.",
+        "title": "Không dùng được câu trả lời của mô hình"
+      },
+      "context": {
+        "fix": "Hãy chọn mô hình có cửa sổ ngữ cảnh lớn hơn trong Cài đặt.",
+        "title": "Văn bản quá dài đối với mô hình này"
+      },
+      "disk": {
+        "fix": "Hãy giải phóng dung lượng rồi thử lại.",
+        "title": "Ổ đĩa đã đầy"
+      },
+      "file": {
+        "fix": "Hãy dùng ảnh, tệp nén chứa ảnh hoặc PDF.",
+        "title": "Koharu không mở được tệp này"
+      },
+      "limit": {
+        "fix": "Hãy đợi một lát rồi thử lại, hoặc kiểm tra mức sử dụng gói của bạn với nhà cung cấp.",
+        "title": "Nhà cung cấp đang giới hạn yêu cầu"
+      },
+      "memory": {
+        "fix": "Hãy đóng các ứng dụng khác đang dùng GPU, hoặc chọn mô hình nhỏ hơn trong Cài đặt.",
+        "title": "Không đủ bộ nhớ cho mô hình này"
+      },
+      "network": {
+        "fix": "Hãy kiểm tra kết nối mạng hoặc proxy rồi thử lại.",
+        "title": "Không thể kết nối tới máy chủ"
+      },
+      "permission": {
+        "fix": "Hãy kiểm tra xem tệp có đang mở trong ứng dụng khác không và bạn có quyền ghi vào thư mục chứa tệp không.",
+        "title": "Koharu không được phép dùng tệp này"
+      },
+      "sign_in": {
+        "fix": "Hãy đăng nhập hoặc nhập khóa API cho nhà cung cấp này trong Cài đặt.",
+        "title": "Cần đăng nhập hoặc khóa API"
+      }
+    },
     "tryAgain": "Thử lại",
     "unknown": "Ứng dụng gặp lỗi chưa xác định."
   },
