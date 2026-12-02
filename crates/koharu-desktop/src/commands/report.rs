@@ -27,7 +27,12 @@ pub async fn get_report(handle: AppHandle<CefRuntime>, message: String) -> Resul
     // pasting alone.
     let log = fs_err::tokio::read(log).await.unwrap_or_default();
     let log = String::from_utf8_lossy(&log);
-    let lines: Vec<_> = log.lines().collect();
+    // Tauri logs every event it emits, and a download's progress alone fills
+    // the log with them.
+    let lines: Vec<_> = log
+        .lines()
+        .filter(|line| !line.contains("[tauri::manager]"))
+        .collect();
     let report = format!(
         "{message}\n\nKoharu {} on {} {}\n\n{}",
         package.version,
