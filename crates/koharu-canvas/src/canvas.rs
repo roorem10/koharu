@@ -994,11 +994,8 @@ impl Canvas {
             }
         }
         if let Some(typing) = &self.typing {
-            let map = typing.transform();
-            if let Some(bounds) = map.map_path(&typing.lettering().bounds().to_path(0.1), 0.1) {
-                overlay.outline(&bounds);
-            }
-            let to_screen = Projection::from(self.view.to_screen()) * map;
+            let to_screen = Projection::from(self.view.to_screen()) * typing.transform();
+            overlay.typing_outline(typing.lettering().bounds(), to_screen);
             overlay.composing(&typing.composing(), to_screen, typing.vertical());
             if typing.caret_shows(Instant::now()) {
                 overlay.caret(typing.caret(), to_screen);

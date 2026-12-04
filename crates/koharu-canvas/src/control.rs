@@ -517,7 +517,7 @@ fn offsets(quad: [Point; 4]) -> [f64; 4] {
 }
 
 /// `rect`'s corners, clockwise from the top left.
-fn corners(rect: Rect) -> [Point; 4] {
+pub(crate) fn corners(rect: Rect) -> [Point; 4] {
     let Rect { x0, y0, x1, y1 } = rect;
     [(x0, y0), (x1, y0), (x1, y1), (x0, y1)].map(Point::from)
 }

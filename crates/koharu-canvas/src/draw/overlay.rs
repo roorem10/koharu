@@ -9,7 +9,7 @@ use vello_gpu::peniko::{BlendMode, Color, Compose, Fill, Mix};
 
 use crate::{
     Colors,
-    control::{Control, Handle, Resize},
+    control::{Control, Handle, Resize, corners},
     draw::color,
     view::View,
 };
@@ -60,6 +60,57 @@ impl<'a, 'g> Overlay<'a, 'g> {
     /// A page path outlined a device pixel wide.
     pub fn outline(&mut self, path: &BezPath) {
         let path = self.view.to_screen() * path.clone();
+        let selection = color(self.colors.selection);
+        self.stroked(Stroke::new(self.view.scale()), selection, &path);
+    }
+
+    /// The text being typed outlined three device-independent pixels out
+    /// from `bounds`, which `map` takes to the viewport, so a caret at a
+    /// line's edge doesn't hide under it. Each side moves out on screen, so
+    /// the gap holds however the text is stretched, skewed or put in
+    /// perspective.
+    pub fn typing_outline(&mut self, bounds: Rect, map: Projection) {
+        let out = 3.0 * self.view.scale();
+        let Some(corners) = corners(bounds)
+            .into_iter()
+            .map(|corner| map.map(corner))
+            .collect::<Option<Vec<_>>>()
+        else {
+            return;
+        };
+        // Each side runs from its corner to the next, and turns out of the
+        // text by the way the corners wind. An empty text's side of no length
+        // runs square to the side before it, round its caret.
+        let winding = (0..4)
+            .map(|i| corners[i].to_vec2().cross(corners[(i + 1) % 4].to_vec2()))
+            .sum::<f64>()
+            .signum();
+        let runs = (0..4)
+            .map(|i| corners[(i + 1) % 4] - corners[i])
+            .collect::<Vec<_>>();
+        let Some(moved) = (0..4)
+            .map(|i| {
+                let run = Some(runs[i]).filter(|run| run.hypot2() > 0.0).or_else(|| {
+                    Some(runs[(i + 3) % 4].turn_90() * winding).filter(|run| run.hypot2() > 0.0)
+                })?;
+                let at = corners[i] - run.turn_90().normalize() * winding * out;
+                Some(Line::new(at, at + run))
+            })
+            .collect::<Option<Vec<_>>>()
+        else {
+            return;
+        };
+        // Each corner where the two sides meeting there cross once moved.
+        let Some(corners) = (0..4)
+            .map(|i| moved[(i + 3) % 4].crossing_point(moved[i]))
+            .collect::<Option<Vec<_>>>()
+        else {
+            return;
+        };
+        let mut path = BezPath::new();
+        path.move_to(corners[0]);
+        corners[1..].iter().for_each(|&corner| path.line_to(corner));
+        path.close_path();
         let selection = color(self.colors.selection);
         self.stroked(Stroke::new(self.view.scale()), selection, &path);
     }
