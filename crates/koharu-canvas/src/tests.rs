@@ -1198,6 +1198,164 @@ fn a_click_types_point_text_and_a_drag_box_text_each_added_on_commit() {
     );
 }
 
+/// A press away from a text being typed commits it and goes on as a press,
+/// though the host shows the commit before the press is released.
+#[test]
+fn a_click_away_from_typed_text_commits_it_and_starts_typing_there() {
+    let Some(mut fixture) = unscaled(Vec::new()) else {
+        return;
+    };
+    fixture.canvas.set_tool(Tool::Text);
+    let effects = gesture(&mut fixture.canvas, (30.0, 40.0), (30.0, 40.0));
+    assert!(apply(&mut fixture, effects).is_empty());
+    type_text(&mut fixture.canvas, "a");
+    let effects = fixture
+        .canvas
+        .input(down((150.0, 120.0), Modifiers::default()))
+        .expect("input");
+    assert_eq!(apply(&mut fixture, effects), ["add_text"]);
+    let effects = fixture.canvas.input(up(1, (150.0, 120.0))).expect("input");
+    assert!(apply(&mut fixture, effects).is_empty());
+    type_text(&mut fixture.canvas, "b");
+    let effects = press_key(&mut fixture.canvas, NamedKey::Enter, Code::Enter, CONTROL);
+    assert_eq!(apply(&mut fixture, effects), ["add_text"]);
+    let [_, second] = layers(&fixture)[..] else {
+        panic!("two layers");
+    };
+    let value = layer(&fixture, second);
+    assert_eq!(value["content"], json!([{"insert": "b"}]));
+    assert_eq!(
+        value["transform"],
+        json!([[1.0, 0.0, 150.0], [0.0, 1.0, 120.0]])
+    );
+}
+
+/// Keys typed after a press on another text, before the pointer moves or
+/// lets go, go into that text, as the press opened it.
+#[test]
+fn keys_after_a_press_on_another_text_type_into_it() {
+    let text = |content: &str, y: f64| {
+        json!({"op": "add_layer", "page": "$page", "index": 0, "layer": {
+            "kind": "text", "content": content,
+            "frame": {"box": {"bounds": {"x": 0, "y": 0, "width": 100, "height": 40}}},
+            "transform": [[1.0, 0.0, 20.0], [0.0, 1.0, y]],
+        }})
+    };
+    let Some(mut fixture) = unscaled_of((300, 200), vec![text("One", 20.0), text("Two", 120.0)])
+    else {
+        return;
+    };
+    fixture.canvas.set_tool(Tool::Text);
+    let effects = gesture(&mut fixture.canvas, (30.0, 35.0), (30.0, 35.0));
+    apply(&mut fixture, effects);
+    type_text(&mut fixture.canvas, "x");
+    let effects = fixture
+        .canvas
+        .input(down((30.0, 135.0), Modifiers::default()))
+        .expect("input");
+    assert_eq!(apply(&mut fixture, effects), ["set_text"]);
+    // A key the text leaves, such as F7 for the Layers panel, still goes
+    // to the host; the selection of the text pressed comes with the next.
+    let f7 = key_down(Key::Named(NamedKey::F7), Code::F7, Modifiers::default());
+    assert!(fixture.canvas.key(&f7).expect("a key").is_none());
+    let y = key_down(Key::Character("y".into()), Code::KeyY, Modifiers::default());
+    let effects = fixture.canvas.key(&y).expect("a key").expect("typed");
+    assert_eq!(selections(&effects).len(), 1);
+    let effects = fixture.canvas.input(up(1, (30.0, 135.0))).expect("input");
+    apply(&mut fixture, effects);
+    let effects = press_key(&mut fixture.canvas, NamedKey::Enter, Code::Enter, CONTROL);
+    assert_eq!(apply(&mut fixture, effects), ["set_text"]);
+    let content = |fixture: &Fixture, id| {
+        let value = layer(fixture, id);
+        value["content"][0]["insert"]
+            .as_str()
+            .expect("text")
+            .to_owned()
+    };
+    // Each text holds its own key, wherever its press put the caret.
+    let contents: Vec<String> = layers(&fixture)
+        .into_iter()
+        .map(|id| content(&fixture, id))
+        .collect();
+    let holds = |key: char, text: &str| {
+        contents
+            .iter()
+            .any(|c| c.contains(key) && c.replacen(key, "", 1) == text)
+    };
+    assert!(holds('x', "One") && holds('y', "Two"), "{contents:?}");
+}
+
+/// A press on the rotate handle of a point text being typed, which typing
+/// widened, commits it and turns it about the middle of the text as
+/// committed, as the same press turns that text when it was never typed.
+#[test]
+fn a_rotate_started_by_a_commit_turns_the_committed_text() {
+    let text = |content: &str| {
+        vec![
+            json!({"op": "add_layer", "page": "$page", "index": 0, "layer": {
+                "kind": "text", "content": content,
+                "transform": [[1.0, 0.0, 40.0], [0.0, 1.0, 80.0]],
+            }}),
+        ]
+    };
+    // The rotate handle and the middle of the text's frame, from the
+    // selection's bounds, which reach past each handle.
+    let handle = |canvas: &Canvas| {
+        let bounds = canvas.selection_bounds().expect("a selection");
+        let top = bounds.y0 + crate::control::REACH;
+        let middle = (top + 16.0 + bounds.y1 - crate::control::REACH) / 2.0;
+        ((bounds.center().x, top), (bounds.center().x, middle))
+    };
+    // The host shows each event's edits before the next event.
+    let turn = |fixture: &mut Fixture, from: (f64, f64)| {
+        let to = (from.0 + 40.0, from.1 + 30.0);
+        let mut labels = Vec::new();
+        for event in [down(from, Modifiers::default()), drag(1, to), up(1, to)] {
+            let effects = fixture.canvas.input(event).expect("input");
+            labels.extend(apply(fixture, effects));
+        }
+        labels
+    };
+    let Some(mut typed) = unscaled_of((300, 200), text("Hi there, and more")) else {
+        return;
+    };
+    let layer_id = layers(&typed)[0];
+    typed.canvas.select(vec![layer_id]);
+    let (from, _) = handle(&typed.canvas);
+    assert_eq!(turn(&mut typed, from), ["rotate"]);
+    let expected = layer(&typed, layer_id)["transform"].clone();
+
+    let Some(mut fixture) = unscaled_of((300, 200), text("Hi")) else {
+        return;
+    };
+    let layer_id = layers(&fixture)[0];
+    fixture.canvas.select(vec![layer_id]);
+    let (_, middle) = handle(&fixture.canvas);
+    fixture
+        .canvas
+        .input(PointerEvent::Down(PointerButtonEvent {
+            button: Some(PointerButton::Primary),
+            pointer: mouse(1),
+            state: PointerState {
+                count: 2,
+                ..state(middle, Modifiers::default())
+            },
+        }))
+        .expect("input");
+    fixture.canvas.input(up(1, middle)).expect("input");
+    press_key(
+        &mut fixture.canvas,
+        NamedKey::End,
+        Code::End,
+        Modifiers::default(),
+    );
+    type_text(&mut fixture.canvas, " there, and more");
+    assert_eq!(turn(&mut fixture, from), ["set_text", "rotate"]);
+    let value = layer(&fixture, layer_id);
+    assert_eq!(value["content"], json!([{"insert": "Hi there, and more"}]));
+    assert_eq!(value["transform"], expected);
+}
+
 /// The magic wand marks the clicked colour, only what joins the click while
 /// Contiguous is on, and reads the page without its lettering, so a text over
 /// the colour cuts no hole in the area.

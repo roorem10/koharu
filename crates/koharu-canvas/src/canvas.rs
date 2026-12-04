@@ -107,6 +107,13 @@ pub struct Canvas {
     /// What the last draw showed: a draw that would show the same does
     /// nothing.
     drawn: Option<Look>,
+    /// A press that committed typing, which goes on at the next pointer,
+    /// key, or input method event, on the page as the host shows the commit
+    /// by then.
+    pressed: Option<(u64, Option<PointerButton>, Sample)>,
+    /// What that press answered once it went on, for the host with the next
+    /// event the canvas takes.
+    answered: Vec<Effect>,
 }
 
 /// What a draw shows: everything it reads, compared in one place.
@@ -178,6 +185,8 @@ impl Canvas {
             generation: 0,
             target: None,
             drawn: None,
+            pressed: None,
+            answered: Vec::new(),
         }
     }
 
@@ -224,6 +233,7 @@ impl Canvas {
         if other {
             self.deselect();
             self.source = None;
+            self.pressed = None;
         }
         self.snapshot = Some(snapshot);
         self.generation += 1;
@@ -236,7 +246,7 @@ impl Canvas {
         let shown = |facing: Option<&Facing>| facing.map(|f| (f.snapshot.page().id, f.side));
         let other = shown(self.facing.as_ref()) != shown(facing.as_ref());
         if facing.is_some() {
-            self.gesture = None;
+            self.cancel();
         }
         self.facing = facing;
         self.generation += 1;
@@ -402,8 +412,11 @@ impl Canvas {
         }
     }
 
+    /// Whether the canvas takes the keys and the input method: while
+    /// typing, and while a press that committed typing waits to go on, as it
+    /// may open another text to type into.
     pub fn is_typing(&self) -> bool {
-        self.typing.is_some()
+        self.typing.is_some() || self.pressed.is_some()
     }
 
     /// The text being typed into, for the host's type bar; `None` when
@@ -432,6 +445,7 @@ impl Canvas {
     /// The input method's composition while typing, `selected` being the
     /// part it has selected; empty when it stops composing.
     pub fn compose(&mut self, text: &str, selected: Option<(usize, usize)>) -> anyhow::Result<()> {
+        self.resume()?;
         let selected = selected.map(|(start, end)| start..end);
         match &mut self.typing {
             Some(typing) => typing.compose(text, selected),
@@ -442,6 +456,7 @@ impl Canvas {
     /// Types `text` while typing, as the input method commits it or a paste
     /// does.
     pub fn insert(&mut self, text: &str) -> anyhow::Result<()> {
+        self.resume()?;
         match &mut self.typing {
             Some(typing) => typing.insert(text),
             None => Ok(()),
@@ -490,6 +505,21 @@ impl Canvas {
     pub fn key(&mut self, event: &KeyboardEvent) -> anyhow::Result<Option<Vec<Effect>>> {
         if self.facing.is_some() {
             return Ok(None);
+        }
+        // A key before the next pointer event goes on with the press first,
+        // so what it types goes into the text that press opens. What the
+        // press answers waits for an event the canvas takes, so a key it
+        // leaves still goes to the host.
+        self.resume()?;
+        if !self.answered.is_empty() {
+            let answered = std::mem::take(&mut self.answered);
+            return Ok(match self.key(event)? {
+                Some(keyed) => Some([answered, keyed].concat()),
+                None => {
+                    self.answered = answered;
+                    None
+                }
+            });
         }
         if let Some(typing) = &mut self.typing {
             return Ok(match typing.key(event)? {
@@ -564,6 +594,7 @@ impl Canvas {
     /// Drops a gesture in progress; it writes nothing.
     pub fn cancel(&mut self) {
         self.gesture = None;
+        self.pressed = None;
     }
 
     /// The pointer's shape, in CSS's names: the running gesture's, a
@@ -599,6 +630,7 @@ impl Canvas {
         if self.facing.is_some() {
             return Ok(Vec::new());
         }
+        self.resume()?;
         let effects = match event {
             PointerEvent::Down(PointerButtonEvent {
                 button,
@@ -668,7 +700,8 @@ impl Canvas {
                 }
             }
         };
-        Ok(self.apply(effects))
+        let answered = std::mem::take(&mut self.answered);
+        Ok([answered, self.apply(effects)].concat())
     }
 
     /// What tools read: `None` before a frame is shown.
@@ -686,6 +719,17 @@ impl Canvas {
             colors: self.colors,
             session: &self.session,
         })
+    }
+
+    /// Goes on with the press that committed typing, if one waits; what it
+    /// answers waits in `answered`.
+    fn resume(&mut self) -> anyhow::Result<()> {
+        if let Some((pointer, button, sample)) = self.pressed.take() {
+            let effects = self.down(pointer, button, sample)?;
+            let effects = self.apply(effects);
+            self.answered.extend(effects);
+        }
+        Ok(())
     }
 
     fn down(
@@ -718,6 +762,16 @@ impl Canvas {
                 return Ok(Vec::new());
             }
             effects = self.commit_typing();
+            // The press goes on at the next pointer, key, or input method
+            // event, once the host shows the commit, so its gesture starts from the text as
+            // committed, not dropped by that show as another writer's change.
+            if effects
+                .iter()
+                .any(|effect| matches!(effect, Effect::Edit(_)))
+            {
+                self.pressed = Some((pointer, button, sample));
+                return Ok(effects);
+            }
         }
         let Some(cx) = self.context() else {
             return Ok(effects);
