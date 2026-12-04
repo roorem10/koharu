@@ -70,27 +70,37 @@ impl Typing {
                 self.edge(*edge == NamedKey::End, word, shift);
                 taken
             }
-            Key::Character(text) if chord => match text.to_lowercase().as_str() {
-                "a" => {
-                    self.select_all();
-                    taken
-                }
-                "c" => Keyed::Taken(self.copied()),
-                "x" => {
-                    let copied = self.copied();
-                    // A caret has nothing to cut; `delete` there would take
-                    // the grapheme before it.
-                    if !copied.is_empty() {
-                        self.delete(false, false)?;
+            Key::Character(text) if chord => {
+                // A chord's letter is the one the layout types, as the
+                // editor's shortcuts take it, and on a layout without Latin
+                // letters, such as Russian, its key's on a US layout, as
+                // Windows gives a shortcut's virtual key.
+                let letter = match text.is_ascii() {
+                    true => text.to_lowercase(),
+                    false => event.code.to_string().replace("Key", "").to_lowercase(),
+                };
+                match letter.as_str() {
+                    "a" => {
+                        self.select_all();
+                        taken
                     }
-                    Keyed::Taken(copied)
+                    "c" => Keyed::Taken(self.copied()),
+                    "x" => {
+                        let copied = self.copied();
+                        // A caret has nothing to cut; `delete` there would
+                        // take the grapheme before it.
+                        if !copied.is_empty() {
+                            self.delete(false, false)?;
+                        }
+                        Keyed::Taken(copied)
+                    }
+                    "v" => Keyed::Taken(vec![Effect::Paste]),
+                    // Undo and redo inside a session aren't kept; the
+                    // history's would change the text under it.
+                    "z" | "y" => taken,
+                    _ => Keyed::Pass,
                 }
-                "v" => Keyed::Taken(vec![Effect::Paste]),
-                // Undo and redo inside a session aren't kept; the history's
-                // would change the text under it.
-                "z" | "y" => taken,
-                _ => Keyed::Pass,
-            },
+            }
             // Alt alone opens a menu by its letter, except on macOS, where
             // Option types the layout's other characters, such as … and ç.
             Key::Character(_) if modifiers.alt() && !word && !cfg!(target_os = "macos") => {
