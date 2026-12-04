@@ -33,6 +33,16 @@ impl Typing {
         let chord = (word && !modifiers.alt()) || modifiers.meta();
         let vertical = self.base.direction == Direction::Vertical;
         let taken = Keyed::Taken(Vec::new());
+        // A chord's letter is the one the layout types, as the editor's
+        // shortcuts take it, and on a layout without Latin letters, such as
+        // Russian, its key's on a US layout, as Windows gives a shortcut's
+        // virtual key.
+        let letter = match &event.key {
+            Key::Character(text) if !text.is_ascii() => event.code.to_string().replace("Key", ""),
+            Key::Character(text) => text.clone(),
+            _ => String::new(),
+        }
+        .to_lowercase();
         Ok(match &event.key {
             Key::Named(NamedKey::Escape) => Keyed::Cancel,
             Key::Named(NamedKey::Enter) if word || event.code == Code::NumpadEnter => Keyed::Commit,
@@ -70,7 +80,7 @@ impl Typing {
                 self.edge(*edge == NamedKey::End, word, shift);
                 taken
             }
-            Key::Character(text) if chord => match text.to_lowercase().as_str() {
+            Key::Character(_) if chord => match letter.as_str() {
                 "a" => {
                     self.select_all();
                     taken
