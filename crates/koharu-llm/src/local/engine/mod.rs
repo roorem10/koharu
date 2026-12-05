@@ -23,13 +23,17 @@ use std::{
 
 use anyhow::{Context, Result, bail, ensure};
 use koharu_llama::{
+    DecodeError,
     context::LlamaContext,
     llama_batch::LlamaBatch,
     model::LlamaModel,
-    mtmd::{MtmdBitmap, MtmdContext, MtmdInputChunks, MtmdInputText, mtmd_default_marker},
-    speculative::MtpSpeculative,
+    mtmd::{
+        MtmdBitmap, MtmdContext, MtmdEvalError, MtmdInputChunks, MtmdInputText, mtmd_default_marker,
+    },
+    speculative::{MtpSpeculative, MtpSpeculativeError},
     token::LlamaToken,
 };
+use koharu_llama_sys::LLAMA_RS_STATUS_EXCEPTION;
 use koharu_runtime::{Library, Turn};
 use llguidance::ParserFactory;
 use rig_core::error::{ErrorKind, ErrorReport, ProviderError};
@@ -109,7 +113,7 @@ pub(super) fn serve(
     };
     let started = Template::new(&model)
         .and_then(|template| Ok((template, Engine::new(&model, &files, size)?)));
-    let (template, engine) = match started {
+    let (template, mut engine) = match started {
         Ok(started) => started,
         Err(error) => return drop(ready.send(Err(error))),
     };
@@ -119,8 +123,23 @@ pub(super) fn serve(
         context: size.context,
     };
     drop(turn);
-    if ready.send(Ok(loaded)).is_ok() {
-        engine.run(&queue);
+    if ready.send(Ok(loaded)).is_err() {
+        return;
+    }
+    let mut waiting = VecDeque::new();
+    // The old context's memory is given back before the new one takes its own.
+    while let Some(left) = engine.run(&queue, waiting) {
+        waiting = left;
+        let _turn = Turn::take(Library::Ggml);
+        engine = match Engine::new(&model, &files, size) {
+            Ok(engine) => engine,
+            Err(error) => {
+                for job in waiting {
+                    let _ = job.frames.send(Err(failure(&error)));
+                }
+                return;
+            }
+        };
     }
 }
 
@@ -264,8 +283,9 @@ impl<'m> Engine<'m> {
         })
     }
 
-    fn run(mut self, queue: &Receiver<Job>) {
-        let mut waiting = VecDeque::new();
+    /// Serves `queue` until every sender is gone, or, once the GPU fails a
+    /// graph, fails the requests under way and answers the ones still waiting.
+    fn run(mut self, queue: &Receiver<Job>, mut waiting: VecDeque<Job>) -> Option<VecDeque<Job>> {
         let mut running: Vec<Sequence> = Vec::new();
         let mut free: Vec<i32> = (0..self.size.sequences as i32).rev().collect();
         let mut turn = None;
@@ -274,7 +294,7 @@ impl<'m> Engine<'m> {
                 turn = None;
                 match queue.recv() {
                     Ok(job) => waiting.push_back(job),
-                    Err(_) => return,
+                    Err(_) => return None,
                 }
             }
             turn.get_or_insert_with(|| Turn::take(Library::Ggml)).pass();
@@ -290,11 +310,17 @@ impl<'m> Engine<'m> {
                     Ok(None) => {}
                     Err(error) => {
                         let _ = job.frames.send(Err(failure(&error)));
+                        if lost(&error) {
+                            for sequence in running {
+                                let _ = sequence.frames.send(Err(failure(&error)));
+                            }
+                            return Some(waiting);
+                        }
                     }
                 }
             }
-            if !running.is_empty() {
-                self.step(&mut running, &mut free);
+            if !running.is_empty() && self.step(&mut running, &mut free) {
+                return Some(waiting);
             }
         }
     }
@@ -417,7 +443,8 @@ impl<'m> Engine<'m> {
         Ok(self.take(&mut sequence, token)?.then_some(sequence))
     }
 
-    fn step(&mut self, running: &mut Vec<Sequence>, free: &mut Vec<i32>) {
+    /// Answers whether the GPU failed, after failing every running sequence.
+    fn step(&mut self, running: &mut Vec<Sequence>, free: &mut Vec<i32>) -> bool {
         running.retain(|sequence| {
             let open = !sequence.frames.is_closed();
             if !open {
@@ -426,22 +453,22 @@ impl<'m> Engine<'m> {
             open
         });
         if running.is_empty() {
-            return;
+            return false;
         }
         if matches!(self.context, Decoder::Drafted(_))
             && let [sequence] = running.as_mut_slice()
             && sequence.tracked
         {
-            let going = self.step_drafted(sequence).unwrap_or_else(|error| {
-                let _ = sequence.frames.send(Err(failure(&error)));
+            let stepped = self.step_drafted(sequence);
+            if let Err(error) = &stepped {
+                let _ = sequence.frames.send(Err(failure(error)));
                 self.forget(sequence.id);
-                false
-            });
-            if !going {
+            }
+            if !matches!(stepped, Ok(true)) {
                 free.push(sequence.id);
                 running.clear();
             }
-            return;
+            return stepped.as_ref().is_err_and(lost);
         }
         let decoded = (|| -> Result<()> {
             self.batch.clear();
@@ -459,7 +486,7 @@ impl<'m> Engine<'m> {
                 self.forget(sequence.id);
                 free.push(sequence.id);
             }
-            return;
+            return lost(&error);
         }
         let mut index = 0;
         running.retain_mut(|sequence| {
@@ -481,6 +508,7 @@ impl<'m> Engine<'m> {
             }
             going
         });
+        false
     }
 
     /// Sends what `token` adds to the reply, or its end; answers whether the
@@ -640,6 +668,23 @@ fn text_tokens(chunks: &MtmdInputChunks) -> Vec<LlamaToken> {
         .filter_map(|chunk| chunk.text_tokens().map(<[LlamaToken]>::to_vec))
         .flatten()
         .collect()
+}
+
+/// Whether `error` is the GPU failing a graph, after which Metal's backend
+/// fails every later one until it's made again (`ggml_metal_graph_compute`,
+/// ggml/src/ggml-metal/ggml-metal-context.m at b12973). A decode reports it as
+/// -3, the projector's encode as 1, and the drafter's as an exception.
+fn lost(error: &anyhow::Error) -> bool {
+    error.chain().any(|cause| {
+        matches!(
+            cause.downcast_ref::<DecodeError>(),
+            Some(DecodeError::Unknown(-3))
+        ) || matches!(
+            cause.downcast_ref::<MtmdEvalError>(),
+            Some(MtmdEvalError::EvalFailure(-3 | 1))
+        ) || cause.downcast_ref::<MtpSpeculativeError>()
+            == Some(&MtpSpeculativeError::Status(LLAMA_RS_STATUS_EXCEPTION))
+    })
 }
 
 fn failure(error: &anyhow::Error) -> ProviderError {
