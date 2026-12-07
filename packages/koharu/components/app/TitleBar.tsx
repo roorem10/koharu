@@ -3,7 +3,7 @@
 import * as Sentry from '@sentry/nextjs'
 import { useIsMutating, useMutation } from '@tanstack/react-query'
 import { invoke } from '@tauri-apps/api/core'
-import { openUrl } from '@tauri-apps/plugin-opener'
+import { openUrl, revealItemsInDir } from '@tauri-apps/plugin-opener'
 import { BookOpen, FilePlus2, FolderOpen, LoaderCircle, PenLine } from 'lucide-react'
 import Image from 'next/image'
 import { useState, type ComponentProps } from 'react'
@@ -15,6 +15,7 @@ import { useMacOS, WindowControls } from '@/components/app/WindowChrome'
 import { Choice } from '@/components/controls/Choice'
 import { zoomStep } from '@/components/editor/CanvasWorkspace'
 import { allLayers, removableLayers } from '@/lib/document'
+import i18n from '@/lib/i18n'
 import {
   send,
   useCommand,
@@ -61,6 +62,7 @@ import {
   MenubarTrigger as UiMenubarTrigger,
 } from '@koharu/ui/components/menubar'
 import { Slider } from '@koharu/ui/components/slider'
+import { toast } from '@koharu/ui/components/toast'
 import { ToggleGroup, ToggleGroupItem } from '@koharu/ui/components/toggle-group'
 import { cn } from '@koharu/ui/lib/utils'
 
@@ -491,11 +493,42 @@ function useExport(label: ExportLabel, onReplacing: (replacing: Replacing) => vo
   return useCommand(
     ['export', label],
     async (pages: PageId[] | null, format: ExportFormat) => {
-      const destination = await commands.export(pages, format, null)
-      if (destination !== null) onReplacing({ label, pages, format, destination })
+      const exported = await commands.export(pages, format, null)
+      if (exported.kind === 'replacing')
+        onReplacing({ label, pages, format, destination: exported.destination })
+      else showExported(exported.files)
     },
     label,
   )
+}
+
+/** Says an export finished, with a button that shows the files written in the file manager, as
+ * Lightroom's After Export: Show in Explorer/Finder does. A canceled pick wrote none. */
+function showExported(files: string[]) {
+  if (files.length === 0) return
+  const { userAgent } = navigator
+  toast.add({
+    type: 'success',
+    title: i18n.t('export.done'),
+    // Under the title, not as the toast's action beside it, where a label as long as French's or
+    // Spanish's squeezes the title to a letter a line.
+    description: (
+      <Button
+        variant='outline'
+        size='xs'
+        className='text-popover-foreground'
+        onClick={() => send(revealItemsInDir, files)}
+      >
+        {i18n.t(
+          userAgent.includes('Macintosh')
+            ? 'export.showInFinder'
+            : userAgent.includes('Windows')
+              ? 'export.showInExplorer'
+              : 'export.showInFileManager',
+        )}
+      </Button>
+    ),
+  })
 }
 
 /** The formats the pages go out in, all of them when `pages` is null. JPEG, WebP, and CBZ ask for
@@ -642,7 +675,14 @@ function ReplaceDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const { t } = useTranslation()
-  const { run } = useCommand(['export', replacing.label], commands.export, replacing.label)
+  const { run } = useCommand(
+    ['export', replacing.label],
+    async (pages: PageId[] | null, format: ExportFormat, destination: string) => {
+      const exported = await commands.export(pages, format, destination)
+      if (exported.kind === 'written') showExported(exported.files)
+    },
+    replacing.label,
+  )
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>

@@ -73,12 +73,16 @@
     "unknown": "The native application returned an unknown error."
   },
   "export": {
+    "done": "Export finished",
     "export": "Export",
     "imageFormat": "Image format",
     "quality": "Quality",
     "replace": "Replace",
     "replaceDescription": "{{folder}} already holds files of this type. Exported files replace any with the same names, and that can’t be undone.",
     "replaceTitle": "Replace files with the same names?",
+    "showInExplorer": "Show in Explorer",
+    "showInFileManager": "Show in File Manager",
+    "showInFinder": "Show in Finder",
     "title": "Export {{format}}"
   },
   "feedback": {

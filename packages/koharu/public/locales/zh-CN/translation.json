@@ -73,12 +73,16 @@
     "unknown": "原生应用返回了未知错误。"
   },
   "export": {
+    "done": "导出完成",
     "export": "导出",
     "imageFormat": "图片格式",
     "quality": "质量",
     "replace": "替换",
     "replaceDescription": "{{folder}} 中已有此格式的文件。导出的文件会替换同名文件，且无法撤销。",
     "replaceTitle": "替换同名文件？",
+    "showInExplorer": "在资源管理器中显示",
+    "showInFileManager": "在文件管理器中显示",
+    "showInFinder": "在访达中显示",
     "title": "导出为 {{format}}"
   },
   "feedback": {

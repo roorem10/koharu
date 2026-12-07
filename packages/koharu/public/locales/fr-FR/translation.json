@@ -73,12 +73,16 @@
     "unknown": "L’application native a renvoyé une erreur inconnue."
   },
   "export": {
+    "done": "Exportation terminée",
     "export": "Exporter",
     "imageFormat": "Format d’image",
     "quality": "Qualité",
     "replace": "Remplacer",
     "replaceDescription": "{{folder}} contient déjà des fichiers de ce type. Les fichiers exportés remplacent ceux qui portent le même nom, de façon irréversible.",
     "replaceTitle": "Remplacer les fichiers portant le même nom ?",
+    "showInExplorer": "Afficher dans l’Explorateur",
+    "showInFileManager": "Afficher dans le dossier",
+    "showInFinder": "Afficher dans le Finder",
     "title": "Exporter en {{format}}"
   },
   "feedback": {

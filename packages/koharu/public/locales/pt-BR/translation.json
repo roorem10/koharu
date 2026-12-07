@@ -73,12 +73,16 @@
     "unknown": "O aplicativo nativo retornou um erro desconhecido."
   },
   "export": {
+    "done": "Exportação concluída",
     "export": "Exportar",
     "imageFormat": "Formato de imagem",
     "quality": "Qualidade",
     "replace": "Substituir",
     "replaceDescription": "{{folder}} já contém arquivos deste tipo. Os arquivos exportados substituem os que tiverem o mesmo nome, e isso não pode ser desfeito.",
     "replaceTitle": "Substituir os arquivos com o mesmo nome?",
+    "showInExplorer": "Mostrar no Explorador",
+    "showInFileManager": "Mostrar no gerenciador de arquivos",
+    "showInFinder": "Mostrar no Finder",
     "title": "Exportar {{format}}"
   },
   "feedback": {
