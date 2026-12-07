@@ -1,10 +1,14 @@
 //! The agent panel: the in-app agent's run on the open project, one at a
 //! time, in the project's conversation, both of which close with it. Its
-//! settings are the preferences' `[agent]`.
+//! settings are the preferences' `[agent]`. Settings also shows whether the
+//! MCP server serves outside agents.
 
-use std::sync::{
-    Arc,
-    atomic::{AtomicU64, Ordering},
+use std::{
+    io,
+    sync::{
+        Arc,
+        atomic::{AtomicU64, Ordering},
+    },
 };
 
 use anyhow::Context as _;
@@ -18,7 +22,7 @@ use tokio_util::task::AbortOnDropHandle;
 use tracing::Instrument as _;
 
 use super::{Result, export::Export, import::Import};
-use crate::app::App;
+use crate::app::{App, MCP_PORT};
 
 /// The agent's runs, numbered in the order they started.
 static RUNS: AtomicU64 = AtomicU64::new(0);
@@ -118,6 +122,49 @@ pub fn reset_agent(app: State<'_, Arc<App>>) {
         project.run = None;
         project.conversation = None;
     }
+}
+
+/// Whether the MCP server serves, and where, or why it doesn't.
+#[derive(Debug, Serialize, Type)]
+#[serde(tag = "type", rename_all = "snake_case")]
+pub enum McpStatus {
+    Serving {
+        url: String,
+    },
+    /// Another program listens on its port.
+    PortTaken {
+        port: u16,
+    },
+    Failed {
+        error: String,
+    },
+}
+
+/// How the MCP server stands; none before the app starts.
+#[tauri::command]
+#[specta::specta]
+pub fn get_mcp_status(app: State<'_, Arc<App>>) -> Option<McpStatus> {
+    app.mcp.lock().as_ref().map(|mcp| match mcp {
+        Ok(server) => McpStatus::Serving { url: server.url() },
+        Err(error)
+            if error
+                .downcast_ref::<io::Error>()
+                .is_some_and(|error| error.kind() == io::ErrorKind::AddrInUse) =>
+        {
+            McpStatus::PortTaken { port: MCP_PORT }
+        }
+        Err(error) => McpStatus::Failed {
+            error: format!("{error:#}"),
+        },
+    })
+}
+
+/// Serves MCP again, as Settings' Retry asks after it couldn't.
+#[tauri::command]
+#[specta::specta]
+pub async fn serve_mcp(app: State<'_, Arc<App>>) -> Result<()> {
+    app.serve_mcp().await;
+    Ok(())
 }
 
 /// The open project's conversation with the agent on `model`, made on its

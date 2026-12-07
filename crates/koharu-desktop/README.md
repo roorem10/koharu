@@ -47,7 +47,10 @@ do: with the scene's own queries and edits, its undo and redo, and its history.
   that takes a page away.
 - **Outside agents** reach the open project over MCP at `127.0.0.1:7878`, always
   on, with the same tools as the agent panel. The port is fixed so a client's
-  settings stay valid from one launch to the next.
+  settings stay valid from one launch to the next. Settings shows whether the
+  server is running, with its address to copy, as Figma's desktop app shows its
+  own [Figma MCP server]; when another program has the port, it says so, and
+  Retry serves it once that program lets go.
 
 ## 3. Projects
 
@@ -116,6 +119,7 @@ Read in November and December 2026.
 - Chromium: [Chromium X11 Vulkan surface]
 - Tauri: [Tauri installer], [Tauri app directories]
 - Clip Studio Paint: [Clip Studio Paint user data]
+- Figma: [Figma MCP server]
 
 [Pointer Events]: https://www.w3.org/TR/pointerevents3/#the-button-property
 [CSS Color 4]: https://www.w3.org/TR/css-color-4/#tagged-images
@@ -125,3 +129,4 @@ Read in November and December 2026.
 [Tauri installer]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi#L546-L547
 [Tauri app directories]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-utils/src/config.rs#L3617-L3637
 [Clip Studio Paint user data]: https://support.clip-studio.com/en-us/faq/articles/20210039
+[Figma MCP server]: https://help.figma.com/hc/en-us/articles/35281186390679

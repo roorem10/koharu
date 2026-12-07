@@ -735,6 +735,13 @@ export type Mask = {
 
 export type MaskMode = 'add' | 'subtract' | 'intersect'
 
+/**  Whether the MCP server serves, and where, or why it doesn't. */
+export type McpStatus =
+  | { type: 'serving'; url: string }
+  /**  Another program listens on its port. */
+  | { type: 'port_taken'; port: number }
+  | { type: 'failed'; error: string }
+
 /**  A device's memory, in bytes. */
 export type Memory = {
   free: number
@@ -1571,6 +1578,11 @@ export const commands = {
     runner('stop_agent', (options) => invoke<null>('stop_agent', { run }, options)),
   /** Starts the open project's conversation over, as a chat app's new chat does: the run going stops, and the next run begins a new conversation. */
   resetAgent: () => runner('reset_agent', (options) => invoke<null>('reset_agent', {}, options)),
+  /** How the MCP server stands; none before the app starts. */
+  getMcpStatus: () =>
+    runner('get_mcp_status', (options) => invoke<McpStatus | null>('get_mcp_status', {}, options)),
+  /** Serves MCP again, as Settings' Retry asks after it couldn't. */
+  serveMcp: () => runner('serve_mcp', (options) => invoke<null>('serve_mcp', {}, options)),
   getPreferences: () =>
     runner('get_preferences', (options) => invoke<Preferences>('get_preferences', {}, options)),
   /** Saves every section, hands each to its owner, and answers them as the file holds them now. */

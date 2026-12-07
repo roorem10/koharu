@@ -1,6 +1,6 @@
 ---
 title: 'Settings'
-description: 'Find the controls for appearance, the canvas, keyboard shortcuts, models, providers, translation, fonts, and site sign-ins.'
+description: 'Find the controls for appearance, the canvas, keyboard shortcuts, models, providers, the MCP server, translation, fonts, and site sign-ins.'
 ---
 
 Open **File → Settings**, the settings button in the page list, or the one on the start screen. Changes save automatically after a short delay; choose **Back to editor** to return.
@@ -24,6 +24,10 @@ Choose a model for each stage: the detector, recognizer, inpainter, and translat
 ## Providers
 
 Add API keys, sign in to subscriptions, and set base URLs for the connections listed in [translation providers](/models/providers). Keys and sign-ins are stored encrypted on this device; base URLs are saved in `config.toml`.
+
+## Agent
+
+Shows whether the MCP server that agents in other programs connect to is running, and its address, which **Copy** copies for an MCP client. When it isn't running, it says why, such as another program using its port; **Retry** starts it again. See [connect other agents over MCP](/agent/setup#connect-other-agents-over-mcp).
 
 ## Renderer
 
