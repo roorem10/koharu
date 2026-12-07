@@ -151,7 +151,7 @@ fn a_page_exports_as_layers_photoshop_can_edit() {
         eprintln!("skipped without a GPU: {error}");
         return;
     }
-    let bytes = export(&session, &renderer, page, &labels()).expect("a PSD");
+    let bytes = export(&session, &renderer, page, &labels(), false).expect("a PSD");
     let file = PsdFile::from_bytes(&bytes).expect("it reads back");
     assert_eq!((file.header.width, file.header.height), (200, 200));
     assert_eq!(file.has_real_merged_data(), Some(true));
@@ -324,4 +324,34 @@ fn a_page_exports_as_layers_photoshop_can_edit() {
         assert!(translation_record.is_visible());
         assert_eq!(words(translation_record), translation);
     }
+
+    // Unlettered, it has no type layers: no text, and a block holds its
+    // clean-up alone.
+    let bytes = export(&session, &renderer, page, &labels(), true).expect("a PSD");
+    let file = PsdFile::from_bytes(&bytes).expect("it reads back");
+    let names: Vec<String> = file.layers().iter().map(LayerRecord::name).collect();
+    assert_eq!(
+        names,
+        [
+            "Background",
+            "Paint",
+            "</Layer group>",
+            "Outline",
+            "Balloon",
+            "</Layer group>",
+            "</Layer group>",
+            "Balloon outline",
+            "</Layer group>",
+            "Clean-up",
+            "First",
+            "</Layer group>",
+            "Clean-up",
+            "Second",
+            "Speech",
+            "Panel",
+            "</Layer group>",
+            "Clean-up",
+            "Free",
+        ]
+    );
 }

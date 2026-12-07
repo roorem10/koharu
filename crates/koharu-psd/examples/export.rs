@@ -64,7 +64,7 @@ fn main() -> Result<()> {
         cleanup: "Clean-up".into(),
         outline: "Balloon outline".into(),
     };
-    let bytes = export(&session, &renderer, change.pages.added[0], &labels)?;
+    let bytes = export(&session, &renderer, change.pages.added[0], &labels, false)?;
     let file = PsdFile::from_bytes(&bytes)?;
     println!(
         "{}×{}, {} bytes",

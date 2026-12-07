@@ -41,6 +41,10 @@ its source, and its translation each stay a layer.
 - **Names.** A type layer is named by its text, as Photoshop names one. The
   layers the scene has no name for, such as the background and a block's
   clean-up, are named in the app's language.
+- **Without lettering**, the page has no type layers: no text layer, and a
+  block holds its clean-up alone. Its merged image is drawn without them too,
+  as Clip Studio Paint writes a PSD with Text cleared under Output image
+  [Clip Studio Paint].
 
 ## 2. The file
 
@@ -53,11 +57,13 @@ its source, and its translation each stay a layer.
 
 ## Sources
 
-Read in November 2026.
+Read in November and December 2026.
 
 - Adobe: [PSD spec]
+- Clip Studio Paint: [Clip Studio Paint]
 - Readers and writers: [ag-psd], [psd-tools]
 
 [PSD spec]: https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/
+[Clip Studio Paint]: https://support.clip-studio.com/en-us/faq/articles/20220034
 [ag-psd]: https://github.com/Agamnentzar/ag-psd
 [psd-tools]: https://github.com/psd-tools/psd-tools

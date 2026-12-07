@@ -161,10 +161,11 @@ fn opaque(image: RgbaImage) -> DynamicImage {
 }
 
 /// Picks where the open project's pages go, and writes them there: `pages`
-/// alone, or every page when it's `None`, in the project's order. A picked
-/// folder already holding files of the kind the export writes is answered,
-/// with nothing written, as Lightroom's export asks before replacing one;
-/// given back as `destination`, the export writes into it.
+/// alone, or every page when it's `None`, in the project's order, without
+/// their lettering when `unlettered`. A picked folder already holding files
+/// of the kind the export writes is answered, with nothing written, as
+/// Lightroom's export asks before replacing one; given back as
+/// `destination`, the export writes into it.
 #[tauri::command]
 #[specta::specta]
 pub async fn export(
@@ -172,6 +173,7 @@ pub async fn export(
     window: Window<CefRuntime>,
     pages: Option<Vec<PageId>>,
     format: ExportFormat,
+    unlettered: bool,
     destination: Option<PathBuf>,
 ) -> Result<Option<PathBuf>> {
     let name = app
@@ -230,6 +232,7 @@ pub async fn export(
             &app.renderer,
             pages.as_deref(),
             format,
+            unlettered,
             &destination,
         )
     })
@@ -249,6 +252,10 @@ pub(crate) struct ExportArgs {
     pages: Option<Vec<PageId>>,
     /// What the pages go out as.
     format: ExportFormat,
+    /// Leave out the lettering, each text and each block's translation, for
+    /// the clean pages alone.
+    #[serde(default)]
+    unlettered: bool,
 }
 
 /// The agent's `export`: the menu's, to where it's told.
@@ -282,6 +289,7 @@ impl Tool for Export {
             destination,
             pages,
             format,
+            unlettered,
         } = args;
         // On a blocking thread, an export already writing finishes even when
         // the call is dropped.
@@ -306,6 +314,7 @@ impl Tool for Export {
                 tools.renderer(),
                 pages.as_deref(),
                 format,
+                unlettered,
                 &destination,
             )
             .map_err(|error| failed(format!("{error:#}")))
@@ -321,14 +330,17 @@ static EXPORTING: Mutex<()> = Mutex::new(());
 
 /// Writes the project's pages to `destination`, a folder for images and PSDs,
 /// made if it isn't there, or the file itself for a CBZ or a PDF: `pages`
-/// alone, or every page when it's `None`, in the project's order. A page the
-/// project doesn't have fails it before anything is written, and so does
-/// another export still writing. Answers the names of the files written.
+/// alone, or every page when it's `None`, in the project's order, without
+/// their lettering when `unlettered`, as Clip Studio Paint's export leaves
+/// text out when Text is cleared under Output image. A page the project
+/// doesn't have fails it before anything is written, and so does another
+/// export still writing. Answers the names of the files written.
 fn write(
     session: &Mutex<Session>,
     renderer: &Renderer,
     pages: Option<&[PageId]>,
     format: ExportFormat,
+    unlettered: bool,
     destination: &Path,
 ) -> anyhow::Result<Vec<String>> {
     let project = session.lock().project();
@@ -350,6 +362,10 @@ fn write(
     let passing = renderer.passing();
     let draw = |page| -> anyhow::Result<RgbaImage> {
         let frame = passing.render(&session.lock(), page)?;
+        let frame = match unlettered {
+            true => frame.unlettered(),
+            false => frame,
+        };
         Ok(frame.rasterize()?.image)
     };
     let join = |run: &Run| -> anyhow::Result<RgbaImage> {
@@ -403,7 +419,7 @@ fn write(
             let mut taken = HashSet::new();
             for (number, page) in pages {
                 let name = project.page(page)?.name.as_deref();
-                let psd = koharu_psd::export(&session.lock(), renderer, page, &labels);
+                let psd = koharu_psd::export(&session.lock(), renderer, page, &labels, unlettered);
                 file(
                     page_file(&number, name, "psd", &mut taken),
                     psd.map_err(Into::into),

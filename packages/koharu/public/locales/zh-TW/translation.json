@@ -75,6 +75,7 @@
   "export": {
     "export": "匯出",
     "imageFormat": "影像格式",
+    "lettering": "嵌字",
     "quality": "品質",
     "replace": "取代",
     "replaceDescription": "{{folder}} 中已有此格式的檔案。匯出的檔案會取代同名檔案，且無法復原。",

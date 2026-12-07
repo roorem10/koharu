@@ -75,6 +75,7 @@
   "export": {
     "export": "Exportar",
     "imageFormat": "Formato de imagen",
+    "lettering": "Rotulación",
     "quality": "Calidad",
     "replace": "Reemplazar",
     "replaceDescription": "{{folder}} ya contiene archivos de este tipo. Los archivos exportados reemplazan a los que tengan el mismo nombre, y no se puede deshacer.",

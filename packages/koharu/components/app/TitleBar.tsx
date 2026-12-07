@@ -70,6 +70,8 @@ export function TitleBar() {
   // Kept once asked for, so the dialog closes in place.
   const [exportOptions, setExportOptions] = useState<ExportOptions>()
   const [exportOpen, setExportOpen] = useState(false)
+  // Clip Studio Paint's Text under Output image, for both exports.
+  const [lettering, setLettering] = useState(true)
   const askExportOptions = (options: ExportOptions) => {
     setExportOptions(options)
     setExportOpen(true)
@@ -216,6 +218,8 @@ export function TitleBar() {
                 label='menu.export'
                 pages={null}
                 disabled={pages.length === 0}
+                lettering={lettering}
+                onLetteringChange={setLettering}
                 onOptions={askExportOptions}
                 onReplacing={askReplace}
               />
@@ -223,6 +227,8 @@ export function TitleBar() {
                 label='menu.exportSelected'
                 pages={exportable}
                 disabled={exportable.length === 0}
+                lettering={lettering}
+                onLetteringChange={setLettering}
                 onOptions={askExportOptions}
                 onReplacing={askReplace}
               />
@@ -474,7 +480,12 @@ export function TitleBar() {
 type ExportLabel = 'menu.export' | 'menu.exportSelected'
 
 /** An export whose options its dialog asks for. */
-type ExportOptions = { label: ExportLabel; pages: PageId[] | null; format: 'jpeg' | 'webp' | 'cbz' }
+type ExportOptions = {
+  label: ExportLabel
+  pages: PageId[] | null
+  format: 'jpeg' | 'webp' | 'cbz'
+  unlettered: boolean
+}
 
 const imageNames = { png: 'PNG', jpeg: 'JPEG', webp: 'WebP' } as const
 
@@ -483,6 +494,7 @@ type Replacing = {
   label: ExportLabel
   pages: PageId[] | null
   format: ExportFormat
+  unlettered: boolean
   destination: string
 }
 
@@ -490,49 +502,58 @@ type Replacing = {
 function useExport(label: ExportLabel, onReplacing: (replacing: Replacing) => void) {
   return useCommand(
     ['export', label],
-    async (pages: PageId[] | null, format: ExportFormat) => {
-      const destination = await commands.export(pages, format, null)
-      if (destination !== null) onReplacing({ label, pages, format, destination })
+    async (pages: PageId[] | null, format: ExportFormat, unlettered: boolean) => {
+      const destination = await commands.export(pages, format, unlettered, null)
+      if (destination !== null) onReplacing({ label, pages, format, unlettered, destination })
     },
     label,
   )
 }
 
-/** The formats the pages go out in, all of them when `pages` is null. JPEG, WebP, and CBZ ask for
- * their options first. One export runs at a time. */
+/** The formats the pages go out in, all of them when `pages` is null, with their lettering or
+ * without. JPEG, WebP, and CBZ ask for their options first. One export runs at a time. */
 function ExportMenu({
   label,
   pages,
   disabled,
+  lettering,
+  onLetteringChange,
   onOptions,
   onReplacing,
 }: {
   label: ExportLabel
   pages: PageId[] | null
   disabled: boolean
+  lettering: boolean
+  onLetteringChange: (lettering: boolean) => void
   onOptions: (options: ExportOptions) => void
   onReplacing: (replacing: Replacing) => void
 }) {
   const { t } = useTranslation()
   const { run, busy } = useExport(label, onReplacing)
   const exporting = useIsMutating({ mutationKey: ['export'] }) > 0
+  const unlettered = !lettering
   const formats = [
-    ['PNG', () => run(pages, { images: 'png' })],
-    ['JPEG', () => onOptions({ label, pages, format: 'jpeg' })],
-    ['WebP', () => onOptions({ label, pages, format: 'webp' })],
+    ['PNG', () => run(pages, { images: 'png' }, unlettered)],
+    ['JPEG', () => onOptions({ label, pages, format: 'jpeg', unlettered })],
+    ['WebP', () => onOptions({ label, pages, format: 'webp', unlettered })],
     [
       'PSD',
       () =>
-        run(pages, {
-          psd: {
-            background: t('psd.background'),
-            cleanup: t('psd.cleanup'),
-            outline: t('psd.outline'),
+        run(
+          pages,
+          {
+            psd: {
+              background: t('psd.background'),
+              cleanup: t('psd.cleanup'),
+              outline: t('psd.outline'),
+            },
           },
-        }),
+          unlettered,
+        ),
     ],
-    ['CBZ', () => onOptions({ label, pages, format: 'cbz' })],
-    ['PDF', () => run(pages, 'pdf')],
+    ['CBZ', () => onOptions({ label, pages, format: 'cbz', unlettered })],
+    ['PDF', () => run(pages, 'pdf', unlettered)],
   ] as const
 
   return (
@@ -547,6 +568,11 @@ function ExportMenu({
             {name}…
           </MenubarItem>
         ))}
+        <MenubarSeparator />
+        {/* Left open, so a format can be chosen next. */}
+        <MenubarCheckboxItem checked={lettering} onCheckedChange={onLetteringChange}>
+          {t('export.lettering')}
+        </MenubarCheckboxItem>
       </MenubarSubContent>
     </MenubarSub>
   )
@@ -619,7 +645,11 @@ function ExportDialog({
           <Button
             onClick={() => {
               onOpenChange(false)
-              run(options.pages, options.format === 'cbz' ? { cbz: format } : { images: format })
+              run(
+                options.pages,
+                options.format === 'cbz' ? { cbz: format } : { images: format },
+                options.unlettered,
+              )
             }}
           >
             {t('export.export')}
@@ -658,7 +688,7 @@ function ReplaceDialog({
           <AlertDialogAction
             onClick={() => {
               onOpenChange(false)
-              run(replacing.pages, replacing.format, replacing.destination)
+              run(replacing.pages, replacing.format, replacing.unlettered, replacing.destination)
             }}
           >
             {t('export.replace')}
