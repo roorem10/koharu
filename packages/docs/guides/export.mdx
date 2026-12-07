@@ -5,6 +5,8 @@ description: 'Export every page, or the selected ones, as flattened images, laye
 
 Review the pages before exporting. **File → Export Project** writes every page of the project, and **File → Export Selected Pages** writes only the pages selected in the page list with `Ctrl`, `Command`, or `Shift`. Both write them in project order.
 
+To hand the clean pages to a typesetter, clear **Lettering** at the bottom of either menu before choosing a format, as clearing **Text** under **Output image** does in Clip Studio Paint's export. Every format then leaves out each text and each block's translation, and a PSD has no type layers. No layer in the project is hidden or shown. The choice stays until Koharu closes.
+
 <Steps>
   <Step title="Choose a format">
     <Tabs>
@@ -50,5 +52,3 @@ Review the pages before exporting. **File → Export Project** writes every page
 ## Check consistency
 
 The canvas, PNG, JPEG, WebP, CBZ, PDF, and PSD all draw through the same renderer. If they differ, report the page, format, and images through [troubleshooting](/reference/troubleshooting).
-
-There is no separate “inpainted image only” export.

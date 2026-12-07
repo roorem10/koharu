@@ -75,6 +75,7 @@
   "export": {
     "export": "書き出す",
     "imageFormat": "画像形式",
+    "lettering": "写植",
     "quality": "画質",
     "replace": "置き換える",
     "replaceDescription": "{{folder}} には、この形式のファイルがすでにあります。書き出したファイルは同じ名前のファイルを置き換え、元に戻せません。",

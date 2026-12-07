@@ -58,13 +58,16 @@ pub struct Labels {
 /// `page` as a PSD: the renderer's composite as the merged image, and each
 /// layer with its own pixels, properties, and masks; shapes and text also
 /// keep what lets Photoshop edit them. PSD has no panels, balloons, or
-/// blocks, so each becomes a folder of ordinary layers. The page is rendered
+/// blocks, so each becomes a folder of ordinary layers. When `unlettered`, it
+/// has no type layers and its merged image no lettering, as Clip Studio Paint
+/// writes a PSD with Text cleared under Output image. The page is rendered
 /// once, so call it off the UI thread.
 pub fn export(
     session: &Session,
     renderer: &Renderer,
     page: PageId,
     labels: &Labels,
+    unlettered: bool,
 ) -> Result<Vec<u8>> {
     let project = session.project();
     let view = project.page(page)?;
@@ -78,6 +81,7 @@ pub fn export(
         project: &project,
         frame: &frame,
         labels,
+        unlettered,
         size: (width, height),
         builder: PsdBuilder::new(width, height).resolution(72.0),
         folders: Vec::new(),
@@ -89,7 +93,10 @@ pub fn export(
     for layer in &view.layers {
         export.layer(layer)?;
     }
-    let composite = frame.rasterize()?;
+    let composite = match unlettered {
+        true => frame.unlettered().rasterize()?,
+        false => frame.rasterize()?,
+    };
     export
         .builder
         .composite(PixelData::Rgba8(composite.image.into_raw()));
@@ -122,6 +129,7 @@ struct Export<'a> {
     project: &'a Project,
     frame: &'a Frame,
     labels: &'a Labels,
+    unlettered: bool,
     size: (u32, u32),
     builder: PsdBuilder,
     /// Each group's blocks and mask, which the builder can't give its folder
@@ -176,9 +184,12 @@ impl Export<'_> {
         if layer.locked {
             blocks.push(TaggedBlock::protection(LOCK_ALL));
         }
-        // A mask is its layer's, never one of the drawn children.
-        if let Content::Mask(_) = layer.content {
-            return Ok(());
+        // A mask is its layer's, never one of the drawn children, and an
+        // unlettered page has no text.
+        match layer.content {
+            Content::Mask(_) => return Ok(()),
+            Content::Text(_) if self.unlettered => return Ok(()),
+            _ => {}
         }
         let drawn = drawn(self.frame.layer(layer.id), || format!("layer {}", layer.id))?;
         match &layer.content {
@@ -270,6 +281,7 @@ impl Export<'_> {
 
     /// A block's parts, bottom to top: its clean-up, masked by its mask; its
     /// source as a hidden type layer; and its translation as a type layer.
+    /// Unlettered, it's its clean-up alone.
     fn block(&mut self, id: LayerId, block: &Block) -> Result<()> {
         let cleanup = &block.cleanup;
         let cleaned = drawn(self.frame.layer(cleanup.id), || {
@@ -291,6 +303,9 @@ impl Export<'_> {
             Vec::new(),
             mask,
         )?;
+        if self.unlettered {
+            return Ok(());
+        }
 
         let source = &block.source;
         let mut blocks = Vec::new();
