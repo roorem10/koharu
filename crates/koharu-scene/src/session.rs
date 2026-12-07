@@ -63,6 +63,15 @@ impl Session {
         Store::remove(path.as_ref())
     }
 
+    /// Moves the project's file to `to`, where no other file may be. The
+    /// session goes on as before, its history included.
+    pub fn rename(&mut self, to: impl AsRef<Path>) -> Result<()> {
+        let to = to.as_ref();
+        self.store.rename(&self.path, to)?;
+        self.path = to.to_owned();
+        Ok(())
+    }
+
     fn assemble(store: Store, path: &Path, project: Project) -> Self {
         Self {
             store,

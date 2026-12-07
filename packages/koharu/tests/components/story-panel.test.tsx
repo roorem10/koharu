@@ -12,6 +12,7 @@ function summary(id: string): PageSummary {
 
 function project(ids: string[]): ProjectView {
   return {
+    id: 'book',
     name: 'Book',
     page: ids[0] ?? null,
     pages: ids.map(summary),

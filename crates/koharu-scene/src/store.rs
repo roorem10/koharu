@@ -5,7 +5,7 @@
 
 use std::{
     collections::HashSet,
-    path::Path,
+    path::{Path, PathBuf},
     sync::{Mutex, MutexGuard, PoisonError},
     time::Duration,
 };
@@ -105,6 +105,15 @@ pub(crate) struct Store {
 /// keeps WAL's index in memory, so there's no `-shm`.
 const JOURNALS: [&str; 2] = ["-wal", "-journal"];
 
+/// Where each of SQLite's journals goes beside the project file at `path`.
+fn journals(path: &Path) -> impl Iterator<Item = PathBuf> {
+    JOURNALS.iter().map(|suffix| {
+        let mut journal = path.as_os_str().to_owned();
+        journal.push(suffix);
+        journal.into()
+    })
+}
+
 /// One writer holds a project for as long as it's open, and a second finds it
 /// locked at once rather than after a wait.
 fn configure(conn: &Connection) -> rusqlite::Result<()> {
@@ -139,9 +148,7 @@ impl Store {
     /// replay into the next project made there.
     pub(crate) fn remove(path: &Path) -> Result<()> {
         fs_err::remove_file(path)?;
-        for suffix in JOURNALS {
-            let mut journal = path.as_os_str().to_owned();
-            journal.push(suffix);
+        for journal in journals(path) {
             match fs_err::remove_file(journal) {
                 Err(error) if error.kind() != std::io::ErrorKind::NotFound => {
                     return Err(error.into());
@@ -150,6 +157,41 @@ impl Store {
             }
         }
         Ok(())
+    }
+
+    /// Moves the project file at `from`, which this holds, to `to`, where no
+    /// file is, and holds it there. The connection closes for the move, as
+    /// Windows can't move an open file, and opens the file again wherever it
+    /// is after, moved or not.
+    pub(crate) fn rename(&mut self, from: &Path, to: &Path) -> Result<()> {
+        let conn = self.conn.get_mut().unwrap_or_else(PoisonError::into_inner);
+        // An empty database that takes no writes holds the file's place, so a
+        // file that fails to open again fails what follows rather than
+        // letting it go into memory.
+        let file = std::mem::replace(
+            conn,
+            Connection::open_in_memory_with_flags(OpenFlags::SQLITE_OPEN_READ_ONLY)?,
+        );
+        if let Err((file, error)) = file.close() {
+            *conn = file;
+            return Err(error.into());
+        }
+        // Closing checkpoints the WAL into the file and deletes it. One left,
+        // by a checkpoint that failed, holds changes the file lacks, which a
+        // move would part from it.
+        let moved = match journals(from).find(|journal| journal.exists()) {
+            Some(journal) => Err(Error::Io(std::io::Error::other(format!(
+                "{} is left beside it",
+                journal.display()
+            )))),
+            None => fs_err::rename(from, to).map_err(Error::from),
+        };
+        let file = Connection::open_with_flags(if moved.is_ok() { to } else { from }, flags())?;
+        configure(&file)?;
+        // Read at once, which holds it, as opening does.
+        file.query_row("PRAGMA application_id", [], |_| Ok(()))?;
+        *conn = file;
+        moved
     }
 
     fn initialize(path: &Path, meta: Meta) -> Result<(Self, Project)> {

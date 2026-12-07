@@ -41,9 +41,11 @@ export const fontsKey = ['fonts'] as const
 export const preferencesKey = ['preferences'] as const
 export const modelsKey = ['models'] as const
 
-/** The open project as the editor lists it: its name, the page the canvas shows, its pages, and
- * its history, read through the scene's own queries. */
+/** The open project as the editor lists it: its id and name, the page the canvas shows, its pages,
+ * and its history, read through the scene's own queries. */
 export interface ProjectView {
+  /** The project's own id, which a rename, unlike its name, leaves as it is. */
+  id: ProjectAnswer['id']
   name: string
   page: PageId | null
   pages: PageSummary[]
@@ -135,14 +137,16 @@ const projectQuery = queryOptions({
       commands.query({ query: 'get_project' }),
       commands.query({ query: 'get_history' }),
     ])
+    const { id } = project as ProjectAnswer
     const known = queryClient.getQueryData<ProjectView | null>(projectKey)
     return {
+      id,
       name,
       page,
       pages: (project as ProjectAnswer).pages,
       history: history as History,
       meta: (project as ProjectAnswer).meta,
-      revisions: known?.name === name ? known.revisions : {},
+      revisions: known?.id === id ? known.revisions : {},
     }
   },
 })

@@ -5640,6 +5640,7 @@ dependencies = [
  "rfd",
  "rig-agent",
  "rig-core",
+ "same-file",
  "sanitize-filename",
  "schemars 1.2.3",
  "sentry",

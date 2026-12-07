@@ -137,6 +137,7 @@ rig-reqwest = { version = "=0.47.2", default-features = false }
 rmcp = { version = "3.10.0", default-features = false, features = ["server", "transport-streamable-http-server"] }
 rusqlite = { version = "0.41.1", features = ["bundled"] }
 safetensors = "0.8.0"
+same-file = "1.0.6"
 sanitize-filename = "0.6.0"
 schemars = { version = "1.2.3", features = ["chrono04", "indexmap2", "uuid1"] }
 secrecy = "0.10.3"

@@ -2,10 +2,11 @@
 
 import { useMutation } from '@tanstack/react-query'
 import { useVirtualizer } from '@tanstack/react-virtual'
-import { Folder, FolderPlus, Library, Plus, Settings, Trash2 } from 'lucide-react'
+import { Folder, FolderPlus, Library, Pencil, Plus, Settings, Trash2 } from 'lucide-react'
 import { useRef, useState, type FormEvent } from 'react'
 import { useTranslation } from 'react-i18next'
 
+import { RenameProjectDialog } from '@/components/app/RenameProjectDialog'
 import { ListSearch } from '@/components/controls/PickerSearch'
 import { Gallery } from '@/components/start/Gallery'
 import { pageKey, projectKey, projectsKey, refresh, useProjects } from '@/lib/queries'
@@ -42,6 +43,7 @@ export function StartView() {
   const matches = projects.filter((project) => filter.contains(project, query))
   const [name, setName] = useState('')
   const [projectToDelete, setProjectToDelete] = useState<string | null>(null)
+  const [projectToRename, setProjectToRename] = useState<string | null>(null)
   const creation = useMutation({
     mutationFn: (projectName: string) => commands.create(projectName),
     onMutate: () => setReading(false),
@@ -237,6 +239,7 @@ export function StartView() {
                   fetching={list.isFetching}
                   busy={busy}
                   onOpen={(project) => !busy && opening.mutate(project)}
+                  onRename={setProjectToRename}
                   onDelete={setProjectToDelete}
                 />
               )}
@@ -274,6 +277,7 @@ export function StartView() {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      <RenameProjectDialog project={projectToRename} onClose={() => setProjectToRename(null)} />
     </>
   )
 }
@@ -287,12 +291,14 @@ function ProjectList({
   fetching,
   busy,
   onOpen,
+  onRename,
   onDelete,
 }: {
   projects: string[]
   fetching: boolean
   busy: boolean
   onOpen: (project: string) => void
+  onRename: (project: string) => void
   onDelete: (project: string) => void
 }) {
   const { t } = useTranslation()
@@ -347,6 +353,17 @@ function ProjectList({
                   </span>
                 </span>
               </button>
+              <Button
+                type='button'
+                size='icon-sm'
+                variant='ghost'
+                className='size-7 shrink-0 text-muted-foreground opacity-0 group-hover:opacity-100 hover:text-foreground focus-visible:opacity-100'
+                aria-label={t('start.renameLabel', { name: project })}
+                onClick={() => onRename(project)}
+                disabled={busy}
+              >
+                <Pencil strokeWidth={1.5} className='size-3.5' />
+              </Button>
               <Button
                 type='button'
                 size='icon-sm'
