@@ -5,7 +5,8 @@
 
 use std::{
     collections::HashSet,
-    path::Path,
+    iter,
+    path::{Path, PathBuf},
     sync::{Mutex, MutexGuard, PoisonError},
     time::Duration,
 };
@@ -105,6 +106,15 @@ pub(crate) struct Store {
 /// keeps WAL's index in memory, so there's no `-shm`.
 const JOURNALS: [&str; 2] = ["-wal", "-journal"];
 
+/// Where each of SQLite's journals goes beside the project file at `path`.
+fn journals(path: &Path) -> impl Iterator<Item = PathBuf> {
+    JOURNALS.iter().map(|suffix| {
+        let mut journal = path.as_os_str().to_owned();
+        journal.push(suffix);
+        journal.into()
+    })
+}
+
 /// One writer holds a project for as long as it's open, and a second finds it
 /// locked at once rather than after a wait.
 fn configure(conn: &Connection) -> rusqlite::Result<()> {
@@ -139,9 +149,7 @@ impl Store {
     /// replay into the next project made there.
     pub(crate) fn remove(path: &Path) -> Result<()> {
         fs_err::remove_file(path)?;
-        for suffix in JOURNALS {
-            let mut journal = path.as_os_str().to_owned();
-            journal.push(suffix);
+        for journal in journals(path) {
             match fs_err::remove_file(journal) {
                 Err(error) if error.kind() != std::io::ErrorKind::NotFound => {
                     return Err(error.into());
@@ -150,6 +158,14 @@ impl Store {
             }
         }
         Ok(())
+    }
+
+    /// A project file and the journals beside it that there are, which
+    /// SQLite replays into it as it opens.
+    pub(crate) fn files(path: &Path) -> Vec<PathBuf> {
+        iter::once(path.to_owned())
+            .chain(journals(path).filter(|journal| journal.exists()))
+            .collect()
     }
 
     fn initialize(path: &Path, meta: Meta) -> Result<(Self, Project)> {

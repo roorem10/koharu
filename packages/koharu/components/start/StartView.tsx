@@ -41,7 +41,10 @@ export function StartView() {
   const filter = useComboboxFilter()
   const matches = projects.filter((project) => filter.contains(project, query))
   const [name, setName] = useState('')
-  const [projectToDelete, setProjectToDelete] = useState<string | null>(null)
+  // `forGood` once the trash couldn't take the project.
+  const [projectToDelete, setProjectToDelete] = useState<{ name: string; forGood: boolean } | null>(
+    null,
+  )
   const creation = useMutation({
     mutationFn: (projectName: string) => commands.create(projectName),
     onMutate: () => setReading(false),
@@ -56,11 +59,15 @@ export function StartView() {
     onSuccess: () => refresh(projectKey, pageKey),
   })
   const deletion = useMutation({
-    mutationFn: (projectName: string) => commands.deleteProject(projectName),
+    mutationFn: (project: { name: string; forGood: boolean }) =>
+      commands.deleteProject(project.name, project.forGood),
     onSuccess: async () => {
       await refresh(projectsKey)
       setProjectToDelete(null)
     },
+    // Where the trash can't take it, as on a drive with no Recycle Bin, the dialog asks again,
+    // now to delete it for good, as VS Code does.
+    onError: (_, project) => setProjectToDelete({ ...project, forGood: true }),
   })
   const busy = list.isFetching || creation.isPending || opening.isPending || deletion.isPending
 
@@ -237,7 +244,7 @@ export function StartView() {
                   fetching={list.isFetching}
                   busy={busy}
                   onOpen={(project) => !busy && opening.mutate(project)}
-                  onDelete={setProjectToDelete}
+                  onDelete={(project) => setProjectToDelete({ name: project, forGood: false })}
                 />
               )}
             </section>
@@ -258,7 +265,13 @@ export function StartView() {
             </AlertDialogMedia>
             <AlertDialogTitle>{t('start.deleteTitle')}</AlertDialogTitle>
             <AlertDialogDescription>
-              {t('start.deleteDescription', { name: projectToDelete })}
+              {projectToDelete?.forGood
+                ? t(recycleBin ? 'start.recycleBinFailed' : 'start.trashFailed', {
+                    name: projectToDelete.name,
+                  })
+                : t(recycleBin ? 'start.deleteToRecycleBin' : 'start.deleteToTrash', {
+                    name: projectToDelete?.name,
+                  })}
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -269,7 +282,11 @@ export function StartView() {
               aria-busy={busy}
               onClick={() => projectToDelete && !busy && deletion.mutate(projectToDelete)}
             >
-              {busy ? t('start.deleting') : t('start.deleteAction')}
+              {busy
+                ? t('start.deleting')
+                : projectToDelete?.forGood
+                  ? t('start.deletePermanently')
+                  : t('start.deleteAction')}
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
@@ -277,6 +294,10 @@ export function StartView() {
     </>
   )
 }
+
+/** Where a deleted project goes: the Recycle Bin on Windows and the Trash elsewhere, as VS Code
+ * names them. */
+const recycleBin = typeof navigator !== 'undefined' && navigator.userAgent.includes('Windows')
 
 const rowHeight = 52
 

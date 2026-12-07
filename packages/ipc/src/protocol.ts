@@ -1442,9 +1442,11 @@ export const commands = {
   create: (name: string) =>
     runner('create', (options) => invoke<null>('create', { name }, options)),
   open: (name: string) => runner('open', (options) => invoke<null>('open', { name }, options)),
-  /** Deletes a project, closing it first if it's the open one. */
-  deleteProject: (name: string) =>
-    runner('delete_project', (options) => invoke<null>('delete_project', { name }, options)),
+  /** Moves a project to the system's trash, or deletes it for good when `for_good`, closing it first if it's the open one. */
+  deleteProject: (name: string, forGood: boolean) =>
+    runner('delete_project', (options) =>
+      invoke<null>('delete_project', { name, forGood }, options),
+    ),
   close: () => runner('close', (options) => invoke<null>('close', {}, options)),
   /** The open project's name, for an interface that loaded after it opened. */
   getOpenProject: () =>

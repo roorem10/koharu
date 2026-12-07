@@ -63,6 +63,13 @@ impl Session {
         Store::remove(path.as_ref())
     }
 
+    /// The files the project at `path` is kept in: its own, and the journals
+    /// SQLite left beside it, which go with it.
+    #[must_use]
+    pub fn files(path: impl AsRef<Path>) -> Vec<PathBuf> {
+        Store::files(path.as_ref())
+    }
+
     fn assemble(store: Store, path: &Path, project: Project) -> Self {
         Self {
             store,

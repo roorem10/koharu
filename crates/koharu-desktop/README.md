@@ -64,6 +64,14 @@ do: with the scene's own queries and edits, its undo and redo, and its history.
   program is installed [Clip Studio Paint user data]. That is a per-user
   install's folder too, and debug builds use it, so they share a per-user
   install's projects.
+- **Delete** moves a project's file, with the journals SQLite left beside it,
+  to the Recycle Bin, the Trash on macOS, or the desktop's trash on Linux, and
+  its confirmation says where it goes and that it can be restored from there,
+  as VS Code's does [VS Code delete]. Where the trash can't take it, as on a
+  drive with no Recycle Bin, the confirmation asks again, to delete it for
+  good, as VS Code's does when the trash fails [VS Code delete permanently]. On
+  macOS it goes through NSFileManager rather than Finder, which would need the
+  user's permission for Koharu to control it [trash macOS].
 - **Import** makes a page of each image, of each image in a ZIP, CBZ, RAR, or
   CBR archive, and of each page of a PDF, in name order. Every page is drawn,
   read, and exported as sRGB, so an image whose file embeds a colour profile
@@ -116,6 +124,8 @@ Read in November and December 2026.
 - Chromium: [Chromium X11 Vulkan surface]
 - Tauri: [Tauri installer], [Tauri app directories]
 - Clip Studio Paint: [Clip Studio Paint user data]
+- VS Code: [VS Code delete], [VS Code delete permanently]
+- trash: [trash macOS]
 
 [Pointer Events]: https://www.w3.org/TR/pointerevents3/#the-button-property
 [CSS Color 4]: https://www.w3.org/TR/css-color-4/#tagged-images
@@ -125,3 +135,6 @@ Read in November and December 2026.
 [Tauri installer]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi#L546-L547
 [Tauri app directories]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-utils/src/config.rs#L3617-L3637
 [Clip Studio Paint user data]: https://support.clip-studio.com/en-us/faq/articles/20210039
+[VS Code delete]: https://github.com/microsoft/vscode/blob/8f7571c7444d53dbc3f6f3b3203c0e7fd6bb9ddb/src/vs/workbench/contrib/files/browser/fileActions.ts#L169-L187
+[VS Code delete permanently]: https://github.com/microsoft/vscode/blob/8f7571c7444d53dbc3f6f3b3203c0e7fd6bb9ddb/src/vs/workbench/contrib/files/browser/fileActions.ts#L222-L251
+[trash macOS]: https://github.com/Byron/trash-rs/blob/eaaccd3a0bffb02177ba4720ba09bb8d545e6afe/src/macos/mod.rs#L13-L43
