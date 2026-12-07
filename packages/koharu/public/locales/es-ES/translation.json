@@ -12,6 +12,7 @@
     "downloadingFiles": "Descargando {{count}} archivos",
     "downloadingFiles_one": "Descargando {{count}} archivos",
     "downloadingFiles_other": "Descargando {{count}} archivos",
+    "exporting": "Exportando",
     "loadingPages": "Cargando páginas: {{loaded}} de {{total}}",
     "modelDownload": "Descarga del modelo",
     "processing": "Procesando",
@@ -399,6 +400,13 @@
     "background": "Fondo",
     "cleanup": "Limpieza",
     "outline": "Contorno"
+  },
+  "quit": {
+    "description": "Estas tareas siguen en curso y se detendrán si sales.",
+    "description_one": "Esta tarea sigue en curso y se detendrá si sales.",
+    "description_other": "Estas tareas siguen en curso y se detendrán si sales.",
+    "quit": "Salir",
+    "title": "¿Salir de Koharu?"
   },
   "reader": {
     "coverAlone": "Portada sola",

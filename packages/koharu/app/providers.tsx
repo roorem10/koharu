@@ -7,6 +7,7 @@ import { I18nextProvider } from 'react-i18next'
 import { StartupView } from '@/components/app/StartupView'
 import { Updater } from '@/components/app/Updater'
 import ClientOnly from '@/components/ClientOnly'
+import { QuitDialog } from '@/components/editor/ActivityCenter'
 import { hear } from '@/lib/events'
 import i18n from '@/lib/i18n'
 import { queryClient } from '@/lib/queries'
@@ -59,6 +60,7 @@ function StartupBoundary({ children }: { children: ReactNode }) {
     <>
       {children}
       <Updater />
+      <QuitDialog />
     </>
   ) : (
     <StartupView />

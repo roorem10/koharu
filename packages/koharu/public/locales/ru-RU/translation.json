@@ -12,6 +12,7 @@
     "downloadingFiles": "Скачивание файлов: {{count}}",
     "downloadingFiles_one": "Скачивание файлов: {{count}}",
     "downloadingFiles_other": "Скачивание файлов: {{count}}",
+    "exporting": "Экспорт",
     "loadingPages": "Загрузка страниц: {{loaded}} из {{total}}",
     "modelDownload": "Скачивание модели",
     "processing": "Обработка",
@@ -399,6 +400,13 @@
     "background": "Фон",
     "cleanup": "Очистка",
     "outline": "Контур"
+  },
+  "quit": {
+    "description": "Эти задачи ещё выполняются и остановятся, если вы выйдете.",
+    "description_one": "Эта задача ещё выполняется и остановится, если вы выйдете.",
+    "description_other": "Эти задачи ещё выполняются и остановятся, если вы выйдете.",
+    "quit": "Выйти",
+    "title": "Выйти из Koharu?"
   },
   "reader": {
     "coverAlone": "Обложка отдельно",

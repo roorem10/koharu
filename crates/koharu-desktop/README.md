@@ -99,6 +99,15 @@ do: with the scene's own queries and edits, its undo and redo, and its history.
   closes, another opens, or Koharu quits, as leaving its page does.
 - **Runs.** The pipeline's runs and the agent's run on the open project are told
   to the interface as they go; closing the project stops them.
+- **Quitting.** Closing the window while the activity center shows work going
+  on, a run, an import or export, a chapter's pages loading, or a download,
+  asks first and names it, as HandBrake asks before quitting during an encode
+  [HandBrake quit] and Chromium before closing during a download, with the
+  button that keeps it going as the default [Chromium download in progress].
+  Quit stops the work and closes the window; Cancel keeps it open. The window
+  listens for its close only while work goes on, so otherwise it closes at
+  once. On macOS, Quit Koharu, the Dock's Quit, and logging out close the
+  windows rather than quitting outright, so they ask too.
 - **One instance.** Opening Koharu again, or a file with it, brings its window
   forward with the file, and the window keeps its size, position, and
   maximized or full-screen state.
@@ -113,7 +122,8 @@ Read in November and December 2026.
 - W3C: [Pointer Events], [CSS Color 4]
 - Chromium Embedded Framework and Electron: [CEF render handler], [Electron
   offscreen rendering]
-- Chromium: [Chromium X11 Vulkan surface]
+- Chromium: [Chromium X11 Vulkan surface], [Chromium download in progress]
+- HandBrake: [HandBrake quit]
 - Tauri: [Tauri installer], [Tauri app directories]
 - Clip Studio Paint: [Clip Studio Paint user data]
 
@@ -122,6 +132,8 @@ Read in November and December 2026.
 [CEF render handler]: https://github.com/chromiumembedded/cef/blob/14c5a089e8452874cb1a556dc3fde26ed2d87723/include/cef_render_handler.h#L132-L150
 [Electron offscreen rendering]: https://github.com/electron/electron/blob/6d9ec3d7433a01587615a23881ed64ed94e1fa6d/docs/tutorial/offscreen-rendering.md
 [Chromium X11 Vulkan surface]: https://chromium.googlesource.com/chromium/src/+/ef290da170d481d1ef1c9ca4e11d156cfaf09afe/gpu/vulkan/x/vulkan_surface_x11.cc#51
+[Chromium download in progress]: https://github.com/chromium/chromium/blob/81fe13f1638ac417dbff374110b9bbccfa28dc2b/chrome/browser/ui/views/download/download_in_progress_dialog_view.cc#L34-L44
+[HandBrake quit]: https://github.com/HandBrake/HandBrake/blob/c9190324639dfcae34732cf4d37ff6cda378138e/macosx/HBAppDelegate.m#L153-L178
 [Tauri installer]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi#L546-L547
 [Tauri app directories]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-utils/src/config.rs#L3617-L3637
 [Clip Studio Paint user data]: https://support.clip-studio.com/en-us/faq/articles/20210039
