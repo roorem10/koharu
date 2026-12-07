@@ -76,8 +76,9 @@ impl McpServer {
         })
     }
 
-    pub fn address(&self) -> SocketAddr {
-        self.address
+    /// Where an MCP client connects.
+    pub fn url(&self) -> String {
+        format!("http://{}/mcp", self.address)
     }
 
     /// The project calls go to from now on, or none.
@@ -210,7 +211,7 @@ mod tests {
             .await
             .expect("a server");
         let response = reqwest::Client::new()
-            .post(format!("http://{}/mcp", server.address()))
+            .post(server.url())
             .header("Origin", "http://example.com")
             .header("Accept", "application/json, text/event-stream")
             .json(&json!({

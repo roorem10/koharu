@@ -422,6 +422,18 @@
     "xhigh": "매우 높음"
   },
   "settings": {
+    "agent": {
+      "address": "주소",
+      "addressDescription": "이 컴퓨터의 MCP 클라이언트에 추가합니다.",
+      "description": "다른 프로그램의 에이전트를 MCP로 Koharu에 연결합니다.",
+      "mcp": "MCP 서버",
+      "notRunning": "실행 중이 아님",
+      "portTaken": "다른 프로그램이 포트 {{port}}을(를) 사용 중입니다.",
+      "retry": "다시 시도",
+      "running": "실행 중",
+      "status": "상태",
+      "title": "에이전트"
+    },
     "appearance": {
       "description": "아트워크 렌더링에는 영향을 주지 않고 작업 공간의 모습을 조정합니다.",
       "interface": "인터페이스",
@@ -561,6 +573,7 @@
       "title": "제공자"
     },
     "tabs": {
+      "agent": "에이전트",
       "appearance": "모양",
       "canvas": "캔버스",
       "gallery": "갤러리",

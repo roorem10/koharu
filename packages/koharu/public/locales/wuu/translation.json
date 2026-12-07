@@ -422,6 +422,18 @@
     "xhigh": "超高"
   },
   "settings": {
+    "agent": {
+      "address": "地址",
+      "addressDescription": "拿伊加到箇台电脑浪个 MCP 客户端里向。",
+      "description": "通过 MCP 拿别个程序里向个智能体连到 Koharu。",
+      "mcp": "MCP 服务器",
+      "notRunning": "呒没来勒运行",
+      "portTaken": "端口 {{port}} 拨别个程序占牢了。",
+      "retry": "再试一趟",
+      "running": "来勒运行",
+      "status": "状态",
+      "title": "智能体"
+    },
     "appearance": {
       "description": "照房间个环境调整工作区个外观，图稿个渲染方式弗变。",
       "interface": "界面",
@@ -561,6 +573,7 @@
       "title": "提供商"
     },
     "tabs": {
+      "agent": "智能体",
       "appearance": "外观",
       "canvas": "画布",
       "gallery": "图库",

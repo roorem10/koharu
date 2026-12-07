@@ -422,6 +422,18 @@
     "xhigh": "Extra high"
   },
   "settings": {
+    "agent": {
+      "address": "Address",
+      "addressDescription": "Add it to an MCP client on this computer.",
+      "description": "Connect agents in other programs to Koharu over MCP.",
+      "mcp": "MCP server",
+      "notRunning": "Not running",
+      "portTaken": "Port {{port}} is in use by another program.",
+      "retry": "Retry",
+      "running": "Running",
+      "status": "Status",
+      "title": "Agent"
+    },
     "appearance": {
       "description": "Match your workspace to the room without changing how artwork is rendered.",
       "interface": "Interface",
@@ -561,6 +573,7 @@
       "title": "Providers"
     },
     "tabs": {
+      "agent": "Agent",
       "appearance": "Appearance",
       "canvas": "Canvas",
       "gallery": "Gallery",

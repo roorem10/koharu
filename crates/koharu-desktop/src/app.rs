@@ -33,6 +33,10 @@ use crate::{
     screen::{self, Screen},
 };
 
+/// The port Koharu serves MCP on, the `serve` example's, fixed so a client's
+/// configuration stays valid from one launch to the next.
+pub const MCP_PORT: u16 = 7878;
+
 pub struct App {
     pub library: Library,
     pub renderer: Renderer,
@@ -43,8 +47,9 @@ pub struct App {
     opening: Mutex<()>,
     /// Set once the window's app starts, before anything is told.
     handle: OnceLock<AppHandle<CefRuntime>>,
-    /// Set once it listens; serves the open project.
-    mcp: OnceLock<McpServer>,
+    /// The MCP server serving the open project, or why it couldn't listen,
+    /// which Settings shows; none until the app starts.
+    pub mcp: Mutex<Option<Result<McpServer>>>,
     /// Kept from first use, as X11 serves copied text from the handle that
     /// copied it, and that text goes with the handle unless a clipboard
     /// manager takes it.
@@ -91,7 +96,7 @@ impl App {
             project: Mutex::new(None),
             opening: Mutex::new(()),
             handle: OnceLock::new(),
-            mcp: OnceLock::new(),
+            mcp: Mutex::new(None),
             clipboard: Mutex::new(None),
         }
     }
@@ -138,21 +143,25 @@ impl App {
                 app.emit(events::DOWNLOAD, transfer);
             }
         });
-        let app = Arc::clone(self);
-        tauri::async_runtime::spawn(async move {
-            // The `serve` example's port, fixed so a client's configuration
-            // stays valid from one launch to the next.
-            match McpServer::start(7878, agent::toolset()).await {
-                Ok(server) => {
-                    let server = app.mcp.get_or_init(|| server);
-                    let project = app.project.lock();
-                    server.open(project.as_ref().map(|project| app.tools(project)));
-                }
-                Err(error) => {
-                    tracing::warn!("couldn't serve MCP on port 7878: {error:#}");
-                }
-            }
-        });
+        // Before the window opens, so Settings finds the server or why it
+        // couldn't listen.
+        tauri::async_runtime::block_on(self.serve_mcp());
+    }
+
+    /// Serves MCP on its port, as Koharu starts and as Settings retries;
+    /// a server already serving keeps serving.
+    pub async fn serve_mcp(&self) {
+        let started = McpServer::start(MCP_PORT, agent::toolset()).await;
+        let project = self.project.lock();
+        let mut mcp = self.mcp.lock();
+        if matches!(*mcp, Some(Ok(_))) {
+            return;
+        }
+        match &started {
+            Ok(server) => server.open(project.as_ref().map(|project| self.tools(project))),
+            Err(error) => tracing::warn!("couldn't serve MCP on port {MCP_PORT}: {error:#}"),
+        }
+        *mcp = Some(started);
     }
 
     /// Tells the interface `payload`, once it can be told.
@@ -243,7 +252,7 @@ impl App {
                 loading: None,
                 _relay: relay,
             });
-            if let Some(server) = self.mcp.get() {
+            if let Some(Ok(server)) = &*self.mcp.lock() {
                 server.open(Some(self.tools(opened)));
             }
         }
@@ -257,7 +266,7 @@ impl App {
     pub fn close(&self) {
         let project = {
             let mut project = self.project.lock();
-            if let Some(server) = self.mcp.get() {
+            if let Some(Ok(server)) = &*self.mcp.lock() {
                 server.open(None);
             }
             project.take()

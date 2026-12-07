@@ -2,6 +2,7 @@
 
 import {
   ArrowLeft,
+  Bot,
   Cpu,
   Keyboard,
   KeyRound,
@@ -19,6 +20,7 @@ import { useTranslation } from 'react-i18next'
 
 import { Choice } from '@/components/controls/Choice'
 import { ColorWell } from '@/components/controls/ColorWell'
+import { AgentPreferences } from '@/components/preferences/AgentPreferences'
 import { GalleryPreferences } from '@/components/preferences/GalleryPreferences'
 import { KeyboardPreferences } from '@/components/preferences/KeyboardPreferences'
 import { PipelinePreferences } from '@/components/preferences/PipelinePreferences'
@@ -52,6 +54,7 @@ const tabs = [
   ['keyboard', Keyboard],
   ['pipeline', Cpu],
   ['providers', KeyRound],
+  ['agent', Bot],
   ['typesetting', Type],
   ['gallery', Library],
 ] as const
@@ -137,6 +140,9 @@ export function SettingsPage() {
               ) : (
                 <LoadingPreferences />
               )}
+            </TabsContent>
+            <TabsContent value='agent'>
+              <AgentPreferences />
             </TabsContent>
             <TabsContent value='gallery'>
               <GalleryPreferences />

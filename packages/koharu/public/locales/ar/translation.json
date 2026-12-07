@@ -422,6 +422,18 @@
     "xhigh": "عالٍ جدًا"
   },
   "settings": {
+    "agent": {
+      "address": "العنوان",
+      "addressDescription": "أضِفه إلى عميل MCP على هذا الحاسوب.",
+      "description": "اربط الوكلاء في البرامج الأخرى بـ Koharu عبر MCP.",
+      "mcp": "خادم MCP",
+      "notRunning": "لا يعمل",
+      "portTaken": "المنفذ {{port}} يستخدمه برنامج آخر.",
+      "retry": "إعادة المحاولة",
+      "running": "يعمل",
+      "status": "الحالة",
+      "title": "Agent"
+    },
     "appearance": {
       "description": "طابق مساحة عملك مع الغرفة دون تغيير طريقة عرض الرسومات.",
       "interface": "الواجهة",
@@ -561,6 +573,7 @@
       "title": "المزوّدون"
     },
     "tabs": {
+      "agent": "Agent",
       "appearance": "المظهر",
       "canvas": "لوحة الرسم",
       "gallery": "المعرض",

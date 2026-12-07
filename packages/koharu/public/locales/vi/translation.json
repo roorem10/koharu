@@ -422,6 +422,18 @@
     "xhigh": "Rất cao"
   },
   "settings": {
+    "agent": {
+      "address": "Địa chỉ",
+      "addressDescription": "Thêm địa chỉ này vào ứng dụng khách MCP trên máy tính này.",
+      "description": "Kết nối trợ lý trong các chương trình khác với Koharu qua MCP.",
+      "mcp": "Máy chủ MCP",
+      "notRunning": "Không chạy",
+      "portTaken": "Cổng {{port}} đang được một chương trình khác sử dụng.",
+      "retry": "Thử lại",
+      "running": "Đang chạy",
+      "status": "Trạng thái",
+      "title": "Trợ lý"
+    },
     "appearance": {
       "description": "Chọn giao diện sáng hoặc tối cho dễ nhìn. Màu sắc của trang truyện vẫn giữ nguyên.",
       "interface": "Giao diện",
@@ -561,6 +573,7 @@
       "title": "Nhà cung cấp"
     },
     "tabs": {
+      "agent": "Trợ lý",
       "appearance": "Giao diện",
       "canvas": "Trang vẽ",
       "gallery": "Thư viện truyện",

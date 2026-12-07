@@ -422,6 +422,18 @@
     "xhigh": "Çok yüksek"
   },
   "settings": {
+    "agent": {
+      "address": "Adres",
+      "addressDescription": "Bu bilgisayardaki bir MCP istemcisine ekleyin.",
+      "description": "Diğer programlardaki ajanları MCP üzerinden Koharu’ya bağlayın.",
+      "mcp": "MCP sunucusu",
+      "notRunning": "Çalışmıyor",
+      "portTaken": "{{port}} numaralı bağlantı noktası başka bir program tarafından kullanılıyor.",
+      "retry": "Tekrar dene",
+      "running": "Çalışıyor",
+      "status": "Durum",
+      "title": "Ajan"
+    },
     "appearance": {
       "description": "Çizimin işlenişini değiştirmeden çalışma alanını ortamınıza uyarlayın.",
       "interface": "Arayüz",
@@ -561,6 +573,7 @@
       "title": "Sağlayıcılar"
     },
     "tabs": {
+      "agent": "Ajan",
       "appearance": "Görünüm",
       "canvas": "Tuval",
       "gallery": "Galeri",

@@ -44,7 +44,7 @@ async fn main() -> Result<()> {
     let renderer = Renderer::get().clone();
     let server = McpServer::start(cli.port, Tools::toolset()).await?;
     server.open(Some(Tools::new(session, pipeline, renderer)));
-    println!("http://{}/mcp", server.address());
+    println!("{}", server.url());
     tokio::signal::ctrl_c().await?;
     Ok(())
 }

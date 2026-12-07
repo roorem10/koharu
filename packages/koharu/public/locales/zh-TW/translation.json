@@ -422,6 +422,18 @@
     "xhigh": "超高"
   },
   "settings": {
+    "agent": {
+      "address": "位址",
+      "addressDescription": "將它加入這台電腦上的 MCP 用戶端。",
+      "description": "透過 MCP 將其他程式中的代理連線到 Koharu。",
+      "mcp": "MCP 伺服器",
+      "notRunning": "未執行",
+      "portTaken": "連接埠 {{port}} 已被其他程式使用。",
+      "retry": "重試",
+      "running": "執行中",
+      "status": "狀態",
+      "title": "代理"
+    },
     "appearance": {
       "description": "調整工作區外觀，而不改變圖稿的算繪方式。",
       "interface": "介面",
@@ -561,6 +573,7 @@
       "title": "提供者"
     },
     "tabs": {
+      "agent": "代理",
       "appearance": "外觀",
       "canvas": "畫布",
       "gallery": "圖庫",

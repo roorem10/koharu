@@ -422,6 +422,18 @@
     "xhigh": "最高"
   },
   "settings": {
+    "agent": {
+      "address": "アドレス",
+      "addressDescription": "このコンピューターの MCP クライアントに追加します。",
+      "description": "ほかのプログラムのエージェントを MCP で Koharu に接続します。",
+      "mcp": "MCP サーバー",
+      "notRunning": "動作していません",
+      "portTaken": "ポート {{port}} はほかのプログラムが使用しています。",
+      "retry": "再試行",
+      "running": "動作中",
+      "status": "状態",
+      "title": "エージェント"
+    },
     "appearance": {
       "description": "アートワークの描画には影響せず、作業環境の見た目を調整します。",
       "interface": "インターフェース",
@@ -561,6 +573,7 @@
       "title": "プロバイダー"
     },
     "tabs": {
+      "agent": "エージェント",
       "appearance": "外観",
       "canvas": "キャンバス",
       "gallery": "ギャラリー",
