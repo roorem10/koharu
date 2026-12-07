@@ -15,6 +15,7 @@ import { useMacOS, WindowControls } from '@/components/app/WindowChrome'
 import { Choice } from '@/components/controls/Choice'
 import { zoomStep } from '@/components/editor/CanvasWorkspace'
 import { allLayers, removableLayers } from '@/lib/document'
+import { cldrLocales } from '@/lib/i18n'
 import {
   send,
   useCommand,
@@ -65,7 +66,7 @@ import { ToggleGroup, ToggleGroupItem } from '@koharu/ui/components/toggle-group
 import { cn } from '@koharu/ui/lib/utils'
 
 export function TitleBar() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const [aboutOpen, setAboutOpen] = useState(false)
   // Kept once asked for, so the dialog closes in place.
   const [exportOptions, setExportOptions] = useState<ExportOptions>()
@@ -380,6 +381,18 @@ export function TitleBar() {
           <MenubarMenu>
             <MenubarTrigger>{t('menu.help')}</MenubarTrigger>
             <MenubarContent>
+              <MenubarItem
+                onClick={() => {
+                  // The guides' languages are packages/docs/docs.json's. Traditional Chinese and Wu
+                  // open the Chinese ones, which are simplified, rather than English.
+                  const site = new Intl.Locale(cldrLocales[i18n.language] ?? i18n.language).language
+                  const path = site === 'ja' || site === 'zh' ? site : ''
+                  void openUrl(`https://koharu.rs/${path}`).catch(() => undefined)
+                }}
+              >
+                {t('menu.guides')}
+              </MenubarItem>
+              <MenubarSeparator />
               <MenubarItem
                 onClick={() =>
                   void openUrl('https://github.com/koharu-rs/koharu').catch(() => undefined)
