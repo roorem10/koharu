@@ -36,19 +36,24 @@ pub async fn open(app: State<'_, Arc<App>>, name: String) -> Result<()> {
     .await??)
 }
 
-/// Deletes a project, closing it first if it's the open one.
+/// Moves a project to the system's trash, or deletes it for good when
+/// `for_good`, closing it first if it's the open one.
 #[tauri::command]
 #[specta::specta]
-pub fn delete_project(app: State<'_, Arc<App>>, name: String) -> Result<()> {
-    if app
-        .project
-        .lock()
-        .as_ref()
-        .is_some_and(|project| project.name == name)
-    {
-        app.close();
-    }
-    Ok(app.library.delete(&name)?)
+pub async fn delete_project(app: State<'_, Arc<App>>, name: String, for_good: bool) -> Result<()> {
+    let app = Arc::clone(&app);
+    Ok(tokio::task::spawn_blocking(move || {
+        if app
+            .project
+            .lock()
+            .as_ref()
+            .is_some_and(|project| project.name == name)
+        {
+            app.close();
+        }
+        app.library.delete(&name, for_good)
+    })
+    .await??)
 }
 
 #[tauri::command]

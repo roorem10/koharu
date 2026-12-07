@@ -93,11 +93,41 @@ describe('StartView', () => {
     fireEvent.click(deleteButton)
 
     expect(screen.getByRole('alertdialog')).toHaveTextContent(
-      'This permanently deletes “Blue Archive” and all of its pages.',
+      'This moves “Blue Archive” and all of its pages to the Trash, where you can restore them.',
     )
     expect(remove).not.toHaveBeenCalled()
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete project' }))
-    await waitFor(() => expect(remove).toHaveBeenCalledWith('Blue Archive'))
+    await waitFor(() => expect(remove).toHaveBeenCalledWith('Blue Archive', false))
+  })
+
+  it('asks again before deleting a project the trash can’t take for good', async () => {
+    vi.spyOn(commands, 'listProjects')
+      .mockResolvedValueOnce(['Blue Archive'])
+      .mockResolvedValueOnce([])
+    const remove = vi
+      .spyOn(commands, 'deleteProject')
+      .mockRejectedValueOnce(new Error('the Recycle Bin is not available on this drive'))
+      .mockResolvedValueOnce(null)
+    render(
+      <QueryClientProvider client={queryClient}>
+        <StartView />
+      </QueryClientProvider>,
+    )
+
+    const deleteButton = await screen.findByRole('button', { name: 'Delete Blue Archive' })
+    await waitFor(() => expect(deleteButton).toBeEnabled())
+    fireEvent.click(deleteButton)
+    fireEvent.click(screen.getByRole('button', { name: 'Delete project' }))
+
+    await waitFor(() =>
+      expect(screen.getByRole('alertdialog')).toHaveTextContent(
+        '“Blue Archive” can’t be moved to the Trash, so this permanently deletes it and all of its pages.',
+      ),
+    )
+    expect(remove).toHaveBeenCalledExactlyOnceWith('Blue Archive', false)
+
+    fireEvent.click(screen.getByRole('button', { name: 'Delete permanently' }))
+    await waitFor(() => expect(remove).toHaveBeenLastCalledWith('Blue Archive', true))
   })
 })

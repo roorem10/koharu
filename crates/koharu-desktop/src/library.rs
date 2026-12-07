@@ -74,9 +74,29 @@ impl Library {
         }
     }
 
-    pub fn delete(&self, name: &str) -> Result<()> {
+    /// Moves a project, with the journals SQLite left beside it, to the
+    /// Recycle Bin, the Trash on macOS, or the desktop's trash on Linux, where
+    /// it can be restored. `for_good` deletes them instead, for a project the
+    /// trash can't take, as on a drive with no Recycle Bin.
+    pub fn delete(&self, name: &str, for_good: bool) -> Result<()> {
         let path = self.path(name)?;
-        Session::remove(&path).with_context(|| format!("failed to delete {}", path.display()))
+        if for_good {
+            return Session::remove(&path)
+                .with_context(|| format!("failed to delete {}", path.display()));
+        }
+        let files = Session::files(&path);
+        // NSFileManager's, as Finder's AppleScript, the crate's default, needs
+        // the user's permission to control Finder.
+        #[cfg(target_os = "macos")]
+        let moved = {
+            use trash::macos::{DeleteMethod, TrashContextExtMacos as _};
+            let mut trash = trash::TrashContext::default();
+            trash.set_delete_method(DeleteMethod::NsFileManager);
+            trash.delete_all(files)
+        };
+        #[cfg(not(target_os = "macos"))]
+        let moved = trash::delete_all(files);
+        moved.with_context(|| format!("failed to move {} to the trash", path.display()))
     }
 
     /// A project's file, for a name that is a file name on every platform.
