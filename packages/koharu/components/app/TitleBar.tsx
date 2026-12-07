@@ -494,7 +494,7 @@ function useExport(label: ExportLabel, onReplacing: (replacing: Replacing) => vo
       const destination = await commands.export(pages, format, null)
       if (destination !== null) onReplacing({ label, pages, format, destination })
     },
-    label,
+    'activity.exporting',
   )
 }
 
@@ -642,7 +642,7 @@ function ReplaceDialog({
   onOpenChange: (open: boolean) => void
 }) {
   const { t } = useTranslation()
-  const { run } = useCommand(['export', replacing.label], commands.export, replacing.label)
+  const { run } = useCommand(['export', replacing.label], commands.export, 'activity.exporting')
 
   return (
     <AlertDialog open={open} onOpenChange={onOpenChange}>

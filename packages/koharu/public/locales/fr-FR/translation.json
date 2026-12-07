@@ -12,6 +12,7 @@
     "downloadingFiles": "Téléchargement de {{count}} fichiers",
     "downloadingFiles_one": "Téléchargement de {{count}} fichier",
     "downloadingFiles_other": "Téléchargement de {{count}} fichiers",
+    "exporting": "Exportation",
     "loadingPages": "Chargement des pages : {{loaded}} sur {{total}}",
     "modelDownload": "Téléchargement du modèle",
     "processing": "Traitement",
@@ -399,6 +400,13 @@
     "background": "Arrière-plan",
     "cleanup": "Nettoyage",
     "outline": "Contour"
+  },
+  "quit": {
+    "description": "Ces tâches sont toujours en cours et s’arrêteront si vous quittez.",
+    "description_one": "Cette tâche est toujours en cours et s’arrêtera si vous quittez.",
+    "description_other": "Ces tâches sont toujours en cours et s’arrêteront si vous quittez.",
+    "quit": "Quitter",
+    "title": "Quitter Koharu ?"
   },
   "reader": {
     "coverAlone": "Couverture seule",

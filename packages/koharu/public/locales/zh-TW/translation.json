@@ -12,6 +12,7 @@
     "downloadingFiles": "正在下載 {{count}} 個檔案",
     "downloadingFiles_one": "正在下載 {{count}} 個檔案",
     "downloadingFiles_other": "正在下載 {{count}} 個檔案",
+    "exporting": "正在匯出",
     "loadingPages": "正在載入頁面：{{loaded}} / {{total}}",
     "modelDownload": "模型下載",
     "processing": "正在處理",
@@ -399,6 +400,13 @@
     "background": "背景",
     "cleanup": "清理",
     "outline": "輪廓"
+  },
+  "quit": {
+    "description": "下列工作仍在進行，結束後將會停止。",
+    "description_one": "下列工作仍在進行，結束後將會停止。",
+    "description_other": "下列工作仍在進行，結束後將會停止。",
+    "quit": "結束",
+    "title": "結束 Koharu？"
   },
   "reader": {
     "coverAlone": "封面單獨",

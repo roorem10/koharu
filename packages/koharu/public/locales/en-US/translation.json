@@ -12,6 +12,7 @@
     "downloadingFiles": "Downloading {{count}} files",
     "downloadingFiles_one": "Downloading {{count}} file",
     "downloadingFiles_other": "Downloading {{count}} files",
+    "exporting": "Exporting",
     "loadingPages": "Loading pages: {{loaded}} of {{total}}",
     "modelDownload": "Model download",
     "processing": "Processing",
@@ -399,6 +400,13 @@
     "background": "Background",
     "cleanup": "Cleanup",
     "outline": "Outline"
+  },
+  "quit": {
+    "description": "These are still going and stop if you quit.",
+    "description_one": "This is still going and stops if you quit.",
+    "description_other": "These are still going and stop if you quit.",
+    "quit": "Quit",
+    "title": "Quit Koharu?"
   },
   "reader": {
     "coverAlone": "Cover alone",

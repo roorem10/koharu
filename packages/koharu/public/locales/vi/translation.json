@@ -12,6 +12,7 @@
     "downloadingFiles": "Đang tải {{count}} tệp",
     "downloadingFiles_one": "Đang tải {{count}} tệp",
     "downloadingFiles_other": "Đang tải {{count}} tệp",
+    "exporting": "Đang xuất",
     "loadingPages": "Đã tải {{loaded}}/{{total}} trang",
     "modelDownload": "Tải mô hình",
     "processing": "Đang xử lý",
@@ -399,6 +400,13 @@
     "background": "Nền",
     "cleanup": "Nền đã xóa chữ",
     "outline": "Đường viền"
+  },
+  "quit": {
+    "description": "Công việc dưới đây vẫn đang chạy và sẽ dừng nếu bạn thoát.",
+    "description_one": "Công việc dưới đây vẫn đang chạy và sẽ dừng nếu bạn thoát.",
+    "description_other": "Công việc dưới đây vẫn đang chạy và sẽ dừng nếu bạn thoát.",
+    "quit": "Thoát",
+    "title": "Thoát Koharu?"
   },
   "reader": {
     "coverAlone": "Hiện riêng trang bìa",

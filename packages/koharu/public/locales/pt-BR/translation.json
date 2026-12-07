@@ -12,6 +12,7 @@
     "downloadingFiles": "Baixando {{count}} arquivos",
     "downloadingFiles_one": "Baixando {{count}} arquivos",
     "downloadingFiles_other": "Baixando {{count}} arquivos",
+    "exporting": "Exportando",
     "loadingPages": "Carregando páginas: {{loaded}} de {{total}}",
     "modelDownload": "Download do modelo",
     "processing": "Processando",
@@ -399,6 +400,13 @@
     "background": "Plano de fundo",
     "cleanup": "Limpeza",
     "outline": "Contorno"
+  },
+  "quit": {
+    "description": "Estas tarefas ainda estão em andamento e serão interrompidas se você sair.",
+    "description_one": "Esta tarefa ainda está em andamento e será interrompida se você sair.",
+    "description_other": "Estas tarefas ainda estão em andamento e serão interrompidas se você sair.",
+    "quit": "Sair",
+    "title": "Sair do Koharu?"
   },
   "reader": {
     "coverAlone": "Capa sozinha",

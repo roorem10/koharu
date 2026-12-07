@@ -12,6 +12,7 @@
     "downloadingFiles": "جارٍ تنزيل {{count}} من الملفات",
     "downloadingFiles_one": "جارٍ تنزيل {{count}} ملف",
     "downloadingFiles_other": "جارٍ تنزيل {{count}} من الملفات",
+    "exporting": "جارٍ التصدير",
     "loadingPages": "جارٍ تحميل الصفحات: {{loaded}} من {{total}}",
     "modelDownload": "تنزيل النموذج",
     "processing": "قيد المعالجة",
@@ -399,6 +400,13 @@
     "background": "الخلفية",
     "cleanup": "تنظيف",
     "outline": "المخطط"
+  },
+  "quit": {
+    "description": "هذه الأعمال ما زالت جارية وستتوقف إذا أنهيت Koharu.",
+    "description_one": "هذا العمل ما زال جاريًا وسيتوقف إذا أنهيت Koharu.",
+    "description_other": "هذه الأعمال ما زالت جارية وستتوقف إذا أنهيت Koharu.",
+    "quit": "إنهاء",
+    "title": "إنهاء Koharu؟"
   },
   "reader": {
     "coverAlone": "الغلاف وحده",

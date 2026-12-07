@@ -166,6 +166,18 @@ pub fn run(context: tauri::Context<CefRuntime>, files: Vec<PathBuf>) -> Result<(
                 RunEvent::Opened { urls } => tauri
                     .state::<Arc<App>>()
                     .opened(urls.iter().filter_map(|url| url.to_file_path().ok())),
+                // Quit Koharu, the Dock's Quit, and logging out close the
+                // windows instead, so the main one asks first while work goes
+                // on, as closing it does; Koharu quits once they're gone.
+                #[cfg(target_os = "macos")]
+                RunEvent::ExitRequested {
+                    code: Some(0), api, ..
+                } if tauri.get_window(screen::MAIN).is_some() => {
+                    api.prevent_exit();
+                    for window in tauri.windows().into_values() {
+                        let _ = window.close();
+                    }
+                }
                 RunEvent::Exit => tauri.state::<Arc<App>>().let_go_of_clipboard(),
                 _ => {}
             }

@@ -27,8 +27,10 @@ vi.mock('react-i18next', async (importOriginal) => {
 vi.mock('@tauri-apps/api/window', () => {
   const window = {
     close: vi.fn(async () => undefined),
+    destroy: vi.fn(async () => undefined),
     isMaximized: vi.fn(async () => false),
     minimize: vi.fn(async () => undefined),
+    onCloseRequested: vi.fn(async () => () => undefined),
     onResized: vi.fn(async () => () => undefined),
     startResizeDragging: vi.fn(async () => undefined),
     toggleMaximize: vi.fn(async () => undefined),

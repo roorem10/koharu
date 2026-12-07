@@ -12,6 +12,7 @@
     "downloadingFiles": "{{count}} dosya indiriliyor",
     "downloadingFiles_one": "{{count}} dosya indiriliyor",
     "downloadingFiles_other": "{{count}} dosya indiriliyor",
+    "exporting": "Dışa aktarılıyor",
     "loadingPages": "Sayfalar yükleniyor: {{loaded}} / {{total}}",
     "modelDownload": "Model indirme",
     "processing": "İşleniyor",
@@ -399,6 +400,13 @@
     "background": "Arka plan",
     "cleanup": "Temizleme",
     "outline": "Dış hat"
+  },
+  "quit": {
+    "description": "Bu işler hâlâ sürüyor ve çıkarsanız durur.",
+    "description_one": "Bu iş hâlâ sürüyor ve çıkarsanız durur.",
+    "description_other": "Bu işler hâlâ sürüyor ve çıkarsanız durur.",
+    "quit": "Çık",
+    "title": "Koharu’dan çıkılsın mı?"
   },
   "reader": {
     "coverAlone": "Kapak tek başına",

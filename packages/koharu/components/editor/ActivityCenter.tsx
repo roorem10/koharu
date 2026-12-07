@@ -1,7 +1,16 @@
 'use client'
 
 import { useMutationState } from '@tanstack/react-query'
-import { ChevronDown, CircleAlert, Download, LoaderCircle, Square, X } from 'lucide-react'
+import { getCurrentWindow } from '@tauri-apps/api/window'
+import {
+  ChevronDown,
+  CircleAlert,
+  Download,
+  LoaderCircle,
+  Square,
+  TriangleAlert,
+  X,
+} from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 
@@ -9,6 +18,17 @@ import { cldrLocales } from '@/lib/i18n'
 import { send, usePages } from '@/lib/queries'
 import { useKoharuStore, type Job } from '@/lib/store'
 import { commands, type Transfer } from '@koharu/ipc/protocol'
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogMedia,
+  AlertDialogTitle,
+} from '@koharu/ui/components/alert-dialog'
 import { Button } from '@koharu/ui/components/button'
 import {
   Collapsible,
@@ -26,23 +46,33 @@ const STALLED = 3000
 /** How long the amount done and the time left each stay before the other takes its place. */
 const TURN = 6000
 
+/** The work going on: the commands that name themselves while they run, a chapter's pages still
+ * coming, the downloads, and the pipeline's runs. */
+function useRunning() {
+  const jobs = useKoharuStore((state) => state.jobs)
+  const downloads = useKoharuStore((state) => state.downloads)
+  // A chapter's pages still coming; a failure stops it, and its toast says why.
+  const loading = useKoharuStore((state) => state.loading)
+  const activities = useMutationState({
+    filters: { status: 'pending' },
+    select: (mutation) => ({ id: mutation.mutationId, label: mutation.meta?.activity }),
+  }).flatMap(({ id, label }) => (label ? [{ id, label }] : []))
+  return {
+    activities,
+    chapter: loading && !loading.error && loading.loaded < loading.total ? loading : null,
+    downloads: Object.values(downloads).filter((download) => download.state === 'Running'),
+    jobs: Object.values(jobs).filter((job) => job.state === 'running'),
+  }
+}
+
 export function ActivityCenter() {
   const { t } = useTranslation()
   const jobs = useKoharuStore((state) => state.jobs)
   const downloads = useKoharuStore((state) => state.downloads)
   const dismissDownload = useKoharuStore((state) => state.dismissDownload)
-  // A chapter's pages still coming; a failure stops it, and its toast says why.
-  const loading = useKoharuStore((state) => state.loading)
-  const chapter = loading && !loading.error && loading.loaded < loading.total ? loading : null
-  const activities = useMutationState({
-    filters: { status: 'pending' },
-    select: (mutation) => ({ id: mutation.mutationId, label: mutation.meta?.activity }),
-  }).flatMap(({ id, label }) => (label ? [{ id, label }] : []))
+  const { activities, chapter, downloads: runningDownloads, jobs: runningJobs } = useRunning()
   const visibleJobs = Object.values(jobs).filter(
     (job) => job.state === 'running' || job.state === 'failed',
-  )
-  const runningDownloads = Object.values(downloads).filter(
-    (download) => download.state === 'Running',
   )
   const failedDownloads = Object.values(downloads).filter((download) => failure(download) !== null)
   const visibleDownloads = [...runningDownloads, ...failedDownloads]
@@ -60,7 +90,7 @@ export function ActivityCenter() {
     activities.length > 0 ||
     chapter !== null ||
     runningDownloads.length > 0 ||
-    visibleJobs.some((job) => job.state === 'running')
+    runningJobs.length > 0
   const failing = failedDownloads.length > 0 || visibleJobs.some((job) => job.state === 'failed')
 
   return (
@@ -92,28 +122,7 @@ export function ActivityCenter() {
       </CollapsibleTrigger>
       {/* Kept mounted while collapsed, so a download's speed keeps its readings. */}
       <CollapsibleContent keepMounted className='border-t'>
-        {activities.map((activity) => (
-          <div
-            key={activity.id}
-            role='status'
-            className='grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-x-2.5 border-b p-3 last:border-b-0'
-          >
-            <LoaderCircle
-              className='size-3.5 animate-spin justify-self-center text-primary motion-reduce:animate-none'
-              aria-hidden='true'
-            />
-            <span className='truncate text-[11px] font-medium'>{t(activity.label)}</span>
-          </div>
-        ))}
-        {chapter && (
-          <ProgressRow
-            icon={<Download className='mt-0.5 size-3.5 justify-self-center text-primary' />}
-            label={t('activity.loadingPages', { loaded: chapter.loaded, total: chapter.total })}
-            completed={chapter.loaded}
-            total={chapter.total}
-          />
-        )}
-        {runningDownloads.length > 0 && <Downloads downloads={runningDownloads} />}
+        <Transfers activities={activities} chapter={chapter} downloads={runningDownloads} />
         {failedDownloads.map((download) => (
           <Failure
             key={download.id}
@@ -126,6 +135,99 @@ export function ActivityCenter() {
         ))}
       </CollapsibleContent>
     </Collapsible>
+  )
+}
+
+/** The question closing the window asks while work goes on, naming the work as the activity
+ * center does, as HandBrake asks before quitting during an encode and Chromium before closing
+ * during a download. The window listens only while work goes on, so otherwise it closes as it
+ * always did, whatever the interface is doing. Quit closes it, which stops the work; Cancel, which
+ * has the focus, keeps it open. */
+export function QuitDialog() {
+  const { t } = useTranslation()
+  const { activities, chapter, downloads, jobs } = useRunning()
+  // As many as the rows below, where the downloads share one.
+  const count =
+    activities.length + Number(chapter !== null) + Number(downloads.length > 0) + jobs.length
+  const idle = count === 0
+  const [open, setOpen] = useState(false)
+  useEffect(() => {
+    // Work that ended while it asked leaves nothing to ask about.
+    if (idle) {
+      setOpen(false)
+      return
+    }
+    const unlisten = getCurrentWindow().onCloseRequested((event) => {
+      event.preventDefault()
+      setOpen(true)
+    })
+    return () => void unlisten.then((stop) => stop())
+  }, [idle])
+
+  return (
+    <AlertDialog open={open} onOpenChange={setOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogMedia className='bg-destructive/10 text-destructive'>
+            <TriangleAlert className='size-5' />
+          </AlertDialogMedia>
+          <AlertDialogTitle>{t('quit.title')}</AlertDialogTitle>
+          <AlertDialogDescription>{t('quit.description', { count })}</AlertDialogDescription>
+        </AlertDialogHeader>
+        <div className='overflow-hidden rounded-lg border'>
+          <Transfers activities={activities} chapter={chapter} downloads={downloads} />
+          {jobs.map((job) => (
+            <JobItem key={job.id} job={job} stop={false} />
+          ))}
+        </div>
+        <AlertDialogFooter>
+          <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
+          <AlertDialogAction
+            variant='destructive'
+            onClick={() => void getCurrentWindow().destroy()}
+          >
+            {t('quit.quit')}
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+  )
+}
+
+/** The rows of the pages and files going in and out: the commands that name themselves while
+ * they run, as import and export do, a chapter's pages still coming, and the downloads, which come
+ * before the runs wherever work is listed. */
+function Transfers({
+  activities,
+  chapter,
+  downloads,
+}: Omit<ReturnType<typeof useRunning>, 'jobs'>) {
+  const { t } = useTranslation()
+  return (
+    <>
+      {activities.map((activity) => (
+        <div
+          key={activity.id}
+          role='status'
+          className='grid grid-cols-[1rem_minmax(0,1fr)] items-center gap-x-2.5 border-b p-3 last:border-b-0'
+        >
+          <LoaderCircle
+            className='size-3.5 animate-spin justify-self-center text-primary motion-reduce:animate-none'
+            aria-hidden='true'
+          />
+          <span className='truncate text-[11px] font-medium'>{t(activity.label)}</span>
+        </div>
+      ))}
+      {chapter && (
+        <ProgressRow
+          icon={<Download className='mt-0.5 size-3.5 justify-self-center text-primary' />}
+          label={t('activity.loadingPages', { loaded: chapter.loaded, total: chapter.total })}
+          completed={chapter.loaded}
+          total={chapter.total}
+        />
+      )}
+      {downloads.length > 0 && <Downloads downloads={downloads} />}
+    </>
   )
 }
 
@@ -262,7 +364,8 @@ function bytes(count: number, locale: string, per = ''): string {
   }).format(count / scale)
 }
 
-function JobItem({ job }: { job: Job }) {
+/** A run's row, with Stop while it runs unless `stop` is false. */
+function JobItem({ job, stop = true }: { job: Job; stop?: boolean }) {
   const { t } = useTranslation()
   const dismiss = useKoharuStore((state) => state.dismissJob)
   // Numbered by position in the rail, so the row says where in the run this is.
@@ -291,15 +394,17 @@ function JobItem({ job }: { job: Job }) {
       completed={job.completed}
       total={job.total}
       action={
-        <Button
-          size='icon-xs'
-          variant='ghost'
-          className='-mt-1'
-          aria-label={t('activity.stop')}
-          onClick={() => send(commands.stopPipeline)}
-        >
-          <Square className='size-2.5 fill-current' />
-        </Button>
+        stop ? (
+          <Button
+            size='icon-xs'
+            variant='ghost'
+            className='-mt-1'
+            aria-label={t('activity.stop')}
+            onClick={() => send(commands.stopPipeline)}
+          >
+            <Square className='size-2.5 fill-current' />
+          </Button>
+        ) : undefined
       }
     />
   )
