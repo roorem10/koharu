@@ -45,6 +45,7 @@ rfd = { workspace = true }
 reqwest = { workspace = true }
 rig-agent = { workspace = true }
 rig-core = { workspace = true }
+same-file = { workspace = true }
 sanitize-filename = { workspace = true }
 schemars = { workspace = true }
 sentry = { workspace = true }

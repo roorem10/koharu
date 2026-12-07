@@ -5,7 +5,7 @@ use std::sync::Arc;
 use tauri::State;
 
 use super::Result;
-use crate::app::App;
+use crate::{app::App, library};
 
 #[tauri::command]
 #[specta::specta]
@@ -49,6 +49,36 @@ pub fn delete_project(app: State<'_, Arc<App>>, name: String) -> Result<()> {
         app.close();
     }
     Ok(app.library.delete(&name)?)
+}
+
+/// Renames the project `name` to `to` in the folder its file is in. The open
+/// project stays open, keeping its history, and a run on it goes on.
+#[tauri::command]
+#[specta::specta]
+pub async fn rename_project(app: State<'_, Arc<App>>, name: String, to: String) -> Result<()> {
+    let app = Arc::clone(&app);
+    Ok(tokio::task::spawn_blocking(move || {
+        let open = app
+            .project
+            .lock()
+            .as_ref()
+            .filter(|project| project.name == name)
+            .map(|project| Arc::clone(&project.session));
+        let Some(session) = open else {
+            return app.library.rename(&name, &to);
+        };
+        library::rename(&mut session.lock(), &to)?;
+        if let Some(project) = app
+            .project
+            .lock()
+            .as_mut()
+            .filter(|project| Arc::ptr_eq(&project.session, &session))
+        {
+            project.name = to;
+        }
+        anyhow::Ok(())
+    })
+    .await??)
 }
 
 #[tauri::command]

@@ -520,6 +520,13 @@ agent.
 - **One file.** A project is one file, page images included, as Clip Studio
   Paint's `.clip` wraps its work in one [CSP file format], and one window has
   it open at a time.
+- **Renaming** an open project moves its file while the session goes on, its
+  history included. The file closes for the move and opens again where it
+  went, as SQLite holds it on Windows without letting it be renamed [SQLite
+  Windows sharing] [CreateFile sharing] and stops writing to one moved while
+  open [SQLite moved database]. A WAL still beside it after closing, which
+  closing checkpoints into the file and deletes [SQLite WAL], refuses the
+  move, since it holds changes the file lacks.
 - **Opening fails closed.** A value of the wrong shape, a misspelt property, an
   unknown kind, missing pixels, or a file that isn't a project fails to open,
   and the file is left as it was. The tree's rules, which kind holds which, are
@@ -559,7 +566,8 @@ Read from October to December 2026.
   [Figma image paint], [Figma text resize], [Figma text properties], [Figma
   plugin data], [Figma multiplayer]
 - Microsoft: [PowerPoint placeholders], [PowerPoint autofit], [OOXML anchor],
-  [OOXML autofit], [Publisher copyfitting]
+  [OOXML autofit], [Publisher copyfitting], [CreateFile sharing]
+- SQLite: [SQLite Windows sharing], [SQLite moved database], [SQLite WAL]
 - Google and Apple: [Google Slides fitting], [Google Docs styles], [Keynote
   autosize], [SwiftUI minimum scale]
 - W3C: [SVG structure], [SVG rendering], [SVG paths], [SVG image], [SVG text
@@ -658,6 +666,10 @@ Read from October to December 2026.
 [IIIF Presentation]: https://iiif.io/api/presentation/3.0/#57-annotation
 [OpenRaster]: https://www.openraster.org/baseline/layer-stack-spec.html
 [MBTiles]: https://github.com/mapbox/mbtiles-spec/blob/682fed797a346a41cecf123484f3f214f05b5b57/1.3/spec.md#metadata
+[CreateFile sharing]: https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew#parameters
+[SQLite Windows sharing]: https://github.com/sqlite/sqlite/blob/57520227c95396ce39ba6ecaac8d475b78dd3964/src/os_win.c#L4451-L4455
+[SQLite moved database]: https://www.sqlite.org/rescode.html#readonly_dbmoved
+[SQLite WAL]: https://www.sqlite.org/wal.html#avoiding_excessively_large_wal_files
 [Skia matrix]: https://api.skia.org/classSkMatrix.html
 [Krita layers]: https://docs.krita.org/en/reference_manual/layers_and_masks.html
 [Krita file]: https://invent.kde.org/graphics/krita/-/blob/master/plugins/impex/libkra/kis_kra_savexml_visitor.cpp

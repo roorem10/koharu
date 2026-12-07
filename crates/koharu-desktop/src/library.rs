@@ -79,19 +79,45 @@ impl Library {
         Session::remove(&path).with_context(|| format!("failed to delete {}", path.display()))
     }
 
-    /// A project's file, for a name that is a file name on every platform.
-    fn path(&self, name: &str) -> Result<PathBuf> {
-        ensure!(!name.trim().is_empty(), "a project name can't be empty");
-        let options = OptionsForCheck {
-            windows: true,
-            truncate: true,
-        };
-        ensure!(
-            sanitize_filename::is_sanitized_with_options(name, options),
-            "{name:?} can't be a file name"
-        );
-        Ok(self.root.join(format!("{name}.{EXTENSION}")))
+    /// Renames the project `name`, which isn't open, to `to`.
+    pub fn rename(&self, name: &str, to: &str) -> Result<()> {
+        rename(&mut self.open(name)?, to)
     }
+
+    /// A project's file in this folder.
+    fn path(&self, name: &str) -> Result<PathBuf> {
+        Ok(self.root.join(file_name(name)?))
+    }
+}
+
+/// Renames `session`'s project to `to` in the folder its file is in, which for
+/// a project opened from a file needn't be the library's. A name another
+/// project there has is refused.
+pub fn rename(session: &mut Session, to: &str) -> Result<()> {
+    let from = session.path().to_owned();
+    let path = from.with_file_name(file_name(to)?);
+    // Only a change of case, on a file system that ignores it, finds the
+    // project itself there.
+    if path.exists() && !same_file::is_same_file(&from, &path)? {
+        bail!("a project named {to:?} already exists");
+    }
+    session
+        .rename(&path)
+        .with_context(|| format!("failed to rename {}", from.display()))
+}
+
+/// A project's file name, for a name that is a file name on every platform.
+fn file_name(name: &str) -> Result<String> {
+    ensure!(!name.trim().is_empty(), "a project name can't be empty");
+    let options = OptionsForCheck {
+        windows: true,
+        truncate: true,
+    };
+    ensure!(
+        sanitize_filename::is_sanitized_with_options(name, options),
+        "{name:?} can't be a file name"
+    );
+    Ok(format!("{name}.{EXTENSION}"))
 }
 
 /// What a new project holds, and a file from before projects held their own

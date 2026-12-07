@@ -380,3 +380,22 @@ fn files_go_at_reopening_when_nothing_names_them() {
     assert!(session.file(&hscan).is_ok(), "a background names its file");
     assert_eq!(session.history(), History::default());
 }
+
+#[test]
+fn an_open_project_renamed_goes_on_in_its_new_file_with_its_history() {
+    let (dir, mut session, _) = session();
+    let from = session.path().to_owned();
+    let to = dir.path().join("renamed.khr");
+    session.rename(&to).expect("renamed");
+    assert!(!from.exists());
+    assert_eq!(session.path(), to);
+    assert_eq!(session.history().steps.len(), 1);
+
+    // Undo and new edits go into the file where it is now.
+    session.undo().expect("undone");
+    page(&mut session);
+    page(&mut session);
+    drop(session);
+    let reopened = Session::open(&to, Meta::default()).expect("it opens where it went");
+    assert_eq!(reopened.project().pages().count(), 2);
+}

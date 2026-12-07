@@ -10,6 +10,7 @@ import { useState, type ComponentProps } from 'react'
 import { useTranslation } from 'react-i18next'
 
 import { AboutDialog } from '@/components/app/AboutDialog'
+import { RenameProjectDialog } from '@/components/app/RenameProjectDialog'
 import { checkForUpdates } from '@/components/app/Updater'
 import { useMacOS, WindowControls } from '@/components/app/WindowChrome'
 import { Choice } from '@/components/controls/Choice'
@@ -67,6 +68,7 @@ import { cn } from '@koharu/ui/lib/utils'
 export function TitleBar() {
   const { t } = useTranslation()
   const [aboutOpen, setAboutOpen] = useState(false)
+  const [renaming, setRenaming] = useState<string | null>(null)
   // Kept once asked for, so the dialog closes in place.
   const [exportOptions, setExportOptions] = useState<ExportOptions>()
   const [exportOpen, setExportOpen] = useState(false)
@@ -251,6 +253,9 @@ export function TitleBar() {
                 {t('menu.saveDefaultStyles')}
               </MenubarItem>
               <MenubarSeparator />
+              <MenubarItem disabled={!project} onClick={() => project && setRenaming(project.name)}>
+                {t('menu.renameProject')}
+              </MenubarItem>
               <MenubarItem disabled={!project} onClick={() => send(commands.close)}>
                 {t('menu.closeProject')}
               </MenubarItem>
@@ -456,6 +461,7 @@ export function TitleBar() {
         {!macOS && <WindowControls />}
       </header>
       <AboutDialog open={aboutOpen} onOpenChange={setAboutOpen} />
+      <RenameProjectDialog project={renaming} onClose={() => setRenaming(null)} />
       {exportOptions && (
         <ExportDialog
           options={exportOptions}

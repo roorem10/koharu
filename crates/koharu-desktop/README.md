@@ -64,6 +64,12 @@ do: with the scene's own queries and edits, its undo and redo, and its history.
   program is installed [Clip Studio Paint user data]. That is a per-user
   install's folder too, and debug builds use it, so they share a per-user
   install's projects.
+- **Rename** renames a project from its row in the start view, or the open one
+  from File, as macOS's File menu has Rename… for the current document [Apple
+  File menu]. Its field starts as the name, selected, as VS Code's rename
+  starts [VS Code rename]. The open project is renamed where its file is,
+  outside the folder too, and stays open; a name another project there has is
+  refused, but not a change of case alone.
 - **Import** makes a page of each image, of each image in a ZIP, CBZ, RAR, or
   CBR archive, and of each page of a PDF, in name order. Every page is drawn,
   read, and exported as sRGB, so an image whose file embeds a colour profile
@@ -116,6 +122,7 @@ Read in November and December 2026.
 - Chromium: [Chromium X11 Vulkan surface]
 - Tauri: [Tauri installer], [Tauri app directories]
 - Clip Studio Paint: [Clip Studio Paint user data]
+- Apple and VS Code: [Apple File menu], [VS Code rename]
 
 [Pointer Events]: https://www.w3.org/TR/pointerevents3/#the-button-property
 [CSS Color 4]: https://www.w3.org/TR/css-color-4/#tagged-images
@@ -125,3 +132,5 @@ Read in November and December 2026.
 [Tauri installer]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi#L546-L547
 [Tauri app directories]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-utils/src/config.rs#L3617-L3637
 [Clip Studio Paint user data]: https://support.clip-studio.com/en-us/faq/articles/20210039
+[Apple File menu]: https://developer.apple.com/design/human-interface-guidelines/the-menu-bar#File-menu
+[VS Code rename]: https://github.com/microsoft/vscode/blob/8f7571c7444d53dbc3f6f3b3203c0e7fd6bb9ddb/src/vs/workbench/contrib/files/browser/views/explorerViewer.ts#L1056-L1067

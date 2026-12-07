@@ -1,5 +1,5 @@
 import { QueryClientProvider } from '@tanstack/react-query'
-import { fireEvent, render, screen, waitFor } from '@testing-library/react'
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { StartView } from '@/components/start/StartView'
@@ -99,5 +99,33 @@ describe('StartView', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Delete project' }))
     await waitFor(() => expect(remove).toHaveBeenCalledWith('Blue Archive'))
+  })
+
+  it('renames a managed project to the name typed', async () => {
+    vi.spyOn(commands, 'listProjects')
+      .mockResolvedValueOnce(['Blue Archive'])
+      .mockResolvedValueOnce(['Blue Archive 2'])
+    const rename = vi.spyOn(commands, 'renameProject').mockResolvedValue(null)
+    render(
+      <QueryClientProvider client={queryClient}>
+        <StartView />
+      </QueryClientProvider>,
+    )
+
+    const renameButton = await screen.findByRole('button', { name: 'Rename Blue Archive' })
+    await waitFor(() => expect(renameButton).toBeEnabled())
+    fireEvent.click(renameButton)
+
+    const dialog = await screen.findByRole('dialog')
+    const field = within(dialog).getByRole('textbox', { name: 'Project name' })
+    expect(field).toHaveValue('Blue Archive')
+    expect(within(dialog).getByRole('button', { name: 'Rename' })).toBeDisabled()
+
+    fireEvent.change(field, { target: { value: ' Blue Archive 2 ' } })
+    fireEvent.click(within(dialog).getByRole('button', { name: 'Rename' }))
+    await waitFor(() =>
+      expect(rename).toHaveBeenCalledExactlyOnceWith('Blue Archive', 'Blue Archive 2'),
+    )
+    expect(await screen.findByText('Blue Archive 2')).toBeInTheDocument()
   })
 })
