@@ -84,7 +84,11 @@ do: with the scene's own queries and edits, its undo and redo, and its history.
   at, so a page comes back with the same pixels. A page the project doesn't
   have fails an export before anything is written, a missing folder is made, a
   failed page names the files written before it, and an export asked for while
-  another writes is refused, so two never write the same file.
+  another writes is refused, so two never write the same file. The menu's
+  export answers the files it wrote, and the interface says it finished with a
+  button that shows them, selected, in Explorer, Finder, or the file manager,
+  as Lightroom Classic's After Export: Show in Explorer/Finder does [Lightroom
+  export].
 - **The agent's import and export.** The app adds `import` and `export` to the
   agent's tools, so the in-app agent and MCP clients have them alike. Import
   adds files and folders as dropping them on the window does. Export writes to
@@ -116,6 +120,7 @@ Read in November and December 2026.
 - Chromium: [Chromium X11 Vulkan surface]
 - Tauri: [Tauri installer], [Tauri app directories]
 - Clip Studio Paint: [Clip Studio Paint user data]
+- Adobe: [Lightroom export]
 
 [Pointer Events]: https://www.w3.org/TR/pointerevents3/#the-button-property
 [CSS Color 4]: https://www.w3.org/TR/css-color-4/#tagged-images
@@ -125,3 +130,4 @@ Read in November and December 2026.
 [Tauri installer]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-bundler/src/bundle/windows/nsis/installer.nsi#L546-L547
 [Tauri app directories]: https://github.com/tauri-apps/tauri/blob/17a527316d3aee46f7185c178d3b3122d8ebfd7b/crates/tauri-utils/src/config.rs#L3617-L3637
 [Clip Studio Paint user data]: https://support.clip-studio.com/en-us/faq/articles/20210039
+[Lightroom export]: https://helpx.adobe.com/lightroom-classic/help/export-files-disk-or-cd.html

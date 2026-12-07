@@ -73,12 +73,16 @@
     "unknown": "Ứng dụng gặp lỗi chưa xác định."
   },
   "export": {
+    "done": "Đã xuất xong",
     "export": "Xuất",
     "imageFormat": "Định dạng ảnh",
     "quality": "Chất lượng",
     "replace": "Thay thế",
     "replaceDescription": "{{folder}} đã có tệp thuộc loại này. Các tệp được xuất sẽ thay thế mọi tệp trùng tên và không thể hoàn tác.",
     "replaceTitle": "Thay thế các tệp trùng tên?",
+    "showInExplorer": "Hiện trong File Explorer",
+    "showInFileManager": "Hiện trong trình quản lý tệp",
+    "showInFinder": "Hiện trong Finder",
     "title": "Xuất {{format}}"
   },
   "feedback": {

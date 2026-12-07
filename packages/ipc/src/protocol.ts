@@ -364,6 +364,14 @@ export type ExportFormat =
   | 'pdf'
 
 /**
+ *  What an export did: the files it wrote, or the picked folder it stopped
+ *  at, which holds files of the kind it writes.
+ */
+export type Exported =
+  | { kind: 'written'; files: string[] }
+  | { kind: 'replacing'; destination: string }
+
+/**
  *  The font a kernel's style sets for one script; each value it leaves out
  *  is antique's.
  */
@@ -1549,10 +1557,10 @@ export const commands = {
   /** Adds pages after the project's last: from picked or dropped files and folders, in name order, numbers by value, and an archive's or a PDF's own pages in theirs; or from the clipboard's image. Gives back the first page added, if any. */
   import: (source: ImportSource) =>
     runner('import', (options) => invoke<PageId | null>('import', { source }, options)),
-  /** Picks where the open project's pages go, and writes them there: `pages` alone, or every page when it's `None`, in the project's order. A picked folder already holding files of the kind the export writes is answered, with nothing written, as Lightroom's export asks before replacing one; given back as `destination`, the export writes into it. */
+  /** Picks where the open project's pages go, and writes them there: `pages` alone, or every page when it's `None`, in the project's order. Answers the files written, for the interface to show in the file manager, or none when the pick is canceled. A picked folder already holding files of the kind the export writes is answered instead, with nothing written, as Lightroom's export asks before replacing one; given back as `destination`, the export writes into it. */
   export: (pages: PageId[] | null, format: ExportFormat, destination: string | null) =>
     runner('export', (options) =>
-      invoke<string | null>('export', { pages, format, destination }, options),
+      invoke<Exported>('export', { pages, format, destination }, options),
     ),
   /** Where the user's layout puts each US punctuation key, by `KeyboardEvent.code`: the key a shortcut on the US key takes instead, and what it types. Read on the main thread, whose layout its window's keys arrive in. */
   getKeyboard: () =>

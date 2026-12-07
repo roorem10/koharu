@@ -29,7 +29,7 @@ use parking_lot::Mutex;
 use rayon::prelude::*;
 use rig_core::tool::{Tool, ToolContext, ToolExecutionError};
 use schemars::JsonSchema;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use specta::Type;
 use tauri::{State, Window};
@@ -161,10 +161,12 @@ fn opaque(image: RgbaImage) -> DynamicImage {
 }
 
 /// Picks where the open project's pages go, and writes them there: `pages`
-/// alone, or every page when it's `None`, in the project's order. A picked
-/// folder already holding files of the kind the export writes is answered,
-/// with nothing written, as Lightroom's export asks before replacing one;
-/// given back as `destination`, the export writes into it.
+/// alone, or every page when it's `None`, in the project's order. Answers
+/// the files written, for the interface to show in the file manager, or none
+/// when the pick is canceled. A picked folder already holding files of the
+/// kind the export writes is answered instead, with nothing written, as
+/// Lightroom's export asks before replacing one; given back as
+/// `destination`, the export writes into it.
 #[tauri::command]
 #[specta::specta]
 pub async fn export(
@@ -173,7 +175,7 @@ pub async fn export(
     pages: Option<Vec<PageId>>,
     format: ExportFormat,
     destination: Option<PathBuf>,
-) -> Result<Option<PathBuf>> {
+) -> Result<Exported> {
     let name = app
         .project
         .lock()
@@ -200,7 +202,7 @@ pub async fn export(
         }
     };
     let Some(destination) = destination.or(picked.map(|picked| picked.path().to_owned())) else {
-        return Ok(None);
+        return Ok(Exported::Written { files: Vec::new() });
     };
     // A folder already holding files of the kind the export writes is asked
     // about first.
@@ -218,23 +220,38 @@ pub async fn export(
                 .is_some_and(|its| its.eq_ignore_ascii_case(kind))
         })
     {
-        return Ok(Some(destination));
+        return Ok(Exported::Replacing { destination });
     }
     // What's being typed is exported too.
     app.screen.finish_typing(Arc::clone(&app)).await;
     let app = Arc::clone(&app);
-    tokio::task::spawn_blocking(move || {
+    let files = tokio::task::spawn_blocking(move || {
         let session = app.session()?;
-        write(
+        let file = format.extension().is_some();
+        let names = write(
             &session,
             &app.renderer,
             pages.as_deref(),
             format,
             &destination,
-        )
+        )?;
+        // A CBZ or a PDF is the destination itself, and images and PSDs are in it.
+        anyhow::Ok(match file {
+            true => vec![destination],
+            false => names.iter().map(|name| destination.join(name)).collect(),
+        })
     })
     .await??;
-    Ok(None)
+    Ok(Exported::Written { files })
+}
+
+/// What an export did: the files it wrote, or the picked folder it stopped
+/// at, which holds files of the kind it writes.
+#[derive(Serialize, Type)]
+#[serde(tag = "kind", rename_all = "snake_case")]
+pub enum Exported {
+    Written { files: Vec<PathBuf> },
+    Replacing { destination: PathBuf },
 }
 
 #[derive(Deserialize, JsonSchema)]
