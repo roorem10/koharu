@@ -14,7 +14,7 @@ import { refresh } from '@/lib/queries'
 import { commands } from '@koharu/ipc/protocol'
 import { Button } from '@koharu/ui/components/button'
 
-const mcpKey = ['mcp']
+const mcpKey = ['mcp'] as const
 
 /** The MCP server agents in other programs connect to, as Figma's desktop app shows its own:
  * whether it runs, with its address to copy, or why it doesn't, with Retry. */
