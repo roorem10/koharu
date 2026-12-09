@@ -107,7 +107,8 @@ do: with the scene's own queries and edits, its undo and redo, and its history.
   Quit stops the work and closes the window; Cancel keeps it open. The window
   listens for its close only while work goes on, so otherwise it closes at
   once. On macOS, Quit Koharu, the Dock's Quit, and logging out close the
-  windows rather than quitting outright, so they ask too.
+  windows rather than quitting outright, so they ask too. An update's Update
+  and Retry, which restart Koharu, ask the same way.
 - **One instance.** Opening Koharu again, or a file with it, brings its window
   forward with the file, and the window keeps its size, position, and
   maximized or full-screen state.

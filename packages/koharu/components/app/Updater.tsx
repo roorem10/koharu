@@ -9,6 +9,7 @@ import { Trans, useTranslation } from 'react-i18next'
 import { create } from 'zustand'
 
 import { Markdown } from '@/components/controls/Markdown'
+import { askToQuit } from '@/components/editor/ActivityCenter'
 import {
   AlertDialog,
   AlertDialogAction,
@@ -185,8 +186,11 @@ export function Updater() {
             </AlertDialogCancel>
             {state.kind !== 'latest' && (
               <AlertDialogAction
+                // Installing restarts Koharu, so the quit question asks first while work goes on.
                 onClick={() =>
-                  state.kind === 'available' ? install(state.update) : retry(state.update)
+                  askToQuit(() =>
+                    state.kind === 'available' ? install(state.update) : retry(state.update),
+                  )
                 }
               >
                 {state.kind === 'available' ? t('updater.update') : t('updater.retry')}

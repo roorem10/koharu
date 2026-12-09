@@ -13,6 +13,7 @@ import {
 } from 'lucide-react'
 import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
+import { create } from 'zustand'
 
 import { cldrLocales } from '@/lib/i18n'
 import { send, usePages } from '@/lib/queries'
@@ -138,9 +139,23 @@ export function ActivityCenter() {
   )
 }
 
-/** Asks before the window closes while work goes on, listing it as the activity center does, as
- * HandBrake asks during an encode and Chromium during a download. The window listens only then,
- * so otherwise it closes as it always did. */
+/** Whether no work goes on, as the quit question last saw, and what its Quit does, which it asks
+ * about while that isn't null. */
+const useQuitting = create<{ idle: boolean; quit: (() => void) | null }>()(() => ({
+  idle: true,
+  quit: null,
+}))
+
+/** Runs `quit`, which ends Koharu, at once while no work goes on, and otherwise once the quit
+ * question's Quit is chosen. */
+export function askToQuit(quit: () => void) {
+  if (useQuitting.getState().idle) quit()
+  else useQuitting.setState({ quit })
+}
+
+/** Asks before the window closes, or an update restarts Koharu, while work goes on, listing it as
+ * the activity center does, as HandBrake asks during an encode and Chromium during a download. The
+ * window listens only then, so otherwise it closes as it always did. */
 export function QuitDialog() {
   const { t } = useTranslation()
   const { activities, chapter, downloads, jobs } = useRunning()
@@ -148,22 +163,23 @@ export function QuitDialog() {
   const count =
     activities.length + Number(chapter !== null) + Number(downloads.length > 0) + jobs.length
   const idle = count === 0
-  const [open, setOpen] = useState(false)
+  const quit = useQuitting((state) => state.quit)
   useEffect(() => {
     // Work that ended while it asked leaves nothing to ask about.
-    if (idle) {
-      setOpen(false)
-      return
-    }
+    useQuitting.setState({ idle, quit: null })
+    if (idle) return
     const unlisten = getCurrentWindow().onCloseRequested((event) => {
       event.preventDefault()
-      setOpen(true)
+      askToQuit(() => void getCurrentWindow().destroy())
     })
     return () => void unlisten.then((stop) => stop())
   }, [idle])
 
   return (
-    <AlertDialog open={open} onOpenChange={setOpen}>
+    <AlertDialog
+      open={quit !== null}
+      onOpenChange={(open) => !open && useQuitting.setState({ quit: null })}
+    >
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogMedia className='bg-destructive/10 text-destructive'>
@@ -182,7 +198,10 @@ export function QuitDialog() {
           <AlertDialogCancel>{t('common.cancel')}</AlertDialogCancel>
           <AlertDialogAction
             variant='destructive'
-            onClick={() => void getCurrentWindow().destroy()}
+            onClick={() => {
+              useQuitting.setState({ quit: null })
+              quit?.()
+            }}
           >
             {t('quit.quit')}
           </AlertDialogAction>
