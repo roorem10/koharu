@@ -44,7 +44,7 @@ its source, and its translation each stay a layer.
 - **Without lettering**, the page has no type layers: no text layer, and a
   block holds its clean-up alone. Its merged image is drawn without them too,
   as Clip Studio Paint writes a PSD with Text cleared under Output image
-  [Clip Studio Paint].
+  [Clip Studio Paint export text].
 
 ## 2. The file
 
@@ -60,10 +60,10 @@ its source, and its translation each stay a layer.
 Read in November and December 2026.
 
 - Adobe: [PSD spec]
-- Clip Studio Paint: [Clip Studio Paint]
+- Clip Studio Paint: [Clip Studio Paint export text]
 - Readers and writers: [ag-psd], [psd-tools]
 
 [PSD spec]: https://www.adobe.com/devnet-apps/photoshop/fileformatashtml/
-[Clip Studio Paint]: https://support.clip-studio.com/en-us/faq/articles/20220034
+[Clip Studio Paint export text]: https://support.clip-studio.com/en-us/faq/articles/20220034
 [ag-psd]: https://github.com/Agamnentzar/ag-psd
 [psd-tools]: https://github.com/psd-tools/psd-tools
