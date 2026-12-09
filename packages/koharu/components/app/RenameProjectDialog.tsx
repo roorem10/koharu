@@ -18,7 +18,7 @@ import {
 import { Input } from '@koharu/ui/components/input'
 
 /** Renames `project`, open or not, while it isn't null: the field starts as its name, selected,
- * as in Finder's and Explorer's Rename. */
+ * as VS Code's rename does. */
 export function RenameProjectDialog({
   project,
   onClose,
