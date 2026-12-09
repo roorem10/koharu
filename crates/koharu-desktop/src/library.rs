@@ -85,8 +85,8 @@ impl Library {
                 .with_context(|| format!("failed to delete {}", path.display()));
         }
         let files = Session::files(&path);
-        // NSFileManager's, as Finder's AppleScript, the crate's default, needs
-        // the user's permission to control Finder.
+        // Through NSFileManager, because Finder's AppleScript, the crate's
+        // default, needs the user's permission for Koharu to control Finder.
         #[cfg(target_os = "macos")]
         let moved = {
             use trash::macos::{DeleteMethod, TrashContextExtMacos as _};
