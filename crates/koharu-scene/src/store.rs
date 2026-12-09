@@ -188,7 +188,7 @@ impl Store {
         };
         let file = Connection::open_with_flags(if moved.is_ok() { to } else { from }, flags())?;
         configure(&file)?;
-        // Read at once, which holds it, as opening does.
+        // Reading it takes its lock again at once, as opening does.
         file.query_row("PRAGMA application_id", [], |_| Ok(()))?;
         *conn = file;
         moved
