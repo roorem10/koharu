@@ -138,11 +138,9 @@ export function ActivityCenter() {
   )
 }
 
-/** The question closing the window asks while work goes on, naming the work as the activity
- * center does, as HandBrake asks before quitting during an encode and Chromium before closing
- * during a download. The window listens only while work goes on, so otherwise it closes as it
- * always did, whatever the interface is doing. Quit closes it, which stops the work; Cancel, which
- * has the focus, keeps it open. */
+/** Asks before the window closes while work goes on, listing it as the activity center does, as
+ * HandBrake asks during an encode and Chromium during a download. The window listens only then,
+ * so otherwise it closes as it always did. */
 export function QuitDialog() {
   const { t } = useTranslation()
   const { activities, chapter, downloads, jobs } = useRunning()
