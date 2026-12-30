@@ -133,29 +133,28 @@ fn setup() -> Setup {
     let runtime = Box::leak(Box::new(
         tokio::runtime::Runtime::new().expect("a runtime starts"),
     ));
-    let device: &'static Device =
-        if std::env::var("KOHARU_TEST_DEVICE").is_ok_and(|value| value == "best") {
-            runtime
-                .block_on(koharu_runtime::device())
-                .expect("the GPU starts")
-        } else {
-            let folder =
-                PathBuf::from(std::env::var("KOHARU_TEST_LLAMA").expect("KOHARU_TEST_LLAMA"));
-            let library = |name: &str| {
-                let (prefix, suffix) = (std::env::consts::DLL_PREFIX, std::env::consts::DLL_SUFFIX);
-                folder.join(format!("{prefix}{name}{suffix}"))
-            };
-            let (llama, mtmd, common) =
-                (library("llama"), library("mtmd"), library("llama-common"));
-            koharu_llama_sys::load(&[&llama, &mtmd, &common]).expect("llama.cpp loads");
-            Box::leak(Box::new(Device {
-                name: "CPU".to_owned(),
-                index: 0,
-                description: "CPU".to_owned(),
-                backend: Backend::Cpu,
-                integrated: true,
-            }))
+    let device: &'static Device = if std::env::var("KOHARU_TEST_DEVICE")
+        .is_ok_and(|value| value == "best")
+    {
+        runtime
+            .block_on(koharu_runtime::device())
+            .expect("the GPU starts")
+    } else {
+        let folder = PathBuf::from(std::env::var("KOHARU_TEST_LLAMA").expect("KOHARU_TEST_LLAMA"));
+        let library = |name: &str| {
+            let (prefix, suffix) = (std::env::consts::DLL_PREFIX, std::env::consts::DLL_SUFFIX);
+            folder.join(format!("{prefix}{name}{suffix}"))
         };
+        let (llama, mtmd, common) = (library("llama"), library("mtmd"), library("llama-common"));
+        koharu_llama_sys::load(&[&llama, &mtmd, &common]).expect("llama.cpp loads");
+        Box::leak(Box::new(Device {
+            name: "CPU".to_owned(),
+            index: 0,
+            description: "CPU".to_owned(),
+            backend: Backend::Cpu,
+            integrated: true,
+        }))
+    };
     let (model, projector) = match std::env::var("KOHARU_TEST_MODEL") {
         Ok(id) => runtime.block_on(async {
             let (id, quantization) = match id.split_once(':') {
@@ -305,11 +304,13 @@ struct Run {
 /// reply's text and cost. `mode` is how it decodes, 0 a token a pass, 1 forced
 /// tokens batched, 2 a token a pass with a recurrent state's snapshots kept,
 /// 3 a token a pass with graphs reserved for the outputs a decode asks for,
-/// 4 both 1 and 3, and after an `@` the seed it samples with. With
-/// `reference`, the history holds those replies in place of its own, so each
-/// page is asked after the same pages.
+/// 4 both 1 and 3, then an `f` to take the first run's replies as its
+/// history, and after an `@` the seed it samples with. With `reference`, the
+/// history holds those replies in place of its own, so each page is asked
+/// after the same pages.
 fn converse(setup: &Setup, mode: &str, reference: Option<&[String]>) -> Run {
     let (way, seed) = mode.split_once('@').unwrap_or((mode, "1"));
+    let way = way.trim_end_matches('f');
     let seed = seed.parse().expect("a seed is a number");
     FORCED.store(matches!(way, "1" | "4"), Ordering::Relaxed);
     SNAPSHOTS.store(way == "2", Ordering::Relaxed);
@@ -415,7 +416,8 @@ fn forced_tokens_decode_to_the_same_reply() {
     let shared = std::env::var("KOHARU_TEST_HISTORY").is_ok_and(|value| value == "first");
     let mut runs: Vec<Run> = Vec::new();
     for mode in modes.split(',') {
-        let reference = runs.first().filter(|_| shared).map(|run| &run.replies[..]);
+        let follows = shared || mode.split('@').next().is_some_and(|way| way.ends_with('f'));
+        let reference = runs.first().filter(|_| follows).map(|run| &run.replies[..]);
         let run = converse(&setup, mode, reference);
         runs.push(run);
     }
