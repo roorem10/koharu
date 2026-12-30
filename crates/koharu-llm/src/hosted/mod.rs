@@ -2,6 +2,8 @@
 //! models each vendor lists, as rig's catalog describes them.
 
 mod antigravity;
+#[cfg(test)]
+mod capture;
 mod chatgpt;
 mod copilot;
 mod grok;
