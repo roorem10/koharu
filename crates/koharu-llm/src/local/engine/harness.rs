@@ -307,7 +307,8 @@ struct Run {
 /// tokens batched, 2 a token a pass with a recurrent state's snapshots kept,
 /// 3 a token a pass with graphs reserved for the outputs a decode asks for,
 /// 4 both 1 and 3, 5 a drafting model given its grammar's forced runs in
-/// place of guesses, 6 both 5 and 3, then an `f` to take the first run's
+/// place of guesses, 6 both 5 and 3, 7 as 5 with a run cut to a draft's
+/// length, 8 both 7 and 3, then an `f` to take the first run's
 /// replies as its history, and after an `@` the seed it samples with. With `reference`, the
 /// history holds those replies in place of its own, so each page is asked
 /// after the same pages.
@@ -317,8 +318,15 @@ fn converse(setup: &Setup, mode: &str, reference: Option<&[String]>) -> Run {
     let seed = seed.parse().expect("a seed is a number");
     FORCED.store(matches!(way, "1" | "4"), Ordering::Relaxed);
     SNAPSHOTS.store(way == "2", Ordering::Relaxed);
-    OUTPUTS.store(matches!(way, "3" | "4" | "6"), Ordering::Relaxed);
-    FORCED_DRAFTED.store(matches!(way, "5" | "6"), Ordering::Relaxed);
+    OUTPUTS.store(matches!(way, "3" | "4" | "6" | "8"), Ordering::Relaxed);
+    FORCED_DRAFTED.store(
+        match way {
+            "5" | "6" => super::FORCED_MOST,
+            "7" | "8" => super::MtpSpeculativeParams::default().n_max as usize,
+            _ => 0,
+        },
+        Ordering::Relaxed,
+    );
     REPLIES.lock().unwrap().clear();
     MARGINS.lock().unwrap().clear();
     let loaded = start(setup);

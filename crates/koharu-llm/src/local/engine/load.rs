@@ -177,10 +177,7 @@ fn decoder<'m>(
             .context("couldn't create the llama.cpp context")?;
         return Ok(Decoder::Plain(target));
     }
-    let most = match super::forced_drafted() {
-        true => super::FORCED_MOST.max(drafts.n_max as usize),
-        false => drafts.n_max as usize,
-    };
+    let most = super::forced_drafted().max(drafts.n_max as usize);
     let target = model
         .new_context(
             backend()?,

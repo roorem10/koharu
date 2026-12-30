@@ -22,7 +22,7 @@ use std::{
     path::PathBuf,
     sync::{
         LazyLock, Mutex,
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicBool, AtomicUsize, Ordering},
         mpsc::{Receiver, SyncSender},
     },
     time::{Duration, Instant},
@@ -111,14 +111,23 @@ fn forced() -> bool {
     FORCED.load(Ordering::Relaxed)
 }
 
-/// Measurement only: `KOHARU_FORCED_DRAFTED=1` gives a model that drafts the
+/// Measurement only: `KOHARU_FORCED_DRAFTED` gives a model that drafts the
 /// run its grammar forces in place of its drafter's guesses, when the run is
 /// at least as long as a draft, so the drafter doesn't guess what is known.
-pub(super) static FORCED_DRAFTED: LazyLock<AtomicBool> = LazyLock::new(|| {
-    AtomicBool::new(std::env::var("KOHARU_FORCED_DRAFTED").is_ok_and(|value| value == "1"))
+/// `1` takes up to `FORCED_MOST` tokens of the run. `short` takes as many as a
+/// draft holds, so every pass is as wide as the one that verifies a draft and
+/// the context is the one a drafting model gets without the switch.
+pub(super) static FORCED_DRAFTED: LazyLock<AtomicUsize> = LazyLock::new(|| {
+    AtomicUsize::new(match std::env::var("KOHARU_FORCED_DRAFTED").as_deref() {
+        Ok("1") => FORCED_MOST,
+        Ok("short") => MtpSpeculativeParams::default().n_max as usize,
+        _ => 0,
+    })
 });
 
-pub(super) fn forced_drafted() -> bool {
+/// The most tokens of a forced run a drafting model decodes as a draft; 0
+/// leaves every draft to its drafter.
+pub(super) fn forced_drafted() -> usize {
     FORCED_DRAFTED.load(Ordering::Relaxed)
 }
 
@@ -776,9 +785,10 @@ impl<'m> Engine<'m> {
         // forces that is as long as a draft stands in for the drafter's
         // guesses. The drafter then hears no verdict, so past a run the picks
         // split another way its next guesses start from the wrong row.
-        let run = match forced_drafted() {
-            true => sequence.picker.forced(self.model),
-            false => Vec::new(),
+        let most = forced_drafted();
+        let run = match most {
+            0 => Vec::new(),
+            _ => sequence.picker.forced(self.model),
         };
         let Decoder::Drafted(drafter) = &mut self.context else {
             bail!("the model has no drafter");
@@ -787,7 +797,7 @@ impl<'m> Engine<'m> {
         let began = Instant::now();
         let known = run.len() >= MtpSpeculativeParams::default().n_max as usize;
         let mut draft = match known {
-            true => run.into_iter().take(FORCED_MOST).collect(),
+            true => run.into_iter().take(most).collect(),
             false => drafter.draft(sequence.position, sequence.next, held)?,
         };
         sequence.stats.draft += began.elapsed();
