@@ -291,9 +291,11 @@ changing the model or the instructions, loses nothing.
   again.
 - **One call at a time** on that thread, so peak memory is every loaded model
   plus the largest working set, and running out never depends on timing. A
-  local language model decodes on its own thread beside it, taking turns on the
-  GPU with stable-diffusion.cpp's models on CUDA, and with every model on ROCm.
-  So does PaddleOCR-VL, which llama.cpp runs too.
+  call's working set goes back to the device as it ends, where libtorch would
+  keep it cached and the device count it as used. A local language model
+  decodes on its own thread beside it, taking turns on the GPU with
+  stable-diffusion.cpp's models on CUDA, and with every model on ROCm. So does
+  PaddleOCR-VL, which llama.cpp runs too.
 - **Pages in flight.** Up to three: one reading its input, one on the model,
   and one writing its result.
 - **Order.** A run is a graph of its pages' stages: detection before a page's
