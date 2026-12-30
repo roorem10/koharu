@@ -12,7 +12,7 @@ use std::{
     any::Any,
     cmp::Ordering,
     collections::{BinaryHeap, HashMap, HashSet},
-    sync::{Arc, mpsc},
+    sync::{Arc, LazyLock, mpsc},
 };
 
 use bytesize::ByteSize;
@@ -80,6 +80,7 @@ impl Gpu {
                     }
                     if let Some(call) = queue.pop() {
                         (call.work)(&mut models);
+                        models.note();
                     }
                 }
             })
@@ -165,6 +166,45 @@ pub(crate) struct Models {
 }
 
 impl Models {
+    /// Measurement only. `KOHARU_TORCH_MEMORY` logs, after each call, what
+    /// libtorch's allocator holds from the device and how much of it tensors
+    /// use. `KOHARU_TORCH_TRIM` gives its cache back after a call that leaves
+    /// the device less than that many MiB free.
+    fn note(&self) {
+        static LOGGED: LazyLock<bool> =
+            LazyLock::new(|| std::env::var_os("KOHARU_TORCH_MEMORY").is_some());
+        static TRIM: LazyLock<Option<u64>> = LazyLock::new(|| {
+            std::env::var("KOHARU_TORCH_TRIM")
+                .ok()
+                .and_then(|least| least.parse::<u64>().ok())
+        });
+        let Some(device) = self.device else {
+            return;
+        };
+        if (!*LOGGED && TRIM.is_none()) || Cuda::device_count() == 0 {
+            return;
+        }
+        let held = |what: &str| {
+            if let Ok(held) = Cuda::memory(device.index as i64) {
+                tracing::info!(
+                    "torch memory {what}: reserved {} MiB, active {} MiB, device free {} MiB",
+                    held.reserved >> 20,
+                    held.active >> 20,
+                    device.memory().free >> 20
+                );
+            }
+        };
+        if *LOGGED {
+            held("after a call");
+        }
+        if let Some(least) = *TRIM
+            && device.memory().free >> 20 < least
+        {
+            self.empty_cache();
+            held("after a trim");
+        }
+    }
+
     /// The model `key` names, which `load` gives the first time, on the
     /// runtime's device.
     pub(crate) fn get<M, F>(
