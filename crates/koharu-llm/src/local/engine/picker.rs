@@ -85,8 +85,15 @@ impl Picker {
                 samplers.push(LlamaSampler::min_p(min_p, 1));
             }
             samplers.push(LlamaSampler::temp(temperature as f32));
-            // llama.h's LLAMA_DEFAULT_SEED, a random seed.
-            let seed = sampling.seed.map_or(Ok(u32::MAX), u32::try_from)?;
+            // llama.h's LLAMA_DEFAULT_SEED, a random seed. Measurement only:
+            // `KOHARU_SEED` in its place, to compare two runs.
+            let seed = match sampling.seed {
+                Some(seed) => u32::try_from(seed)?,
+                None => std::env::var("KOHARU_SEED")
+                    .ok()
+                    .and_then(|seed| seed.parse().ok())
+                    .unwrap_or(u32::MAX),
+            };
             samplers.push(LlamaSampler::dist(seed));
         }
         Ok(Self::Chain(LlamaSampler::chain_simple(samplers)))

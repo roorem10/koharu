@@ -55,7 +55,12 @@ impl Default for GenerateOptions {
             width: None,
             // The distilled checkpoint's steps, `MODELS["distilled"]` upstream.
             num_inference_steps: 16,
-            seed: -1,
+            // Measurement only: `KOHARU_SEED` in place of a random seed, to
+            // compare two runs.
+            seed: std::env::var("KOHARU_SEED")
+                .ok()
+                .and_then(|seed| seed.parse().ok())
+                .unwrap_or(-1),
             num_images_per_prompt: 1,
             // `_resize_if_canvas_exceeds_area`'s target area upstream.
             max_reference_pixels: 4 * 1024 * 1024,
