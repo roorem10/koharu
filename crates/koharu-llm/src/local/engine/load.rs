@@ -180,7 +180,15 @@ fn decoder<'m>(
     let target = model
         .new_context(
             backend()?,
-            params.clone().with_n_rs_seq(drafts.n_max as u32),
+            // Measurement only: with `KOHARU_OUTPUTS`, the target outputs a
+            // draft's tokens with its own.
+            params
+                .clone()
+                .with_n_rs_seq(drafts.n_max as u32)
+                .with_n_outputs_max(match super::outputs() {
+                    true => 1 + drafts.n_max as u32,
+                    false => 0,
+                }),
         )
         .context("couldn't create the llama.cpp context")?;
     let draft = params

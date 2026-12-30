@@ -14,7 +14,7 @@ use std::{
 use koharu_runtime::{Backend, Device};
 use serde_json::{Value, json};
 
-use super::{FORCED, Files, Job, OUTPUTS, REPLIES, SNAPSHOTS, Stats, Step, serve};
+use super::{FORCED, Files, Job, MARGINS, OUTPUTS, REPLIES, SNAPSHOTS, Stats, Step, serve};
 use crate::local::{Sampling, Size, template::Rendering};
 
 const SYSTEM: &str = "Translate the manga text in each message into English. Each message is a page's texts as a JSON object, numbered in reading order: translate only the values, and never alter the structure or the keys. Output only the translated JSON, without any explanation.";
@@ -90,22 +90,133 @@ const PAGES: &[&[&str]] = &[
     ],
 ];
 
+/// The pages to translate: `KOHARU_TEST_PAGES_FILE`, a JSON array of pages,
+/// each an array of texts, or the made-up ones; `KOHARU_TEST_PAGES` of them,
+/// from the first again once they run out.
+fn pages() -> Vec<Vec<String>> {
+    let all: Vec<Vec<String>> = match std::env::var_os("KOHARU_TEST_PAGES_FILE") {
+        Some(path) => serde_json::from_slice(&std::fs::read(path).expect("the pages file reads"))
+            .expect("the pages file is an array of arrays of texts"),
+        None => PAGES
+            .iter()
+            .map(|page| page.iter().map(|text| (*text).to_owned()).collect())
+            .collect(),
+    };
+    let count = std::env::var("KOHARU_TEST_PAGES")
+        .ok()
+        .and_then(|pages| pages.parse().ok())
+        .unwrap_or(all.len());
+    all.iter().cycle().take(count).cloned().collect()
+}
+
 struct Loaded {
     jobs: mpsc::Sender<Job>,
     template: crate::local::template::Template,
 }
 
-fn start(model: PathBuf) -> Loaded {
-    let device: &'static Device = Box::leak(Box::new(Device {
-        name: "CPU".to_owned(),
-        index: 0,
-        description: "CPU".to_owned(),
-        backend: Backend::Cpu,
-        integrated: true,
-    }));
+/// What every run loads, and where.
+#[derive(Clone)]
+struct Setup {
+    model: PathBuf,
+    projector: Option<PathBuf>,
+    device: &'static Device,
+}
+
+/// The model and the device the environment names. `KOHARU_TEST_DEVICE=best`
+/// starts the best GPU as the app does, with the libraries it downloads;
+/// otherwise the CPU runs llama.cpp's libraries in the `KOHARU_TEST_LLAMA`
+/// folder. `KOHARU_TEST_MODEL` is a catalog model's id, fetched as the app
+/// fetches it, with its projector when `KOHARU_TEST_VISION` is set;
+/// otherwise `KOHARU_TEST_GGUF` is a model's file and `KOHARU_TEST_PROJECTOR`
+/// its projector's.
+fn setup() -> Setup {
+    let runtime = Box::leak(Box::new(
+        tokio::runtime::Runtime::new().expect("a runtime starts"),
+    ));
+    let device: &'static Device =
+        if std::env::var("KOHARU_TEST_DEVICE").is_ok_and(|value| value == "best") {
+            runtime
+                .block_on(koharu_runtime::device())
+                .expect("the GPU starts")
+        } else {
+            let folder =
+                PathBuf::from(std::env::var("KOHARU_TEST_LLAMA").expect("KOHARU_TEST_LLAMA"));
+            let library = |name: &str| {
+                let (prefix, suffix) = (std::env::consts::DLL_PREFIX, std::env::consts::DLL_SUFFIX);
+                folder.join(format!("{prefix}{name}{suffix}"))
+            };
+            let (llama, mtmd, common) =
+                (library("llama"), library("mtmd"), library("llama-common"));
+            koharu_llama_sys::load(&[&llama, &mtmd, &common]).expect("llama.cpp loads");
+            Box::leak(Box::new(Device {
+                name: "CPU".to_owned(),
+                index: 0,
+                description: "CPU".to_owned(),
+                backend: Backend::Cpu,
+                integrated: true,
+            }))
+        };
+    let (model, projector) = match std::env::var("KOHARU_TEST_MODEL") {
+        Ok(id) => runtime.block_on(async {
+            let (id, quantization) = match id.split_once(':') {
+                Some((id, quantization)) => (id, Some(quantization)),
+                None => (id.as_str(), None),
+            };
+            let entry = crate::local::catalog::entry(id).expect("the catalog has the model");
+            let quantization = entry
+                .quantization(quantization)
+                .expect("the model has the quantization");
+            for part in quantization.parts {
+                entry
+                    .repository
+                    .resolve([*part])
+                    .await
+                    .expect("the model's part downloads");
+            }
+            let [model] = entry
+                .repository
+                .resolve([quantization.file])
+                .await
+                .expect("the model downloads");
+            let projector = match entry
+                .projector
+                .filter(|_| std::env::var_os("KOHARU_TEST_VISION").is_some())
+            {
+                Some(projector) => {
+                    let [projector] = entry
+                        .repository
+                        .resolve([projector])
+                        .await
+                        .expect("the projector downloads");
+                    Some(projector)
+                }
+                None => None,
+            };
+            (model, projector)
+        }),
+        Err(_) => (
+            PathBuf::from(std::env::var("KOHARU_TEST_GGUF").expect("KOHARU_TEST_GGUF")),
+            std::env::var_os("KOHARU_TEST_PROJECTOR").map(PathBuf::from),
+        ),
+    };
+    Setup {
+        model,
+        projector,
+        device,
+    }
+}
+
+fn start(setup: &Setup) -> Loaded {
+    let Setup {
+        model,
+        projector,
+        device,
+    } = setup.clone();
+    // A projector loads with the model, as for a request that sends images.
+    let images = projector.is_some();
     let files = Files {
         model,
-        projector: None,
+        projector,
         device,
         template: None,
     };
@@ -115,7 +226,7 @@ fn start(model: PathBuf) -> Loaded {
             .ok()
             .and_then(|context| context.parse().ok())
             .unwrap_or(8192),
-        images: false,
+        images,
     };
     let (jobs, queue) = mpsc::channel();
     let (ready, loaded) = mpsc::sync_channel(1);
@@ -156,35 +267,94 @@ fn schema(keys: &[String]) -> String {
     .to_string()
 }
 
+fn number<T: std::str::FromStr>(name: &str) -> Option<T> {
+    std::env::var(name)
+        .ok()
+        .and_then(|value| value.parse().ok())
+}
+
+/// How replies pick their tokens: greedy, or the settings `KOHARU_TEST_TEMPERATURE`,
+/// `KOHARU_TEST_TOP_K`, `KOHARU_TEST_TOP_P`, `KOHARU_TEST_MIN_P` and
+/// `KOHARU_TEST_REPEAT` give, as a catalog entry's do, with `seed` in place
+/// of a random one, to compare two runs.
+fn sampling(seed: u64) -> Sampling {
+    let temperature = number("KOHARU_TEST_TEMPERATURE").unwrap_or(0.0);
+    Sampling {
+        temperature: Some(temperature),
+        max_tokens: Some(1024),
+        top_k: number("KOHARU_TEST_TOP_K"),
+        top_p: number("KOHARU_TEST_TOP_P"),
+        min_p: number("KOHARU_TEST_MIN_P"),
+        repeat_penalty: number("KOHARU_TEST_REPEAT"),
+        seed: (temperature > 0.0).then_some(seed),
+        ..Sampling::default()
+    }
+}
+
+/// One conversation's replies, what each cost, each pick's margins, and how
+/// long it all took.
+struct Run {
+    mode: String,
+    replies: Vec<String>,
+    stats: Vec<Stats>,
+    margins: Vec<Vec<[f32; 3]>>,
+    took: f64,
+}
+
 /// The conversation, a page a turn with the pages before it as history; each
-/// reply's text and cost.
-fn converse(model: PathBuf, mode: &str) -> (Vec<String>, Vec<Stats>, f64) {
-    FORCED.store(mode == "1", Ordering::Relaxed);
-    SNAPSHOTS.store(mode == "2", Ordering::Relaxed);
-    OUTPUTS.store(mode == "3", Ordering::Relaxed);
+/// reply's text and cost. `mode` is how it decodes, 0 a token a pass, 1 forced
+/// tokens batched, 2 a token a pass with a recurrent state's snapshots kept,
+/// 3 a token a pass with graphs reserved for the outputs a decode asks for,
+/// 4 both 1 and 3, and after an `@` the seed it samples with. With
+/// `reference`, the history holds those replies in place of its own, so each
+/// page is asked after the same pages.
+fn converse(setup: &Setup, mode: &str, reference: Option<&[String]>) -> Run {
+    let (way, seed) = mode.split_once('@').unwrap_or((mode, "1"));
+    let seed = seed.parse().expect("a seed is a number");
+    FORCED.store(matches!(way, "1" | "4"), Ordering::Relaxed);
+    SNAPSHOTS.store(way == "2", Ordering::Relaxed);
+    OUTPUTS.store(matches!(way, "3" | "4"), Ordering::Relaxed);
     REPLIES.lock().unwrap().clear();
-    let loaded = start(model);
+    MARGINS.lock().unwrap().clear();
+    let loaded = start(setup);
     let mut messages = vec![json!({"role": "system", "content": SYSTEM})];
     let mut replies = Vec::new();
+    let mut margins = Vec::new();
+    // `KOHARU_TEST_RESET` starts the conversation again every so many pages,
+    // as a history longer than the context can't be sent.
+    let reset: Option<usize> = number("KOHARU_TEST_RESET");
+    // What the template gets as `target_lang`, as the app names English.
+    let target = std::env::var("KOHARU_TEST_TARGET").unwrap_or_else(|_| "en".to_owned());
+    // `KOHARU_TEST_IMAGE` sends that image with each page, which is then
+    // asked on its own.
+    let image = std::env::var_os("KOHARU_TEST_IMAGE")
+        .map(|path| std::fs::read(path).expect("the image reads"));
+    // `KOHARU_TEST_HISTORY=0` translates each page on its own, with no page
+    // before it.
+    let history =
+        image.is_none() && std::env::var("KOHARU_TEST_HISTORY").map_or(true, |value| value != "0");
     let began = Instant::now();
-    let pages = std::env::var("KOHARU_TEST_PAGES")
-        .ok()
-        .and_then(|pages| pages.parse().ok())
-        .unwrap_or(PAGES.len());
-    for texts in PAGES.iter().cycle().take(pages) {
+    for (at, texts) in pages().iter().enumerate() {
+        if !history || reset.is_some_and(|reset| at % reset == 0) {
+            messages.truncate(1);
+        }
         let keys = keys(texts.len());
         let page: serde_json::Map<String, Value> = keys
             .iter()
             .cloned()
             .zip(texts.iter().map(|text| json!(text)))
             .collect();
-        messages.push(json!({"role": "user", "content": format!("{:#}", Value::Object(page))}));
+        let mut content = format!("{:#}", Value::Object(page));
+        if image.is_some() {
+            content = format!("{}\n{content}", koharu_llama::mtmd::mtmd_default_marker());
+        }
+        messages.push(json!({"role": "user", "content": content}));
         let prompt = loaded
             .template
             .render(&Rendering {
                 messages: &messages,
                 thinking: false,
-                target: Some("English"),
+                target: Some(&target),
                 ..Rendering::default()
             })
             .expect("the template renders");
@@ -193,12 +363,8 @@ fn converse(model: PathBuf, mode: &str) -> (Vec<String>, Vec<Stats>, f64) {
             .jobs
             .send(Job {
                 prompt,
-                images: Vec::new(),
-                sampling: Sampling {
-                    temperature: Some(0.0),
-                    max_tokens: Some(1024),
-                    ..Sampling::default()
-                },
+                images: image.iter().cloned().collect(),
+                sampling: sampling(seed),
                 schema: Some(schema(&keys)),
                 answer_after: None,
                 frames,
@@ -215,12 +381,20 @@ fn converse(model: PathBuf, mode: &str) -> (Vec<String>, Vec<Stats>, f64) {
                 Step::End { .. } => break,
             }
         }
-        messages.push(json!({"role": "assistant", "content": reply}));
+        margins.push(std::mem::take(&mut *MARGINS.lock().unwrap()));
+        let kept = reference.map_or(&reply, |reference| &reference[at]);
+        messages.push(json!({"role": "assistant", "content": kept}));
         replies.push(reply);
     }
     let took = began.elapsed().as_secs_f64();
     let stats = std::mem::take(&mut *REPLIES.lock().unwrap());
-    (replies, stats, took)
+    Run {
+        mode: mode.to_owned(),
+        replies,
+        stats,
+        margins,
+        took,
+    }
 }
 
 #[test]
@@ -231,50 +405,66 @@ fn forced_tokens_decode_to_the_same_reply() {
             .with_max_level(tracing::Level::INFO)
             .init();
     }
-    let folder = PathBuf::from(std::env::var("KOHARU_TEST_LLAMA").expect("KOHARU_TEST_LLAMA"));
-    let model = PathBuf::from(std::env::var("KOHARU_TEST_GGUF").expect("KOHARU_TEST_GGUF"));
-    let library = |name: &str| {
-        let (prefix, suffix) = (std::env::consts::DLL_PREFIX, std::env::consts::DLL_SUFFIX);
-        folder.join(format!("{prefix}{name}{suffix}"))
-    };
-    let (llama, mtmd, common) = (library("llama"), library("mtmd"), library("llama-common"));
-    koharu_llama_sys::load(&[&llama, &mtmd, &common]).expect("llama.cpp loads");
+    let setup = setup();
+    let model = setup.model.clone();
 
-    // Which two ways to compare: 0 a token a pass, 1 forced tokens batched,
-    // 2 a token a pass with a recurrent state's snapshots kept, 3 a token a
-    // pass with graphs reserved for one output a sequence.
+    // Which ways to compare, the first against each other; see `converse`.
+    // `KOHARU_TEST_HISTORY=first` gives every later run the first's replies
+    // as its history.
     let modes = std::env::var("KOHARU_TEST_MODES").unwrap_or_else(|_| "0,1".to_owned());
-    let (first, second) = modes.split_once(',').expect("two modes");
-    let (plain, plain_stats, plain_took) = converse(model.clone(), first);
-    let (batched, batched_stats, batched_took) = converse(model, second);
-    let mut same = true;
-    for (page, (plain, batched)) in plain_stats.iter().zip(&batched_stats).enumerate() {
-        let differs = plain
-            .tokens
+    let shared = std::env::var("KOHARU_TEST_HISTORY").is_ok_and(|value| value == "first");
+    let mut runs: Vec<Run> = Vec::new();
+    for mode in modes.split(',') {
+        let reference = runs.first().filter(|_| shared).map(|run| &run.replies[..]);
+        let run = converse(&setup, mode, reference);
+        runs.push(run);
+    }
+    // `KOHARU_TEST_OUT` gets every run's replies and costs, for comparing runs
+    // of different processes.
+    if let Some(path) = std::env::var_os("KOHARU_TEST_OUT") {
+        let saved: Vec<Value> = runs
             .iter()
-            .zip(&batched.tokens)
-            .position(|(plain, batched)| plain != batched)
-            .or((plain.tokens.len() != batched.tokens.len())
-                .then(|| plain.tokens.len().min(batched.tokens.len())));
-        same &= differs.is_none();
-        println!(
-            "page {:2}: tokens {:3} | passes {:3} -> {:3} | batches {:2}, drafted {:3}, accepted {:3} | prompt {} reused {} -> {} in {:.0} -> {:.0} ms | reply {:.0} ms -> {:.0} ms{}",
-            page + 1,
-            plain.output_tokens,
-            plain.passes,
-            batched.passes,
-            batched.batches,
-            batched.drafted,
-            batched.accepted,
-            batched.prompt_tokens,
-            plain.reused,
-            batched.reused,
-            plain.prompt.as_secs_f64() * 1000.0,
-            batched.prompt.as_secs_f64() * 1000.0,
-            plain.reply.as_secs_f64() * 1000.0,
-            batched.reply.as_secs_f64() * 1000.0,
-            differs.map_or(String::new(), |at| format!("  TOKENS DIFFER from {at}")),
-        );
+            .map(|run| {
+                let costs: Vec<Value> = run
+                    .stats
+                    .iter()
+                    .zip(&run.margins)
+                    .map(|(it, margins)| {
+                        json!({
+                            "prompt_tokens": it.prompt_tokens,
+                            "reused": it.reused,
+                            "prompt_ms": it.prompt.as_secs_f64() * 1000.0,
+                            "output_tokens": it.output_tokens,
+                            "passes": it.passes,
+                            "batches": it.batches,
+                            "drafted": it.drafted,
+                            "accepted": it.accepted,
+                            "reply_ms": it.reply.as_secs_f64() * 1000.0,
+                            "tokens": it.tokens,
+                            "margins": margins,
+                        })
+                    })
+                    .collect();
+                json!({
+                    "mode": run.mode,
+                    "seconds": run.took,
+                    "replies": run.replies,
+                    "costs": costs,
+                })
+            })
+            .collect();
+        let saved = json!({
+            "model": model,
+            "pages": pages(),
+            "history": std::env::var("KOHARU_TEST_HISTORY").unwrap_or_default(),
+            "temperature": number::<f64>("KOHARU_TEST_TEMPERATURE"),
+            "top_k": number::<u32>("KOHARU_TEST_TOP_K"),
+            "top_p": number::<f64>("KOHARU_TEST_TOP_P"),
+            "min_p": number::<f32>("KOHARU_TEST_MIN_P"),
+            "repeat": number::<f32>("KOHARU_TEST_REPEAT"),
+            "runs": saved,
+        });
+        std::fs::write(path, format!("{saved:#}")).expect("the results save");
     }
     let sum = |stats: &[Stats], of: fn(&Stats) -> u32| stats.iter().map(of).sum::<u32>();
     let time = |stats: &[Stats], of: fn(&Stats) -> std::time::Duration| {
@@ -284,25 +474,80 @@ fn forced_tokens_decode_to_the_same_reply() {
             .sum::<std::time::Duration>()
             .as_secs_f64()
     };
-    println!(
-        "prompts {:.1} s -> {:.1} s, replies {:.1} s -> {:.1} s",
-        time(&plain_stats, |it| it.prompt),
-        time(&batched_stats, |it| it.prompt),
-        time(&plain_stats, |it| it.reply),
-        time(&batched_stats, |it| it.reply),
-    );
-    println!(
-        "modes {modes}: passes {} -> {}, drafted {}, accepted {}, conversation {plain_took:.1} s -> {batched_took:.1} s, replies {}",
-        sum(&plain_stats, |it| it.passes),
-        sum(&batched_stats, |it| it.passes),
-        sum(&batched_stats, |it| it.drafted),
-        sum(&batched_stats, |it| it.accepted),
-        if same { "the same" } else { "DIFFER" },
-    );
-    for (plain, batched) in plain.iter().zip(&batched) {
-        println!("  {plain}");
-        if plain != batched {
-            println!("! {batched}");
+    let plain = &runs[0];
+    if runs.len() == 1 {
+        println!(
+            "mode {}: passes {}, drafted {}, accepted {}, prompts {:.1} s, replies {:.1} s, conversation {:.1} s",
+            plain.mode,
+            sum(&plain.stats, |it| it.passes),
+            sum(&plain.stats, |it| it.drafted),
+            sum(&plain.stats, |it| it.accepted),
+            time(&plain.stats, |it| it.prompt),
+            time(&plain.stats, |it| it.reply),
+            plain.took,
+        );
+    }
+    for other in &runs[1..] {
+        let mut same = 0;
+        for (page, (plain, batched)) in plain.stats.iter().zip(&other.stats).enumerate() {
+            let differs = plain
+                .tokens
+                .iter()
+                .zip(&batched.tokens)
+                .position(|(plain, batched)| plain != batched)
+                .or((plain.tokens.len() != batched.tokens.len())
+                    .then(|| plain.tokens.len().min(batched.tokens.len())));
+            same += usize::from(differs.is_none());
+            println!(
+                "page {:2}: tokens {:3} | passes {:3} -> {:3} | batches {:2}, drafted {:3} -> {:3}, accepted {:3} -> {:3} | prompt {} reused {} -> {} in {:.0} -> {:.0} ms | reply {:.0} ms -> {:.0} ms{}",
+                page + 1,
+                plain.output_tokens,
+                plain.passes,
+                batched.passes,
+                batched.batches,
+                plain.drafted,
+                batched.drafted,
+                plain.accepted,
+                batched.accepted,
+                batched.prompt_tokens,
+                plain.reused,
+                batched.reused,
+                plain.prompt.as_secs_f64() * 1000.0,
+                batched.prompt.as_secs_f64() * 1000.0,
+                plain.reply.as_secs_f64() * 1000.0,
+                batched.reply.as_secs_f64() * 1000.0,
+                differs.map_or(String::new(), |at| format!("  TOKENS DIFFER from {at}")),
+            );
+        }
+        println!(
+            "prompts {:.1} s -> {:.1} s, replies {:.1} s -> {:.1} s",
+            time(&plain.stats, |it| it.prompt),
+            time(&other.stats, |it| it.prompt),
+            time(&plain.stats, |it| it.reply),
+            time(&other.stats, |it| it.reply),
+        );
+        println!(
+            "modes {},{}: passes {} -> {}, drafted {} -> {}, accepted {} -> {}, conversation {:.1} s -> {:.1} s, pages the same {} of {}",
+            plain.mode,
+            other.mode,
+            sum(&plain.stats, |it| it.passes),
+            sum(&other.stats, |it| it.passes),
+            sum(&plain.stats, |it| it.drafted),
+            sum(&other.stats, |it| it.drafted),
+            sum(&plain.stats, |it| it.accepted),
+            sum(&other.stats, |it| it.accepted),
+            plain.took,
+            other.took,
+            same,
+            plain.stats.len(),
+        );
+        if std::env::var_os("KOHARU_TEST_QUIET").is_none() {
+            for (plain, batched) in plain.replies.iter().zip(&other.replies) {
+                println!("  {plain}");
+                if plain != batched {
+                    println!("! {batched}");
+                }
+            }
         }
     }
 }

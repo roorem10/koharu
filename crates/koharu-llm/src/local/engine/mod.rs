@@ -133,6 +133,17 @@ fn outputs() -> bool {
     OUTPUTS.load(Ordering::Relaxed)
 }
 
+/// Measurement only: with `KOHARU_MARGINS=1`, each pick's highest logit, the
+/// next below it, and the picked token's, for the test harness to tell a near
+/// tie from a clear pick.
+pub(super) static MARGINS: Mutex<Vec<[f32; 3]>> = Mutex::new(Vec::new());
+
+fn margins() -> bool {
+    static ON: LazyLock<bool> =
+        LazyLock::new(|| std::env::var("KOHARU_MARGINS").is_ok_and(|value| value == "1"));
+    *ON
+}
+
 /// The most forced tokens one pass decodes after the sequence's next: a run
 /// between two of an object's texts takes fewer, and a recurrent state keeps
 /// a snapshot for each.

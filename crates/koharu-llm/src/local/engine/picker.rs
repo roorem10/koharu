@@ -16,6 +16,9 @@ use crate::local::{
 pub(super) enum Picker {
     /// llama.cpp's sampler chain.
     Chain(LlamaSampler),
+    /// Measurement only: llama.cpp's sampler chain held to a grammar, with a
+    /// copy of the grammar that follows its picks, to say what it forces.
+    Shadowed(LlamaSampler, Box<Matcher>),
     /// Greedy decoding held to a grammar. The top token goes when the grammar
     /// allows it, and the full mask is built only when it doesn't, as
     /// llama.cpp's common sampler tries its sampled token before masking the
@@ -54,9 +57,13 @@ impl Picker {
         let penalized = repeat != 1.0 || frequency != 0.0 || presence != 0.0;
         let temperature = sampling.temperature.unwrap_or(1.0);
         let mut samplers = Vec::new();
+        let mut shadow = None;
         if let Some(grammar) = grammar {
             if temperature == 0.0 && !penalized {
                 return Ok(Self::Guided(Box::new(grammar)));
+            }
+            if super::forced() {
+                shadow = Some(Box::new(grammar.deep_clone()));
             }
             samplers.push(LlamaSampler::from(grammar));
         }
@@ -85,11 +92,22 @@ impl Picker {
                 samplers.push(LlamaSampler::min_p(min_p, 1));
             }
             samplers.push(LlamaSampler::temp(temperature as f32));
-            // llama.h's LLAMA_DEFAULT_SEED, a random seed.
-            let seed = sampling.seed.map_or(Ok(u32::MAX), u32::try_from)?;
+            // llama.h's LLAMA_DEFAULT_SEED, a random seed. Measurement only:
+            // `KOHARU_SEED` in its place, to compare two runs.
+            let seed = match sampling.seed {
+                Some(seed) => u32::try_from(seed)?,
+                None => std::env::var("KOHARU_SEED")
+                    .ok()
+                    .and_then(|seed| seed.parse().ok())
+                    .unwrap_or(u32::MAX),
+            };
             samplers.push(LlamaSampler::dist(seed));
         }
-        Ok(Self::Chain(LlamaSampler::chain_simple(samplers)))
+        let chain = LlamaSampler::chain_simple(samplers);
+        Ok(match shadow {
+            Some(shadow) => Self::Shadowed(chain, shadow),
+            None => Self::Chain(chain),
+        })
     }
 
     /// The token this picks from the logits of output `index`.
@@ -100,8 +118,24 @@ impl Picker {
         index: i32,
     ) -> LlamaToken {
         match self {
-            Self::Chain(sampler) => sampler.sample(context, index),
-            Self::Guided(matcher) => guided(matcher, model, context, index),
+            Self::Chain(sampler) => {
+                let token = sampler.sample(context, index);
+                note(context, index, token);
+                token
+            }
+            Self::Shadowed(sampler, shadow) => {
+                let token = sampler.sample(context, index);
+                if !shadow.is_stopped() {
+                    let _ = shadow.consume_token(token.0.cast_unsigned());
+                }
+                note(context, index, token);
+                token
+            }
+            Self::Guided(matcher) => {
+                let token = guided(matcher, model, context, index);
+                note(context, index, token);
+                token
+            }
             Self::Reasoning {
                 first,
                 open,
@@ -142,9 +176,9 @@ impl Picker {
     /// The tokens the grammar leaves no choice of text over next, as the
     /// vocabulary splits their bytes. They're a guess at the picks, because
     /// another split of the same bytes keeps to the grammar as well. Only
-    /// greedy decoding held to a grammar has any.
+    /// decoding held to a grammar has any.
     pub(super) fn forced(&mut self, model: &LlamaModel) -> Vec<LlamaToken> {
-        let Self::Guided(matcher) = self else {
+        let (Self::Guided(matcher) | Self::Shadowed(_, matcher)) = self else {
             return Vec::new();
         };
         if matcher.is_stopped() {
@@ -160,7 +194,11 @@ impl Picker {
     /// Whether the grammar is complete, so the next pick can only be the
     /// reply's end: `guided` masks a stopped grammar down to the end tokens.
     pub(super) fn finished(&self) -> bool {
-        matches!(self, Self::Guided(matcher) if matcher.is_stopped() && !matcher.is_error())
+        matches!(
+            self,
+            Self::Guided(matcher) | Self::Shadowed(_, matcher)
+                if matcher.is_stopped() && !matcher.is_error()
+        )
     }
 
     /// Ends reasoning: the answer's picks follow.
@@ -210,6 +248,27 @@ impl Engine<'_> {
             .context("couldn't compile the JSON schema")?;
         Ok(Matcher::new(Ok(parser)))
     }
+}
+
+/// Measurement only: notes how far the pick of output `index` was ahead.
+fn note(context: &LlamaContext, index: i32, token: LlamaToken) {
+    if !super::margins() {
+        return;
+    }
+    let logits = context.logits_ith(index);
+    let (mut top, mut second) = (f32::NEG_INFINITY, f32::NEG_INFINITY);
+    for &logit in logits {
+        if logit > top {
+            (top, second) = (logit, top);
+        } else if logit > second {
+            second = logit;
+        }
+    }
+    let picked = logits.get(token.0 as usize).copied().unwrap_or(f32::NAN);
+    super::MARGINS
+        .lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+        .push([top, second, picked]);
 }
 
 /// Greedy decoding held to `matcher`, which accepts the token it picks.
