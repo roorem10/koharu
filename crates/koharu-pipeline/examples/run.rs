@@ -16,7 +16,7 @@ use icu_locale_core::LanguageIdentifier;
 use image::{Rgba, RgbaImage};
 use koharu_llm::rig::completion::Effort;
 use koharu_pipeline::{
-    Event, Inpainter, Outcome, Pipeline, PipelineConfig, Request, Stage, Target,
+    Event, Inpainter, Outcome, Pipeline, PipelineConfig, Recognizer, Request, Stage, Target,
 };
 use koharu_renderer::{Renderer, RendererConfig};
 use koharu_scene::{Content, Edit, Hash, Meta, Op, Session, Tile};
@@ -45,6 +45,10 @@ struct Cli {
     /// The inpainting model, by its id in `[pipeline]`.
     #[arg(long, value_parser = parse::<Inpainter>)]
     inpainter: Option<Inpainter>,
+
+    /// The recognition model, by its id in `[pipeline]`.
+    #[arg(long, value_parser = parse::<Recognizer>)]
+    recognizer: Option<Recognizer>,
 
     /// The translation model, as a `vendor/model` reference.
     #[arg(long, value_name = "MODEL")]
@@ -124,6 +128,9 @@ async fn main() -> Result<()> {
     }
     if let Some(inpainter) = cli.inpainter {
         config.inpainter.model = inpainter;
+    }
+    if let Some(recognizer) = cli.recognizer {
+        config.recognizer.model = recognizer;
     }
     config.translator.vision = cli.vision;
     config.translator.reasoning = cli.reasoning.map(Into::into);
