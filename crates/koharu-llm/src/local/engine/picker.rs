@@ -139,6 +139,30 @@ impl Picker {
         }
     }
 
+    /// The tokens the grammar leaves no choice of text over next, as the
+    /// vocabulary splits their bytes. They're a guess at the picks, because
+    /// another split of the same bytes keeps to the grammar as well. Only
+    /// greedy decoding held to a grammar has any.
+    pub(super) fn forced(&mut self, model: &LlamaModel) -> Vec<LlamaToken> {
+        let Self::Guided(matcher) = self else {
+            return Vec::new();
+        };
+        if matcher.is_stopped() {
+            return Vec::new();
+        }
+        let bytes = matcher.compute_ff_bytes();
+        if bytes.is_empty() {
+            return Vec::new();
+        }
+        model.vocab().tokenize(&bytes, false, false)
+    }
+
+    /// Whether the grammar is complete, so the next pick can only be the
+    /// reply's end: `guided` masks a stopped grammar down to the end tokens.
+    pub(super) fn finished(&self) -> bool {
+        matches!(self, Self::Guided(matcher) if matcher.is_stopped() && !matcher.is_error())
+    }
+
     /// Ends reasoning: the answer's picks follow.
     fn answer(&mut self) {
         *self = match std::mem::replace(self, Self::Chain(LlamaSampler::greedy())) {

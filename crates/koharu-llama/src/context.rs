@@ -90,6 +90,13 @@ impl<'model> LlamaContext<'model> {
         unsafe { koharu_llama_sys::llama_n_ubatch(self.context.as_ptr()) }
     }
 
+    /// Gets how many of a sequence's last tokens a recurrent state can give
+    /// back; 0 for a context that keeps no snapshots of it.
+    #[must_use]
+    pub fn n_rs_seq(&self) -> u32 {
+        unsafe { koharu_llama_sys::llama_n_rs_seq(self.context.as_ptr()) }
+    }
+
     /// Gets the size of the context.
     #[must_use]
     pub fn n_ctx(&self) -> u32 {

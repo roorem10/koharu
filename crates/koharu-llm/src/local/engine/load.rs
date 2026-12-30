@@ -162,6 +162,13 @@ fn decoder<'m>(
     );
     let drafts = MtpSpeculativeParams::default();
     if !drafted(model, files, size) {
+        // A recurrent state keeps as many snapshots as a batch of forced
+        // tokens holds, to give back the ones the picks reject; a model with
+        // no such state takes none.
+        let params = match super::forced() || super::snapshots() {
+            true => params.with_n_rs_seq(super::FORCED_MOST as u32),
+            false => params,
+        };
         let target = model
             .new_context(backend()?, params)
             .context("couldn't create the llama.cpp context")?;

@@ -9,6 +9,8 @@
 //! of that state just short of each prompt's end, and go back to it, as
 //! llama-server's context checkpoints do.
 
+#[cfg(test)]
+mod harness;
 mod load;
 mod picker;
 mod reuse;
@@ -18,7 +20,12 @@ use std::{
     fmt,
     ops::{Deref, DerefMut},
     path::PathBuf,
-    sync::mpsc::{Receiver, SyncSender},
+    sync::{
+        LazyLock, Mutex,
+        atomic::{AtomicBool, Ordering},
+        mpsc::{Receiver, SyncSender},
+    },
+    time::{Duration, Instant},
 };
 
 use anyhow::{Context, Result, bail, ensure};
@@ -94,6 +101,57 @@ impl fmt::Display for TooLong {
 
 impl std::error::Error for TooLong {}
 
+/// Measurement only: `KOHARU_FORCED=0` decodes as main does, a token a pass,
+/// and spends a pass on the end token of a complete answer.
+pub(super) static FORCED: LazyLock<AtomicBool> = LazyLock::new(|| {
+    AtomicBool::new(std::env::var("KOHARU_FORCED").map_or(true, |value| value != "0"))
+});
+
+fn forced() -> bool {
+    FORCED.load(Ordering::Relaxed)
+}
+
+/// Measurement only: `KOHARU_SNAPSHOTS=1` keeps a recurrent state's snapshots
+/// while decoding a token a pass, to tell what they alone change.
+pub(super) static SNAPSHOTS: LazyLock<AtomicBool> = LazyLock::new(|| {
+    AtomicBool::new(std::env::var("KOHARU_SNAPSHOTS").is_ok_and(|value| value == "1"))
+});
+
+fn snapshots() -> bool {
+    SNAPSHOTS.load(Ordering::Relaxed)
+}
+
+/// The most forced tokens one pass decodes after the sequence's next: a run
+/// between two of an object's texts takes fewer, and a recurrent state keeps
+/// a snapshot for each.
+const FORCED_MOST: usize = 8;
+
+/// Measurement only: what a reply cost.
+#[derive(Clone, Debug, Default)]
+pub(super) struct Stats {
+    /// The prompt's tokens the sequence already held.
+    pub(super) reused: usize,
+    pub(super) prompt_tokens: u64,
+    /// Splitting the prompt into tokens, before any of it is decoded.
+    pub(super) tokenize: Duration,
+    pub(super) prompt: Duration,
+    pub(super) output_tokens: u64,
+    /// The model passes the reply took, after the prompt's.
+    pub(super) passes: u32,
+    /// The passes that decoded forced tokens too, how many of those tokens
+    /// they held, and how many the model's own picks agreed with.
+    pub(super) batches: u32,
+    pub(super) drafted: u32,
+    pub(super) accepted: u32,
+    pub(super) reply: Duration,
+    /// The reply's token ids.
+    pub(super) tokens: Vec<i32>,
+}
+
+/// Measurement only: every reply's cost since the last drain, for the test
+/// harness.
+pub(super) static REPLIES: Mutex<Vec<Stats>> = Mutex::new(Vec::new());
+
 /// Loads the model and serves `queue` until every sender is gone; `ready`
 /// gets the load's result first.
 pub(super) fn serve(
@@ -137,6 +195,10 @@ struct Engine<'m> {
     held: Vec<Vec<LlamaToken>>,
     /// Whether the model's state is recurrent, in whole or in part.
     recurrent: bool,
+    /// How many of a sequence's last tokens that state can give back.
+    snapshots: u32,
+    /// Measurement only: how long the last prompt took to split into tokens.
+    tokenize: Duration,
     /// How many positions the model's sliding window sees; 0 without one.
     window: u32,
     /// Each sequence's recurrent state and sliding window after its first `at`
@@ -219,6 +281,9 @@ struct Sequence {
     pending: Vec<u8>,
     /// Whether `held` records this sequence's tokens: not past an image.
     tracked: bool,
+    /// Measurement only.
+    stats: Stats,
+    started: Instant,
 }
 
 impl Sequence {
@@ -233,6 +298,30 @@ impl Sequence {
     }
 
     fn end(&self, length: bool) -> Step {
+        let mut stats = self.stats.clone();
+        stats.output_tokens = self.reply.len() as u64;
+        stats.reply = self.started.elapsed();
+        stats.tokens = self.reply.iter().map(|token| token.0).collect();
+        tracing::info!(
+            target: "koharu_perf",
+            forced = forced(),
+            prompt_tokens = stats.prompt_tokens,
+            reused = stats.reused,
+            tokenize_ms = stats.tokenize.as_secs_f64() * 1000.0,
+            prompt_ms = stats.prompt.as_secs_f64() * 1000.0,
+            output_tokens = stats.output_tokens,
+            passes = stats.passes,
+            batches = stats.batches,
+            drafted = stats.drafted,
+            accepted = stats.accepted,
+            reply_ms = stats.reply.as_secs_f64() * 1000.0,
+            length,
+            "reply"
+        );
+        REPLIES
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+            .push(stats);
         Step::End {
             length,
             prompt_tokens: self.prompt_tokens,
@@ -250,6 +339,7 @@ impl<'m> Engine<'m> {
             .transpose()?;
         let (context, size) = load::context(model, files, size, mtmd.as_ref())?;
         let n_batch = load::batch_size(size);
+        let snapshots = context.n_rs_seq();
         Ok(Self {
             model,
             context,
@@ -260,6 +350,8 @@ impl<'m> Engine<'m> {
             grammars: None,
             held: vec![Vec::new(); size.sequences as usize],
             recurrent: model.is_recurrent() || model.is_hybrid(),
+            snapshots,
+            tokenize: Duration::ZERO,
             window: model.n_swa(),
             checkpoints: (0..size.sequences).map(|_| None).collect(),
         })
@@ -308,7 +400,9 @@ impl<'m> Engine<'m> {
             .prompt
             .find(marker)
             .map_or((job.prompt.as_str(), ""), |at| job.prompt.split_at(at));
+        let tokenizing = Instant::now();
         let head = self.model.vocab().tokenize(head.as_bytes(), true, true);
+        self.tokenize = tokenizing.elapsed();
         let (chunks, _bitmaps) = if tail.is_empty() {
             ensure!(
                 job.images.is_empty(),
@@ -371,6 +465,7 @@ impl<'m> Engine<'m> {
         start: usize,
         prompt_tokens: usize,
     ) -> Result<Option<Sequence>> {
+        let began = Instant::now();
         let Some(from) = self.checkpoint(job, id, head, start)? else {
             return Ok(None);
         };
@@ -417,6 +512,14 @@ impl<'m> Engine<'m> {
             reply: Vec::new(),
             pending: Vec::new(),
             tracked: chunks.is_none(),
+            stats: Stats {
+                reused: start,
+                prompt_tokens: prompt_tokens as u64,
+                tokenize: self.tokenize,
+                prompt: began.elapsed(),
+                ..Stats::default()
+            },
+            started: Instant::now(),
         };
         let token = sequence.picker.pick(self.model, &self.context, -1);
         Ok(self.take(&mut sequence, token)?.then_some(sequence))
@@ -433,20 +536,31 @@ impl<'m> Engine<'m> {
         if running.is_empty() {
             return;
         }
-        if matches!(self.context, Decoder::Drafted(_))
-            && let [sequence] = running.as_mut_slice()
+        if let [sequence] = running.as_mut_slice()
             && sequence.tracked
         {
-            let going = self.step_drafted(sequence).unwrap_or_else(|error| {
-                let _ = sequence.frames.send(Err(failure(&error)));
-                self.forget(sequence.id);
-                false
-            });
-            if !going {
-                free.push(sequence.id);
-                running.clear();
+            let stepped = if matches!(self.context, Decoder::Drafted(_)) {
+                Some(self.step_drafted(sequence))
+            } else if forced() && (!self.recurrent || self.snapshots as usize >= FORCED_MOST) {
+                // A recurrent state gives back the tokens the picks reject
+                // only from its snapshots.
+                let draft = sequence.picker.forced(self.model);
+                (!draft.is_empty()).then(|| self.step_forced(sequence, draft))
+            } else {
+                None
+            };
+            if let Some(stepped) = stepped {
+                let going = stepped.unwrap_or_else(|error| {
+                    let _ = sequence.frames.send(Err(failure(&error)));
+                    self.forget(sequence.id);
+                    false
+                });
+                if !going {
+                    free.push(sequence.id);
+                    running.clear();
+                }
+                return;
             }
-            return;
         }
         let decoded = (|| -> Result<()> {
             self.batch.clear();
@@ -472,6 +586,7 @@ impl<'m> Engine<'m> {
                 self.held[sequence.id as usize].push(sequence.next);
             }
             sequence.position += 1;
+            sequence.stats.passes += 1;
             let token = sequence.picker.pick(self.model, &self.context, index);
             index += 1;
             let going = match self.take(sequence, token) {
@@ -520,7 +635,71 @@ impl<'m> Engine<'m> {
             let _ = sequence.frames.send(Ok(sequence.end(true)));
             return Ok(false);
         }
+        // A complete grammar leaves only the end tokens to pick from, so the
+        // reply ends here, without the pass that would pick one.
+        if forced() && sequence.picker.finished() {
+            ensure!(
+                sequence.pending.is_empty(),
+                "the answer ends inside a UTF-8 character"
+            );
+            let _ = sequence.frames.send(Ok(sequence.end(false)));
+            return Ok(false);
+        }
         sequence.next = token;
+        Ok(true)
+    }
+
+    /// Decodes the sequence's next token with the tokens its grammar forces
+    /// after it, and keeps the ones its own picks agree with, then its pick
+    /// after them, as `step_drafted` keeps a drafter's guesses: the grammar
+    /// fixes the bytes, and the model still picks how they split into tokens,
+    /// so the reply is the one decoding a token at a time picks. Answers
+    /// whether the sequence goes on.
+    fn step_forced(&mut self, sequence: &mut Sequence, mut draft: Vec<LlamaToken>) -> Result<bool> {
+        // Only as far as the sequence's context goes.
+        let room = self.size.context as i32 - sequence.position - 1;
+        draft.truncate((room.max(0) as usize).min(FORCED_MOST));
+        self.batch.clear();
+        for (offset, &token) in std::iter::once(&sequence.next).chain(&draft).enumerate() {
+            let position = sequence.position + offset as i32;
+            self.batch.add(token, position, &[sequence.id], true)?;
+        }
+        self.context.deref_mut().decode(&mut self.batch)?;
+        let mut picked = Vec::with_capacity(draft.len() + 1);
+        for index in 0..=draft.len() {
+            let token = sequence
+                .picker
+                .pick(self.model, &self.context, index as i32);
+            picked.push(token);
+            if draft.get(index) != Some(&token) {
+                break;
+            }
+        }
+        let accepted = picked.len() - 1;
+        sequence.stats.passes += 1;
+        sequence.stats.batches += 1;
+        sequence.stats.drafted += draft.len() as u32;
+        sequence.stats.accepted += accepted as u32;
+        // The decoded tokens past the last kept one leave the cache.
+        let kept = sequence.position + 1 + accepted as i32;
+        if accepted < draft.len() {
+            let cut = self.context.clear_kv_cache_seq(
+                Some(sequence.id as u32),
+                Some(kept as u32),
+                None,
+            )?;
+            ensure!(cut, "couldn't take back the rejected forced tokens");
+        }
+        let held = &mut self.held[sequence.id as usize];
+        held.push(sequence.next);
+        held.extend_from_slice(&draft[..accepted]);
+        let start = sequence.position;
+        for (offset, token) in picked.into_iter().enumerate() {
+            sequence.position = start + 1 + offset as i32;
+            if !self.take(sequence, token)? {
+                return Ok(false);
+            }
+        }
         Ok(true)
     }
 
@@ -570,6 +749,7 @@ impl<'m> Engine<'m> {
             }
         }
         let accepted = picked.len() - 1;
+        sequence.stats.passes += 1;
         if drafted {
             drafter.accept(accepted as u16)?;
         }

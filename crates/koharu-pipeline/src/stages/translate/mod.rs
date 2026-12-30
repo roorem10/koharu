@@ -12,7 +12,7 @@ mod model;
 mod placement;
 mod turn;
 
-use std::collections::HashMap;
+use std::{collections::HashMap, time::Instant};
 
 use anyhow::{Context as _, Result, ensure};
 use base64::Engine as _;
@@ -115,12 +115,17 @@ struct Page {
     history: Vec<Exchange>,
 }
 
+/// Measurement only: when the last page's answer came, to time how long the
+/// model then waits for the next page's question.
+static ANSWERED: parking_lot::Mutex<Option<Instant>> = parking_lot::Mutex::new(None);
+
 pub(crate) async fn translate(
     task: &Task,
     config: &PipelineConfig,
     mut conversation: OwnedMutexGuard<Conversation>,
 ) -> Result<()> {
     let member = &task.members[0];
+    let reading = Instant::now();
     let translator = config.translator.clone();
     let (read, vision, target) = (member.clone(), translator.vision, translator.target.clone());
     let page = tokio::task::spawn_blocking(move || {
@@ -131,6 +136,8 @@ pub(crate) async fn translate(
     let Some(page) = page else {
         return Ok(());
     };
+    let read_took = reading.elapsed();
+    let fetching = Instant::now();
     let conversation = &mut *conversation;
     let model = match key(Stage::Translate, config) {
         // A local model loads on the GPU thread, which only hands it over:
@@ -149,6 +156,12 @@ pub(crate) async fn translate(
             conversation.hosted(&translator).await?
         }
     };
+    let fetch = fetching.elapsed();
+    let texts = page.texts.len();
+    let asking = Instant::now();
+    let gap = ANSWERED
+        .lock()
+        .map(|answered| asking.duration_since(answered));
     let system = system(&translator)?;
     let turn = Turn::new(
         system,
@@ -164,6 +177,9 @@ pub(crate) async fn translate(
         answer = answer => answer?,
         () = member.cancel.cancelled() => return Err(Stopped.into()),
     };
+    let llm = asking.elapsed();
+    *ANSWERED.lock() = Some(Instant::now());
+    let placing = Instant::now();
     let translated = page
         .blocks
         .into_iter()
@@ -184,11 +200,27 @@ pub(crate) async fn translate(
         placed(&project, read.page, translated, &target)
     })
     .await??;
-    member
+    let place = placing.elapsed();
+    let writing = Instant::now();
+    let applied = member
         .apply(Stage::Translate, move |session| {
             Ok(written(&session.project(), translated, &translator))
         })
-        .await
+        .await;
+    let ms = |time: std::time::Duration| time.as_secs_f64() * 1000.0;
+    tracing::info!(
+        target: "koharu_perf",
+        page = member.index + 1,
+        texts,
+        read_ms = ms(read_took),
+        fetch_ms = ms(fetch),
+        gap_ms = gap.map_or(-1.0, ms),
+        llm_ms = ms(llm),
+        place_ms = ms(place),
+        write_ms = ms(writing.elapsed()),
+        "page"
+    );
+    applied
 }
 
 /// The page's texts the task works on, the page itself when the model sees
