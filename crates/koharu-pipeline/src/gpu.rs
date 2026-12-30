@@ -80,6 +80,12 @@ impl Gpu {
                     }
                     if let Some(call) = queue.pop() {
                         (call.work)(&mut models);
+                        // libtorch's caching allocator keeps what the call's
+                        // tensors freed, growing as pages need different
+                        // sizes, and the device counts it as used
+                        // (koharu-rs/koharu#1484): a language model decoding
+                        // beside was fitted to the memory free without it.
+                        models.empty_cache();
                     }
                 }
             })
@@ -91,14 +97,6 @@ impl Gpu {
     pub(crate) fn run(&self, turn: Turn, work: impl FnOnce(&mut Models) + Send + 'static) {
         // The thread ends only once every handle has dropped.
         let _ = self.0.send((turn, Box::new(work)));
-    }
-
-    /// Gives back to the device what libtorch's caching allocator keeps of
-    /// the tensors calls freed, ahead of the calls queued. The cache grows
-    /// page by page, as pages need different sizes, and the device counts
-    /// it as used.
-    pub(crate) fn empty_cache(&self) {
-        self.run(Turn::Upkeep, |models| models.empty_cache());
     }
 }
 
@@ -214,15 +212,10 @@ impl Models {
             .expect("a key loads one kind of model"))
     }
 
-    /// Unloads every model `wanted` doesn't hold, and gives what they held
-    /// back to the device: libtorch's cache keeps it otherwise, and the
-    /// device counts it as used (koharu-rs/koharu#1484).
+    /// Unloads every model `wanted` doesn't hold. What they held goes back to
+    /// the device as the call ends, with libtorch's cache.
     pub(crate) fn retain(&mut self, wanted: &HashSet<Key>) {
-        let loaded = self.loaded.len();
         self.loaded.retain(|key, _| wanted.contains(key));
-        if self.loaded.len() < loaded {
-            self.empty_cache();
-        }
     }
 
     /// Empties libtorch's cache. It's left until a model has loaded on the
