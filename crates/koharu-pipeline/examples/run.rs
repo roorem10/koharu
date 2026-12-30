@@ -176,6 +176,40 @@ async fn main() -> Result<()> {
 
     let session = session.lock();
     let project = session.project();
+    // For measuring: each page's texts and their translations in reading
+    // order, to compare two runs' wording, and no pictures when only the
+    // texts and the times are wanted.
+    let texts: Vec<serde_json::Value> = project
+        .pages()
+        .zip(&files)
+        .map(|(page, file)| {
+            let blocks: Vec<serde_json::Value> = project
+                .blocks(page.id)
+                .unwrap_or_default()
+                .into_iter()
+                .map(|(_, block)| {
+                    serde_json::json!({
+                        "source": block.source.content.text(),
+                        "translation": block
+                            .translation
+                            .as_ref()
+                            .map(|translation| translation.content.text()),
+                    })
+                })
+                .collect();
+            serde_json::json!({
+                "page": file.file_name().and_then(|name| name.to_str()),
+                "texts": blocks,
+            })
+        })
+        .collect();
+    fs_err::write(
+        cli.out.join("texts.json"),
+        serde_json::to_string_pretty(&texts)?,
+    )?;
+    if std::env::var_os("KOHARU_TEST_TEXTS_ONLY").is_some() {
+        return Ok(());
+    }
     let renderer = Renderer::new();
     for (page, file) in project.pages().zip(&files) {
         let background = page
