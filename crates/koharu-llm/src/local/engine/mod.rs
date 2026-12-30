@@ -121,6 +121,18 @@ fn snapshots() -> bool {
     SNAPSHOTS.load(Ordering::Relaxed)
 }
 
+/// Measurement only: `KOHARU_OUTPUTS=1` reserves the context's graphs for the
+/// outputs a decode asks for, one a sequence, as llama-server does
+/// (`server_output_limits`, tools/server/server-context.cpp), where the
+/// library reserves a micro-batch of them by default.
+pub(super) static OUTPUTS: LazyLock<AtomicBool> = LazyLock::new(|| {
+    AtomicBool::new(std::env::var("KOHARU_OUTPUTS").is_ok_and(|value| value == "1"))
+});
+
+fn outputs() -> bool {
+    OUTPUTS.load(Ordering::Relaxed)
+}
+
 /// The most forced tokens one pass decodes after the sequence's next: a run
 /// between two of an object's texts takes fewer, and a recurrent state keeps
 /// a snapshot for each.

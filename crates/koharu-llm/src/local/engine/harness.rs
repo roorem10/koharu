@@ -14,7 +14,7 @@ use std::{
 use koharu_runtime::{Backend, Device};
 use serde_json::{Value, json};
 
-use super::{FORCED, Files, Job, REPLIES, SNAPSHOTS, Stats, Step, serve};
+use super::{FORCED, Files, Job, OUTPUTS, REPLIES, SNAPSHOTS, Stats, Step, serve};
 use crate::local::{Sampling, Size, template::Rendering};
 
 const SYSTEM: &str = "Translate the manga text in each message into English. Each message is a page's texts as a JSON object, numbered in reading order: translate only the values, and never alter the structure or the keys. Output only the translated JSON, without any explanation.";
@@ -111,7 +111,10 @@ fn start(model: PathBuf) -> Loaded {
     };
     let size = Size {
         sequences: 1,
-        context: 8192,
+        context: std::env::var("KOHARU_TEST_CONTEXT")
+            .ok()
+            .and_then(|context| context.parse().ok())
+            .unwrap_or(8192),
         images: false,
     };
     let (jobs, queue) = mpsc::channel();
@@ -158,12 +161,17 @@ fn schema(keys: &[String]) -> String {
 fn converse(model: PathBuf, mode: &str) -> (Vec<String>, Vec<Stats>, f64) {
     FORCED.store(mode == "1", Ordering::Relaxed);
     SNAPSHOTS.store(mode == "2", Ordering::Relaxed);
+    OUTPUTS.store(mode == "3", Ordering::Relaxed);
     REPLIES.lock().unwrap().clear();
     let loaded = start(model);
     let mut messages = vec![json!({"role": "system", "content": SYSTEM})];
     let mut replies = Vec::new();
     let began = Instant::now();
-    for texts in PAGES {
+    let pages = std::env::var("KOHARU_TEST_PAGES")
+        .ok()
+        .and_then(|pages| pages.parse().ok())
+        .unwrap_or(PAGES.len());
+    for texts in PAGES.iter().cycle().take(pages) {
         let keys = keys(texts.len());
         let page: serde_json::Map<String, Value> = keys
             .iter()
@@ -233,7 +241,8 @@ fn forced_tokens_decode_to_the_same_reply() {
     koharu_llama_sys::load(&[&llama, &mtmd, &common]).expect("llama.cpp loads");
 
     // Which two ways to compare: 0 a token a pass, 1 forced tokens batched,
-    // 2 a token a pass with a recurrent state's snapshots kept.
+    // 2 a token a pass with a recurrent state's snapshots kept, 3 a token a
+    // pass with graphs reserved for one output a sequence.
     let modes = std::env::var("KOHARU_TEST_MODES").unwrap_or_else(|_| "0,1".to_owned());
     let (first, second) = modes.split_once(',').expect("two modes");
     let (plain, plain_stats, plain_took) = converse(model.clone(), first);

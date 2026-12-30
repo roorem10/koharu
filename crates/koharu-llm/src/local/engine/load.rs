@@ -154,7 +154,10 @@ fn decoder<'m>(
     mtmd: Option<&MtmdContext>,
 ) -> Result<Decoder<'m>> {
     // An image decoded with non-causal attention must fit in one micro-batch.
-    let non_causal = mtmd.is_some_and(MtmdContext::decode_use_non_causal);
+    // Measurement only: `KOHARU_NON_CAUSAL=1` sizes the micro-batch as such a
+    // projector does, without one.
+    let non_causal = mtmd.is_some_and(MtmdContext::decode_use_non_causal)
+        || std::env::var("KOHARU_NON_CAUSAL").is_ok_and(|value| value == "1");
     let params = context_params(
         size,
         Some(size.sequences * size.context),
@@ -244,4 +247,11 @@ fn context_params(size: Size, context: Option<u32>, n_ubatch: Option<usize>) -> 
         .with_n_ubatch(n_ubatch.unwrap_or_else(|| n_batch.min(512)) as u32)
         .with_n_threads(threads)
         .with_n_threads_batch(threads)
+        .with_n_outputs_max(match super::outputs() {
+            // A pass of forced tokens asks for the next token's logits and
+            // each forced token's.
+            true if super::forced() => size.sequences * (1 + super::FORCED_MOST as u32),
+            true => size.sequences,
+            false => 0,
+        })
 }
