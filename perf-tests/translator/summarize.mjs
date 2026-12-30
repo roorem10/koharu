@@ -23,9 +23,15 @@ function log(path) {
     batches: 0,
     drafted: 0,
     accepted: 0,
+    guessed: 0,
+    kept: 0,
     tokenize_ms: 0,
     prompt_ms: 0,
     reply_ms: 0,
+    draft_ms: 0,
+    decode_ms: 0,
+    process_ms: 0,
+    pick_ms: 0,
     cut_off: 0,
   };
   const contexts = [];

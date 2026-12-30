@@ -62,7 +62,7 @@ impl Picker {
             if temperature == 0.0 && !penalized {
                 return Ok(Self::Guided(Box::new(grammar)));
             }
-            if super::forced() {
+            if super::forced() || super::forced_drafted() {
                 shadow = Some(Box::new(grammar.deep_clone()));
             }
             samplers.push(LlamaSampler::from(grammar));

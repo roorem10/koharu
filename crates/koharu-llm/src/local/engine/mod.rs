@@ -34,7 +34,7 @@ use koharu_llama::{
     llama_batch::LlamaBatch,
     model::LlamaModel,
     mtmd::{MtmdBitmap, MtmdContext, MtmdInputChunks, MtmdInputText, mtmd_default_marker},
-    speculative::MtpSpeculative,
+    speculative::{MtpSpeculative, MtpSpeculativeParams},
     token::LlamaToken,
 };
 use koharu_runtime::{Device, Library, Turn};
@@ -111,6 +111,17 @@ fn forced() -> bool {
     FORCED.load(Ordering::Relaxed)
 }
 
+/// Measurement only: `KOHARU_FORCED_DRAFTED=1` gives a model that drafts the
+/// run its grammar forces in place of its drafter's guesses, when the run is
+/// at least as long as a draft, so the drafter doesn't guess what is known.
+pub(super) static FORCED_DRAFTED: LazyLock<AtomicBool> = LazyLock::new(|| {
+    AtomicBool::new(std::env::var("KOHARU_FORCED_DRAFTED").is_ok_and(|value| value == "1"))
+});
+
+pub(super) fn forced_drafted() -> bool {
+    FORCED_DRAFTED.load(Ordering::Relaxed)
+}
+
 /// Measurement only: `KOHARU_SNAPSHOTS=1` keeps a recurrent state's snapshots
 /// while decoding a token a pass, to tell what they alone change.
 pub(super) static SNAPSHOTS: LazyLock<AtomicBool> = LazyLock::new(|| {
@@ -167,6 +178,15 @@ pub(super) struct Stats {
     pub(super) drafted: u32,
     pub(super) accepted: u32,
     pub(super) reply: Duration,
+    /// Where the reply's time went: the drafter's guesses, the model's
+    /// passes, the drafter's catching up with them, and the picks.
+    pub(super) draft: Duration,
+    pub(super) decode: Duration,
+    pub(super) process: Duration,
+    pub(super) pick: Duration,
+    /// The tokens the drafter guessed, and how many the picks kept.
+    pub(super) guessed: u32,
+    pub(super) kept: u32,
     /// The reply's token ids.
     pub(super) tokens: Vec<i32>,
 }
@@ -338,6 +358,12 @@ impl Sequence {
             drafted = stats.drafted,
             accepted = stats.accepted,
             reply_ms = stats.reply.as_secs_f64() * 1000.0,
+            draft_ms = stats.draft.as_secs_f64() * 1000.0,
+            decode_ms = stats.decode.as_secs_f64() * 1000.0,
+            process_ms = stats.process.as_secs_f64() * 1000.0,
+            pick_ms = stats.pick.as_secs_f64() * 1000.0,
+            guessed = stats.guessed,
+            kept = stats.kept,
             length,
             "reply"
         );
@@ -545,7 +571,7 @@ impl<'m> Engine<'m> {
             started: Instant::now(),
         };
         let token = sequence.picker.pick(self.model, &self.context, -1);
-        Ok(self.take(&mut sequence, token)?.then_some(sequence))
+        Ok(self.take(&mut sequence, token, true)?.then_some(sequence))
     }
 
     fn step(&mut self, running: &mut Vec<Sequence>, free: &mut Vec<i32>) {
@@ -585,6 +611,7 @@ impl<'m> Engine<'m> {
                 return;
             }
         }
+        let began = Instant::now();
         let decoded = (|| -> Result<()> {
             self.batch.clear();
             for sequence in running.iter() {
@@ -595,6 +622,7 @@ impl<'m> Engine<'m> {
             // drafted for, so the drafter skips its steps.
             Ok(self.context.deref_mut().decode(&mut self.batch)?)
         })();
+        let decode = began.elapsed();
         if let Err(error) = decoded {
             for sequence in running.drain(..) {
                 let _ = sequence.frames.send(Err(failure(&error)));
@@ -610,9 +638,12 @@ impl<'m> Engine<'m> {
             }
             sequence.position += 1;
             sequence.stats.passes += 1;
+            sequence.stats.decode += decode;
+            let began = Instant::now();
             let token = sequence.picker.pick(self.model, &self.context, index);
+            sequence.stats.pick += began.elapsed();
             index += 1;
-            let going = match self.take(sequence, token) {
+            let going = match self.take(sequence, token, true) {
                 Ok(going) => going,
                 Err(error) => {
                     let _ = sequence.frames.send(Err(failure(&error)));
@@ -627,8 +658,9 @@ impl<'m> Engine<'m> {
     }
 
     /// Sends what `token` adds to the reply, or its end; answers whether the
-    /// sequence goes on.
-    fn take(&self, sequence: &mut Sequence, token: LlamaToken) -> Result<bool> {
+    /// sequence goes on. `last` is whether the picker has picked nothing past
+    /// `token`: a pass of several tokens picks them all before any is taken.
+    fn take(&self, sequence: &mut Sequence, token: LlamaToken, last: bool) -> Result<bool> {
         let vocab = self.model.vocab();
         if vocab.is_eog(token) {
             ensure!(
@@ -659,8 +691,9 @@ impl<'m> Engine<'m> {
             return Ok(false);
         }
         // A complete grammar leaves only the end tokens to pick from, so the
-        // reply ends here, without the pass that would pick one.
-        if forced() && sequence.picker.finished() {
+        // reply ends here, without the pass that would pick one. The tokens
+        // picked after `token` in the same pass are taken first.
+        if last && forced() && sequence.picker.finished() {
             ensure!(
                 sequence.pending.is_empty(),
                 "the answer ends inside a UTF-8 character"
@@ -687,7 +720,10 @@ impl<'m> Engine<'m> {
             let position = sequence.position + offset as i32;
             self.batch.add(token, position, &[sequence.id], true)?;
         }
+        let began = Instant::now();
         self.context.deref_mut().decode(&mut self.batch)?;
+        sequence.stats.decode += began.elapsed();
+        let began = Instant::now();
         let mut picked = Vec::with_capacity(draft.len() + 1);
         for index in 0..=draft.len() {
             let token = sequence
@@ -698,6 +734,7 @@ impl<'m> Engine<'m> {
                 break;
             }
         }
+        sequence.stats.pick += began.elapsed();
         let accepted = picked.len() - 1;
         sequence.stats.passes += 1;
         sequence.stats.batches += 1;
@@ -717,9 +754,10 @@ impl<'m> Engine<'m> {
         held.push(sequence.next);
         held.extend_from_slice(&draft[..accepted]);
         let start = sequence.position;
+        let picks = picked.len();
         for (offset, token) in picked.into_iter().enumerate() {
             sequence.position = start + 1 + offset as i32;
-            if !self.take(sequence, token)? {
+            if !self.take(sequence, token, offset + 1 == picks)? {
                 return Ok(false);
             }
         }
@@ -734,13 +772,27 @@ impl<'m> Engine<'m> {
     /// so the reply is the one decoding a token at a time picks. Answers
     /// whether the sequence goes on.
     fn step_drafted(&mut self, sequence: &mut Sequence) -> Result<bool> {
+        // Measurement only: with `KOHARU_FORCED_DRAFTED`, a run the grammar
+        // forces that is as long as a draft stands in for the drafter's
+        // guesses. The drafter then hears no verdict, so past a run the picks
+        // split another way its next guesses start from the wrong row.
+        let run = match forced_drafted() {
+            true => sequence.picker.forced(self.model),
+            false => Vec::new(),
+        };
         let Decoder::Drafted(drafter) = &mut self.context else {
             bail!("the model has no drafter");
         };
         let held = &mut self.held[sequence.id as usize];
-        let mut draft = drafter.draft(sequence.position, sequence.next, held)?;
+        let began = Instant::now();
+        let known = run.len() >= MtpSpeculativeParams::default().n_max as usize;
+        let mut draft = match known {
+            true => run.into_iter().take(FORCED_MOST).collect(),
+            false => drafter.draft(sequence.position, sequence.next, held)?,
+        };
+        sequence.stats.draft += began.elapsed();
         // The drafter takes the verdict on any draft it made, kept or not.
-        let drafted = !draft.is_empty();
+        let drafted = !known && !draft.is_empty();
         // The guesses leave its cache, where drafting decoded them, before the
         // target's batch comes in at their positions, as llama-server cuts it
         // after drafting.
@@ -759,8 +811,13 @@ impl<'m> Engine<'m> {
             let position = sequence.position + offset as i32;
             self.batch.add(token, position, &[sequence.id], true)?;
         }
+        let began = Instant::now();
         drafter.target_context_mut().decode(&mut self.batch)?;
+        sequence.stats.decode += began.elapsed();
+        let began = Instant::now();
         drafter.process(&self.batch)?;
+        sequence.stats.process += began.elapsed();
+        let began = Instant::now();
         let mut picked = Vec::with_capacity(draft.len() + 1);
         for index in 0..=draft.len() {
             let token = sequence
@@ -771,10 +828,17 @@ impl<'m> Engine<'m> {
                 break;
             }
         }
+        sequence.stats.pick += began.elapsed();
         let accepted = picked.len() - 1;
         sequence.stats.passes += 1;
         if drafted {
+            sequence.stats.guessed += draft.len() as u32;
+            sequence.stats.kept += accepted as u32;
             drafter.accept(accepted as u16)?;
+        } else if known {
+            sequence.stats.batches += 1;
+            sequence.stats.drafted += draft.len() as u32;
+            sequence.stats.accepted += accepted as u32;
         }
         // The decoded guesses past the last kept one leave both caches, as
         // llama-server's slot memory cuts both contexts (`common_memory`,
@@ -789,9 +853,10 @@ impl<'m> Engine<'m> {
         held.push(sequence.next);
         held.extend_from_slice(&draft[..accepted]);
         let start = sequence.position;
+        let picks = picked.len();
         for (offset, token) in picked.into_iter().enumerate() {
             sequence.position = start + 1 + offset as i32;
-            if !self.take(sequence, token)? {
+            if !self.take(sequence, token, offset + 1 == picks)? {
                 return Ok(false);
             }
         }

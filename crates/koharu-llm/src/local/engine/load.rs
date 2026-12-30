@@ -177,16 +177,22 @@ fn decoder<'m>(
             .context("couldn't create the llama.cpp context")?;
         return Ok(Decoder::Plain(target));
     }
+    let most = match super::forced_drafted() {
+        true => super::FORCED_MOST.max(drafts.n_max as usize),
+        false => drafts.n_max as usize,
+    };
     let target = model
         .new_context(
             backend()?,
             // Measurement only: with `KOHARU_OUTPUTS`, the target outputs a
             // draft's tokens with its own.
+            // With `KOHARU_FORCED_DRAFTED`, a forced run stands in for a draft
+            // and holds more tokens than one.
             params
                 .clone()
-                .with_n_rs_seq(drafts.n_max as u32)
+                .with_n_rs_seq(most as u32)
                 .with_n_outputs_max(match super::outputs() {
-                    true => 1 + drafts.n_max as u32,
+                    true => 1 + most as u32,
                     false => 0,
                 }),
         )

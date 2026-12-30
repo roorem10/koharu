@@ -14,7 +14,9 @@ use std::{
 use koharu_runtime::{Backend, Device};
 use serde_json::{Value, json};
 
-use super::{FORCED, Files, Job, MARGINS, OUTPUTS, REPLIES, SNAPSHOTS, Stats, Step, serve};
+use super::{
+    FORCED, FORCED_DRAFTED, Files, Job, MARGINS, OUTPUTS, REPLIES, SNAPSHOTS, Stats, Step, serve,
+};
 use crate::local::{Sampling, Size, template::Rendering};
 
 const SYSTEM: &str = "Translate the manga text in each message into English. Each message is a page's texts as a JSON object, numbered in reading order: translate only the values, and never alter the structure or the keys. Output only the translated JSON, without any explanation.";
@@ -304,8 +306,9 @@ struct Run {
 /// reply's text and cost. `mode` is how it decodes, 0 a token a pass, 1 forced
 /// tokens batched, 2 a token a pass with a recurrent state's snapshots kept,
 /// 3 a token a pass with graphs reserved for the outputs a decode asks for,
-/// 4 both 1 and 3, then an `f` to take the first run's replies as its
-/// history, and after an `@` the seed it samples with. With `reference`, the
+/// 4 both 1 and 3, 5 a drafting model given its grammar's forced runs in
+/// place of guesses, 6 both 5 and 3, then an `f` to take the first run's
+/// replies as its history, and after an `@` the seed it samples with. With `reference`, the
 /// history holds those replies in place of its own, so each page is asked
 /// after the same pages.
 fn converse(setup: &Setup, mode: &str, reference: Option<&[String]>) -> Run {
@@ -314,7 +317,8 @@ fn converse(setup: &Setup, mode: &str, reference: Option<&[String]>) -> Run {
     let seed = seed.parse().expect("a seed is a number");
     FORCED.store(matches!(way, "1" | "4"), Ordering::Relaxed);
     SNAPSHOTS.store(way == "2", Ordering::Relaxed);
-    OUTPUTS.store(matches!(way, "3" | "4"), Ordering::Relaxed);
+    OUTPUTS.store(matches!(way, "3" | "4" | "6"), Ordering::Relaxed);
+    FORCED_DRAFTED.store(matches!(way, "5" | "6"), Ordering::Relaxed);
     REPLIES.lock().unwrap().clear();
     MARGINS.lock().unwrap().clear();
     let loaded = start(setup);
@@ -442,6 +446,12 @@ fn forced_tokens_decode_to_the_same_reply() {
                             "drafted": it.drafted,
                             "accepted": it.accepted,
                             "reply_ms": it.reply.as_secs_f64() * 1000.0,
+                            "draft_ms": it.draft.as_secs_f64() * 1000.0,
+                            "decode_ms": it.decode.as_secs_f64() * 1000.0,
+                            "process_ms": it.process.as_secs_f64() * 1000.0,
+                            "pick_ms": it.pick.as_secs_f64() * 1000.0,
+                            "guessed": it.guessed,
+                            "kept": it.kept,
                             "tokens": it.tokens,
                             "margins": margins,
                         })
