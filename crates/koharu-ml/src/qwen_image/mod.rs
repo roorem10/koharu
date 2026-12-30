@@ -79,7 +79,12 @@ impl Default for Options {
             height: None,
             width: None,
             num_images_per_prompt: 1,
-            seed: -1,
+            // Measurement only: `KOHARU_SEED` in place of a random seed, to
+            // compare two runs.
+            seed: std::env::var("KOHARU_SEED")
+                .ok()
+                .and_then(|seed| seed.parse().ok())
+                .unwrap_or(-1),
             output_resolution: 1024,
         }
     }
