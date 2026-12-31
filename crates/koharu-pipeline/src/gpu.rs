@@ -16,7 +16,7 @@ use std::{
 };
 
 use bytesize::ByteSize;
-use koharu_runtime::Device;
+use koharu_runtime::{Device, Library};
 use koharu_torch::Cuda;
 use parking_lot::Mutex;
 use tokio::runtime::Handle;
@@ -80,6 +80,14 @@ impl Gpu {
                     }
                     if let Some(call) = queue.pop() {
                         (call.work)(&mut models);
+                        // libtorch's caching allocator keeps what the call's
+                        // tensors freed, growing as pages need different
+                        // sizes, and the device counts it as used
+                        // (koharu-rs/koharu#1484): a model on ggml was fitted
+                        // to the memory free without it, and works beside.
+                        if models.loaded.keys().any(|key| key.library == Library::Ggml) {
+                            models.empty_cache();
+                        }
                     }
                 }
             })
@@ -146,11 +154,13 @@ impl PartialEq for Call {
 
 impl Eq for Call {}
 
-/// A model as the settings name it: its stage, and its name there.
+/// A model as the settings name it: its stage, and its name there, with the
+/// library that runs it.
 #[derive(Clone, Debug, Eq, Hash, PartialEq)]
 pub(crate) struct Key {
     pub(crate) stage: Stage,
     pub(crate) name: String,
+    pub(crate) library: Library,
 }
 
 /// The loaded models, which the GPU thread owns.
@@ -225,10 +235,12 @@ impl Models {
         }
     }
 
-    /// Empties libtorch's cache. It's left until a model has loaded on the
-    /// device: before, the runtime hasn't loaded libtorch, as a project
-    /// opening stops what isn't running.
+    /// Empties libtorch's cache, in libtorch's turn on the device, as a free
+    /// waits for the whole device on ROCm. It's left until a model has loaded
+    /// on the device: before, the runtime hasn't loaded libtorch, as a
+    /// project opening stops what isn't running.
     fn empty_cache(&self) {
+        let _turn = koharu_runtime::Turn::take(Library::Torch);
         if self.device.is_some()
             && let Err(error) = koharu_torch::empty_cache()
         {

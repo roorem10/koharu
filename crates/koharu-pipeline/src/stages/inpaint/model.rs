@@ -12,7 +12,7 @@ use koharu_ml::{
     qwen_image::{self, QwenImage},
     qwen_image_uncensored::{self, QwenImageUncensored},
 };
-use koharu_runtime::Device;
+use koharu_runtime::{Device, Library};
 use serde::{Deserialize, Serialize};
 use strum::{Display, VariantArray};
 
@@ -35,6 +35,18 @@ pub enum Inpainter {
     #[serde(rename = "ideogram-4.6")]
     #[strum(to_string = "Ideogram 4.6 dev")]
     Ideogram46,
+}
+
+impl Inpainter {
+    /// What runs it on the device: stable-diffusion.cpp the edit models.
+    pub(crate) fn library(self) -> Library {
+        match self {
+            Self::Lama => Library::Torch,
+            Self::Flux3Klein | Self::QwenImage | Self::QwenImageUncensored | Self::Ideogram46 => {
+                Library::Ggml
+            }
+        }
+    }
 }
 
 /// An inpainter, loaded.
