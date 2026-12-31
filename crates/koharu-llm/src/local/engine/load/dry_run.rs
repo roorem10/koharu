@@ -313,6 +313,24 @@ unsafe fn reserve(
                 let draft = sys::llama_init_from_model(loaded, params);
                 row["draft"] = json!(logged());
                 if !draft.is_null() {
+                    // The first decode with a drafter reserves once more.
+                    if real {
+                        let MtpSpeculativeParams {
+                            n_max,
+                            n_min,
+                            p_min,
+                        } = Default::default();
+                        let drafter =
+                            sys::llama_rs_mtp_speculative_init(target, draft, n_max, n_min, p_min);
+                        assert!(!drafter.is_null(), "the drafter starts");
+                        let mut token = 1;
+                        let batch = sys::llama_batch_get_one(&raw mut token, 1);
+                        let status = sys::llama_decode(target, batch);
+                        sys::llama_rs_mtp_speculative_process(drafter, &raw const batch);
+                        row["status"] = json!(status);
+                        row["decode"] = json!(logged());
+                        sys::llama_rs_mtp_speculative_free(drafter);
+                    }
                     sys::llama_free(draft);
                 }
             }
@@ -324,7 +342,8 @@ unsafe fn reserve(
 }
 
 /// The figures alone: the GPU's compute buffer in MiB as today and with the
-/// limit, the draft context's after a plus; the layers on the GPU and the
+/// limit, after a plus the same buffer with the draft context and with the first
+/// decode of a real load; the layers on the GPU and the
 /// tensors moved off it where the model doesn't fit whole, and the context
 /// where it isn't. Models with the same figures share a line.
 fn short(rows: &[Value]) {
@@ -335,13 +354,15 @@ fn short(rows: &[Value]) {
                 let buffers = compute(row, part);
                 let own = buffers
                     .iter()
-                    .find(|(name, _)| !name.contains("CPU") && !name.contains("Host"));
-                own.or(buffers.first())
-                    .map(|(_, size)| format!("{size:.1}"))
+                    .filter(|(name, _)| !name.contains("CPU") && !name.contains("Host"))
+                    .map(|&(_, size)| size)
+                    .reduce(f64::max);
+                own.or(buffers.first().map(|&(_, size)| size))
+                    .map(|size| format!("{size:.1}"))
             };
             let mut figure = gpu("target").unwrap_or_else(|| "none".to_owned());
-            if let Some(draft) = gpu("draft") {
-                figure = format!("{figure}+{draft}");
+            for more in ["draft", "decode"].into_iter().filter_map(gpu) {
+                figure = format!("{figure}+{more}");
             }
             if row["overrides"] != 0 || row["gpu_layers"].as_i64().is_some_and(|layers| layers >= 0)
             {
@@ -531,11 +552,12 @@ fn dry_run() {
                 row["others"] = json!(others);
                 row["limited"] = json!(limited);
                 println!(
-                    "{} | real | {others} | {} | target {:?} | draft {:?}",
+                    "{} | real | {others} | {} | target {:?} | draft {:?} | decode {:?}",
                     entry.id,
                     if limited { "change" } else { "today" },
                     compute(&row, "target"),
                     compute(&row, "draft"),
+                    compute(&row, "decode"),
                 );
                 reals.push(row);
             }
