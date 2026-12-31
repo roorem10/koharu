@@ -20,6 +20,7 @@ use std::{
 use anyhow::anyhow;
 use image::{DynamicImage, GrayImage, Luma};
 use koharu_renderer::Renderer;
+use koharu_runtime::Library;
 use koharu_scene::{Block, Content, Edit, LayerId, Op, PageId, Project, Rect, Session};
 use kurbo::{BezPath, ParamCurve as _};
 use parking_lot::Mutex;
@@ -248,17 +249,24 @@ pub(crate) async fn run(task: Task, inputs: Inputs) -> anyhow::Result<()> {
 /// The model of Koharu's that `config` has `stage` load; `None` for a hosted
 /// translation, which loads none and doesn't wait for the GPU.
 pub(crate) fn key(stage: Stage, config: &PipelineConfig) -> Option<Key> {
-    let name = match stage {
+    let (name, library) = match stage {
         Stage::Detect => {
             let detector = &config.detector;
             // With the font model, it's another load.
-            match detector.style {
+            let name = match detector.style {
                 true => format!("{} reading styles", detector.model),
                 false => detector.model.to_string(),
-            }
+            };
+            (name, Library::Torch)
         }
-        Stage::Recognize => config.recognizer.model.to_string(),
-        Stage::Inpaint => config.inpainter.model.to_string(),
+        Stage::Recognize => {
+            let model = config.recognizer.model;
+            (model.to_string(), model.library())
+        }
+        Stage::Inpaint => {
+            let model = config.inpainter.model;
+            (model.to_string(), model.library())
+        }
         Stage::Translate => {
             let translator = &config.translator;
             // A `vendor/model` reference: koharu-llm runs only its own
@@ -268,13 +276,18 @@ pub(crate) fn key(stage: Stage, config: &PipelineConfig) -> Option<Key> {
                 return None;
             }
             // With its projector, it's another load.
-            match translator.vision {
+            let name = match translator.vision {
                 true => format!("{} reading images", translator.model),
                 false => translator.model.clone(),
-            }
+            };
+            (name, Library::Ggml)
         }
     };
-    Some(Key { stage, name })
+    Some(Key {
+        stage,
+        name,
+        library,
+    })
 }
 
 /// Every model of Koharu's that `config` chooses, which a switch of settings

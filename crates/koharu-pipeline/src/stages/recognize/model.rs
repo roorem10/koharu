@@ -1,5 +1,5 @@
 use koharu_ml::hayai_ocr::HayaiOcr;
-use koharu_runtime::Device;
+use koharu_runtime::{Device, Library};
 use serde::{Deserialize, Serialize};
 use strum::{Display, VariantArray};
 
@@ -17,6 +17,16 @@ pub enum Recognizer {
     HayaiOcr,
     #[strum(to_string = "PaddleOCR-VL")]
     PaddleOcrVl,
+}
+
+impl Recognizer {
+    /// What runs it on the device.
+    pub(crate) fn library(self) -> Library {
+        match self {
+            Self::HayaiOcr => Library::Torch,
+            Self::PaddleOcrVl => Library::Ggml,
+        }
+    }
 }
 
 /// A recognizer, loaded.

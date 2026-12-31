@@ -22,7 +22,7 @@ const LENGTH: Duration = Duration::from_secs(5);
 
 /// What runs on the device: llama.cpp and stable-diffusion.cpp, on ggml, or
 /// libtorch.
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
 pub enum Library {
     Ggml,
     Torch,
