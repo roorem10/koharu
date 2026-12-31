@@ -147,6 +147,11 @@ pub(crate) async fn inpaint(
             if work.regions.is_empty() {
                 return Ok(work);
             }
+            // stable-diffusion.cpp fits each redraw of an edit model to the
+            // memory free, and the device counts libtorch's cache as used.
+            if model != Inpainter::Lama {
+                models.empty_cache();
+            }
             let inpainter = models.get(&key, |device| model::load(model, device))?;
             // Stop ends the redraw under way as well as the windows after it.
             let _stop = inpainter.canceller().map(|canceller| {

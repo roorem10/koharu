@@ -60,6 +60,11 @@ pub(crate) async fn recognize(task: &Task, config: &PipelineConfig) -> anyhow::R
     let model = config.recognizer.model;
     let reading = task
         .inference(&members.iter().collect::<Vec<_>>(), move |models| {
+            // PaddleOCR-VL is on llama.cpp, which fitted it to the memory
+            // free without libtorch's cache, as it does a local translator.
+            if model == Recognizer::PaddleOcrVl {
+                models.empty_cache();
+            }
             let ocr = match models.get(&key, |device| model::load(model, device))? {
                 Model::HayaiOcr(ocr) => ocr,
                 Model::PaddleOcrVl(ocr) => return Ok(Reading::ToDo(ocr.clone(), crops)),

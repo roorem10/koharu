@@ -293,7 +293,9 @@ changing the model or the instructions, loses nothing.
   plus the largest working set, and running out never depends on timing. A
   local language model decodes on its own thread beside it, taking turns on the
   GPU with stable-diffusion.cpp's models on CUDA, and with every model on ROCm.
-  So does PaddleOCR-VL, which llama.cpp runs too.
+  So does PaddleOCR-VL, which llama.cpp runs too. Before a call to a model on
+  ggml, as before a load, libtorch's cache goes back to the device, which counts
+  it as used and would leave the model less.
 - **Pages in flight.** Up to three: one reading its input, one on the model,
   and one writing its result.
 - **Order.** A run is a graph of its pages' stages: detection before a page's
