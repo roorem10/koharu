@@ -1,6 +1,9 @@
 //! Loading a model into the device's free memory, and the llama.cpp context
 //! its sequences decode in.
 
+#[cfg(test)]
+mod dry_run;
+
 use std::{
     ffi::CString,
     num::NonZeroU32,
