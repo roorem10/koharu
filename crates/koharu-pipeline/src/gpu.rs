@@ -16,7 +16,7 @@ use std::{
 };
 
 use bytesize::ByteSize;
-use koharu_runtime::Device;
+use koharu_runtime::{Device, Library};
 use koharu_torch::Cuda;
 use parking_lot::Mutex;
 use tokio::runtime::Handle;
@@ -225,10 +225,15 @@ impl Models {
         }
     }
 
-    /// Empties libtorch's cache. It's left until a model has loaded on the
-    /// device: before, the runtime hasn't loaded libtorch, as a project
-    /// opening stops what isn't running.
-    fn empty_cache(&self) {
+    /// Empties libtorch's cache, in libtorch's turn on the device, as a free
+    /// waits for the whole device on ROCm. A stage empties it before its
+    /// model on ggml works, as a load does: llama.cpp and
+    /// stable-diffusion.cpp fit themselves to free memory, and the device
+    /// counts the cache as used (koharu-rs/koharu#1484). It's left until a
+    /// model has loaded on the device: before, the runtime hasn't loaded
+    /// libtorch, as a project opening stops what isn't running.
+    pub(crate) fn empty_cache(&self) {
+        let _turn = koharu_runtime::Turn::take(Library::Torch);
         if self.device.is_some()
             && let Err(error) = koharu_torch::empty_cache()
         {
