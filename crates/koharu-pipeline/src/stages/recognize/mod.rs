@@ -60,7 +60,8 @@ pub(crate) async fn recognize(task: &Task, config: &PipelineConfig) -> anyhow::R
     let model = config.recognizer.model;
     let reading = task
         .inference(&members.iter().collect::<Vec<_>>(), move |models| {
-            // As before a local translation, for the one on llama.cpp.
+            // PaddleOCR-VL is on llama.cpp, which fitted it to the memory
+            // free without libtorch's cache, as it does a local translator.
             if model == Recognizer::PaddleOcrVl {
                 models.empty_cache();
             }

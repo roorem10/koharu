@@ -139,8 +139,8 @@ pub(crate) async fn translate(
         Some(key) => {
             let (reference, images) = (translator.model.clone(), translator.vision);
             task.inference(&[member], move |models| {
-                // It was fitted to the memory free without libtorch's cache,
-                // which the calls since its last turn filled again.
+                // The model was fitted to the memory free without libtorch's
+                // cache, which the calls since its last turn filled again.
                 models.empty_cache();
                 let model = models.get(&key, |_| model::load(&reference, images))?;
                 Ok(DynModel::clone(model))
