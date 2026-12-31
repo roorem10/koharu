@@ -66,11 +66,20 @@ impl Gpu {
                 let mut queue = BinaryHeap::new();
                 let mut sent = 0;
                 loop {
-                    // Waits only when nothing is queued.
+                    // Waits only when nothing is queued, and gives libtorch's
+                    // cache back to the device first: nothing is waiting for
+                    // the time that takes.
                     let first = match queue.is_empty() {
-                        true => match receiver.recv() {
+                        true => match receiver.try_recv() {
                             Ok(call) => Some(call),
-                            Err(_) => return,
+                            Err(mpsc::TryRecvError::Empty) => {
+                                models.empty_cache();
+                                match receiver.recv() {
+                                    Ok(call) => Some(call),
+                                    Err(_) => return,
+                                }
+                            }
+                            Err(mpsc::TryRecvError::Disconnected) => return,
                         },
                         false => None,
                     };
@@ -229,6 +238,7 @@ impl Models {
     /// device: before, the runtime hasn't loaded libtorch, as a project
     /// opening stops what isn't running.
     fn empty_cache(&self) {
+        let _turn = koharu_runtime::Turn::take(koharu_runtime::Library::Torch);
         if self.device.is_some()
             && let Err(error) = koharu_torch::empty_cache()
         {
