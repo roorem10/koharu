@@ -9,6 +9,12 @@
 //!
 //! - `KOHARU_DRY_RUN_OTHERS`: what a run's other models hold, in MiB, a list
 //!   to try each of; 0 on its own unless set.
+//! - `KOHARU_DRY_RUN_REAL`: also loads each model for real, fitted beside this
+//!   many MiB of other models, for what a real load reserves: without
+//!   allocations llama.cpp places a few operations elsewhere, which moves the
+//!   figure by some MiB. The weights are zeros, and a large model keeps few of
+//!   its layers (`cut.tsv`), which changes a context's memory for tokens but not
+//!   its compute buffer.
 //! - `KOHARU_DRY_RUN_ONLY`: only the models whose id holds this.
 //! - `KOHARU_DRY_RUN_DIR`: where the placeholders go, one model's at a time.
 //! - `KOHARU_TEST_LLAMA`: a folder of llama.cpp's libraries to run on the CPU
@@ -108,21 +114,72 @@ fn placeholder(path: &Path, head: &[u8], size: u64) {
         .expect("the disk has room for the placeholder");
 }
 
-/// What a load of the model at `path` reserves, fitted as `fit` does it beside
-/// `others` MiB of other models: as today, or with the outputs `limited`.
-unsafe fn reserve(
+/// A model with fewer layers: the first `keep` of its `layers`, then its
+/// multi-token-prediction ones, `gpu` bytes of it for the GPU.
+struct Cut {
+    size: u64,
+    layers: i32,
+    more: i32,
+    keep: i32,
+    gpu: u64,
+}
+
+/// What fit answers: how to load the model, and its context.
+struct Fitted {
+    gpu_layers: i32,
+    overrides: Vec<(CString, sys::ggml_backend_buffer_type_t)>,
+    split: Vec<f32>,
+    params: sys::llama_context_params,
+}
+
+impl Fitted {
+    /// The same share of a cut model: up to half of its layers on the CPU, the
+    /// first ones whole or the last ones' experts, as fit moves them.
+    fn of(&self, cut: &Cut) -> Self {
+        let parts: Vec<(i32, &str, _)> = self
+            .overrides
+            .iter()
+            .filter_map(|(pattern, buffer)| {
+                let pattern = pattern.to_str().ok()?.strip_prefix("blk\\.")?;
+                let (layer, rest) = pattern.split_once("\\.")?;
+                Some((layer.parse().ok()?, rest, *buffer))
+            })
+            .collect();
+        let moved = parts.iter().filter(|part| part.0 < cut.layers).count() as i32;
+        let first = cut.keep - moved.min(cut.keep / 2);
+        let overrides = parts
+            .iter()
+            .filter_map(|&(layer, rest, buffer)| {
+                let layer = layer - cut.layers + cut.keep;
+                let rest = if layer == first { parts[0].1 } else { rest };
+                (layer >= first).then(|| {
+                    let pattern = format!("blk\\.{layer}\\.{rest}");
+                    (CString::new(pattern).expect("no NUL"), buffer)
+                })
+            })
+            .collect();
+        let whole = cut.layers + cut.more + 1;
+        Self {
+            gpu_layers: match self.gpu_layers {
+                ..0 => self.gpu_layers,
+                on => cut.keep + cut.more + 1 - (whole - on).clamp(0, cut.keep / 2),
+            },
+            overrides,
+            split: self.split.clone(),
+            params: self.params,
+        }
+    }
+}
+
+/// Fits the model at `path` as `fit` does it beside `others` MiB of other
+/// models: as today, or with the outputs `limited`.
+unsafe fn fitted(
     path: &CStr,
     device: &Device,
-    context: u32,
-    n_ubatch: u32,
+    size: Size,
     others: usize,
     limited: bool,
-) -> Value {
-    let size = Size {
-        sequences: 1,
-        context,
-        images: false,
-    };
+) -> Result<Fitted, Value> {
     unsafe {
         let mut devices = [sys::ggml_backend_dev_get(device.index), ptr::null_mut()];
         let mut split = vec![0f32; sys::llama_max_devices()];
@@ -165,15 +222,60 @@ unsafe fn reserve(
         // Fit puts back the logger it found.
         sys::llama_log_set(Some(log), ptr::null_mut());
         if status != 0 {
-            return json!({ "fit": status, "log": logged() });
+            return Err(json!({ "fit": status, "log": logged() }));
         }
-        model.tensor_split = split.as_ptr();
+        params.n_ctx = params.n_ctx.min(size.context);
+        Ok(Fitted {
+            gpu_layers: model.n_gpu_layers,
+            overrides: overrides
+                .iter()
+                .take_while(|over| !over.pattern.is_null())
+                .map(|over| (CStr::from_ptr(over.pattern).to_owned(), over.buft))
+                .collect(),
+            split,
+            params,
+        })
+    }
+}
+
+/// What a load of the model at `path` reserves: for `real`, or without
+/// allocating any of it.
+unsafe fn reserve(
+    path: &CStr,
+    device: &Device,
+    fitted: &Fitted,
+    n_ubatch: u32,
+    limited: bool,
+    real: bool,
+) -> Value {
+    unsafe {
+        let mut devices = [sys::ggml_backend_dev_get(device.index), ptr::null_mut()];
+        let mut overrides: Vec<_> = fitted
+            .overrides
+            .iter()
+            .map(|(pattern, buft)| sys::llama_model_tensor_buft_override {
+                pattern: pattern.as_ptr(),
+                buft: *buft,
+            })
+            .collect();
+        overrides.push(sys::llama_model_tensor_buft_override {
+            pattern: ptr::null(),
+            buft: ptr::null_mut(),
+        });
+        let mut model = sys::llama_model_default_params();
+        model.devices = devices.as_mut_ptr();
+        model.load_mtp = true;
+        model.n_gpu_layers = fitted.gpu_layers;
+        model.tensor_split = fitted.split.as_ptr();
         model.tensor_buft_overrides = overrides.as_ptr();
-        model.no_alloc = true;
-        model.load_mode = sys::LLAMA_LOAD_MODE_NONE;
+        if !real {
+            model.no_alloc = true;
+            model.load_mode = sys::LLAMA_LOAD_MODE_NONE;
+        }
+        logged();
         let loaded = sys::llama_model_load_from_file(path.as_ptr(), model);
         if loaded.is_null() {
-            return json!({ "fit": status, "log": logged() });
+            return json!({ "log": logged() });
         }
         let layers = sys::llama_model_n_layer(loaded);
         let projection = format!("blk.{layers}.nextn.eh_proj.weight");
@@ -182,7 +284,7 @@ unsafe fn reserve(
                 .is_some_and(|gguf| gguf.find_tensor(&projection) >= 0);
         let load = logged();
 
-        params.n_ctx = params.n_ctx.min(size.context);
+        let mut params = fitted.params;
         params.n_ubatch = n_ubatch;
         let mut target = params;
         if drafts {
@@ -194,18 +296,15 @@ unsafe fn reserve(
         }
         let target = sys::llama_init_from_model(loaded, target);
         let mut row = json!({
-            "fit": status,
             "layers": layers,
-            "gpu_layers": model.n_gpu_layers,
-            "overrides": overrides.iter().take_while(|over| !over.pattern.is_null()).count(),
+            "gpu_layers": fitted.gpu_layers,
+            "overrides": fitted.overrides.len(),
             "context": params.n_ctx,
             "drafts": drafts,
             "load": load,
         });
-        if target.is_null() {
-            row["target"] = json!(logged());
-        } else {
-            row["target"] = json!(logged());
+        row["target"] = json!(logged());
+        if !target.is_null() {
             if drafts {
                 params.ctx_type = sys::LLAMA_CONTEXT_TYPE_MTP;
                 params.n_outputs_max = 1;
@@ -224,121 +323,11 @@ unsafe fn reserve(
     }
 }
 
-#[test]
-#[ignore = "runs on the machine's GPU"]
-fn dry_run() {
-    let started = Instant::now();
-    let runtime = tokio::runtime::Runtime::new().expect("a runtime starts");
-    let device = device(&runtime);
-    backend().expect("llama.cpp starts");
-    unsafe { sys::llama_log_set(Some(log), ptr::null_mut()) };
-    let memory = device.memory();
-    println!(
-        "{}: {} of {} MiB free",
-        device.description,
-        memory.free >> 20,
-        memory.total >> 20
-    );
-    let others: Vec<usize> = std::env::var("KOHARU_DRY_RUN_OTHERS")
-        .unwrap_or_else(|_| "0".to_owned())
-        .split(',')
-        .map(|others| others.trim().parse().expect("MiB"))
-        .collect();
-    let only = std::env::var("KOHARU_DRY_RUN_ONLY").unwrap_or_default();
-    let heads = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/local/engine/load/dry_run");
-    let sizes = fs_err::read_to_string(heads.join("sizes.tsv")).expect("the sizes read");
-    let folder =
-        std::env::var_os("KOHARU_DRY_RUN_DIR").map_or_else(std::env::temp_dir, PathBuf::from);
-    let folder = tempfile::tempdir_in(folder).expect("a folder for the placeholders");
-
-    let mut rows = Vec::new();
-    for entry in catalog::MODELS
-        .iter()
-        .filter(|entry| entry.id.contains(&only))
-    {
-        let clock = Instant::now();
-        let files: Vec<PathBuf> = entry.quantizations[0]
-            .files()
-            .map(|file| {
-                let name = file.rsplit('/').next().expect("a file has a name");
-                let size = sizes
-                    .lines()
-                    .find_map(|line| {
-                        let mut parts = line.split('\t');
-                        (parts.next() == Some(entry.id) && parts.next() == Some(name))
-                            .then(|| parts.nth(1)?.parse().ok())?
-                    })
-                    .expect("the file has a size");
-                let head = fs_err::read(heads.join(entry.id).join(format!("{name}.head")))
-                    .expect("the file has a header");
-                let path = folder.path().join(name);
-                placeholder(&path, &head, size);
-                path
-            })
-            .collect();
-        let path = CString::new(files[0].to_str().expect("a UTF-8 path")).expect("no NUL");
-        let context = if entry.kind == Some(OCR) {
-            4096
-        } else {
-            32_768
-        };
-        // An image Gemma 4 decodes must fit in one micro-batch.
-        let batches: &[u32] = if entry.id.starts_with("gemma4") {
-            &[512, 2048]
-        } else {
-            &[512]
-        };
-        for &n_ubatch in batches {
-            for &others in &others {
-                for limited in [false, true] {
-                    let mut row =
-                        unsafe { reserve(&path, device, context, n_ubatch, others, limited) };
-                    row["id"] = json!(entry.id);
-                    row["n_ubatch"] = json!(n_ubatch);
-                    row["others"] = json!(others);
-                    row["limited"] = json!(limited);
-                    println!(
-                        "{} | {n_ubatch} | {others} | {} | {} of {} layers, {} moved | context {} | target {:?} | draft {:?}",
-                        entry.id,
-                        if limited { "change" } else { "today" },
-                        row["gpu_layers"],
-                        row["layers"],
-                        row["overrides"],
-                        row["context"],
-                        compute(&row, "target"),
-                        compute(&row, "draft"),
-                    );
-                    rows.push(row);
-                }
-            }
-        }
-        for file in files {
-            fs_err::remove_file(file).expect("the placeholder goes");
-        }
-        println!("{} took {:.1} s", entry.id, clock.elapsed().as_secs_f64());
-    }
-    if let Some(out) = std::env::var_os("KOHARU_DRY_RUN_OUT") {
-        let report = json!({
-            "device": device.description,
-            "free": memory.free >> 20,
-            "total": memory.total >> 20,
-            "rows": rows,
-        });
-        fs_err::write(
-            out,
-            serde_json::to_vec_pretty(&report).expect("the report is JSON"),
-        )
-        .expect("the report writes");
-    }
-    // The figures alone: the GPU's compute buffer in MiB as today and with the
-    // limit, the draft context's after a plus; the layers on the GPU and the
-    // tensors moved off it where the model doesn't fit whole, and the context
-    // where it isn't. Models with the same figures share a line.
-    println!(
-        "SHORT {}, {} MiB free",
-        device.description,
-        memory.free >> 20
-    );
+/// The figures alone: the GPU's compute buffer in MiB as today and with the
+/// limit, the draft context's after a plus; the layers on the GPU and the
+/// tensors moved off it where the model doesn't fit whole, and the context
+/// where it isn't. Models with the same figures share a line.
+fn short(rows: &[Value]) {
     let mut lines: Vec<(String, Vec<&str>)> = Vec::new();
     for pair in rows.chunks(2) {
         let figure = |row: &Value| {
@@ -381,6 +370,204 @@ fn dry_run() {
     }
     for (line, ids) in lines {
         println!("{line} = {}", ids.join(" "));
+    }
+}
+
+#[test]
+#[ignore = "runs on the machine's GPU"]
+fn dry_run() {
+    let started = Instant::now();
+    let runtime = tokio::runtime::Runtime::new().expect("a runtime starts");
+    let device = device(&runtime);
+    backend().expect("llama.cpp starts");
+    unsafe { sys::llama_log_set(Some(log), ptr::null_mut()) };
+    let memory = device.memory();
+    println!(
+        "{}: {} of {} MiB free",
+        device.description,
+        memory.free >> 20,
+        memory.total >> 20
+    );
+    let others: Vec<usize> = std::env::var("KOHARU_DRY_RUN_OTHERS")
+        .unwrap_or_else(|_| "0".to_owned())
+        .split(',')
+        .map(|others| others.trim().parse().expect("MiB"))
+        .collect();
+    let only = std::env::var("KOHARU_DRY_RUN_ONLY").unwrap_or_default();
+    let heads = Path::new(env!("CARGO_MANIFEST_DIR")).join("src/local/engine/load/dry_run");
+    let sizes = fs_err::read_to_string(heads.join("sizes.tsv")).expect("the sizes read");
+    let folder =
+        std::env::var_os("KOHARU_DRY_RUN_DIR").map_or_else(std::env::temp_dir, PathBuf::from);
+    let folder = tempfile::tempdir_in(folder).expect("a folder for the placeholders");
+
+    let real: Option<usize> = std::env::var("KOHARU_DRY_RUN_REAL")
+        .ok()
+        .map(|others| others.trim().parse().expect("MiB"));
+    let cuts = fs_err::read_to_string(heads.join("cut.tsv")).expect("the cuts read");
+
+    let mut rows = Vec::new();
+    let mut reals = Vec::new();
+    for entry in catalog::MODELS
+        .iter()
+        .filter(|entry| entry.id.contains(&only))
+    {
+        let clock = Instant::now();
+        let files: Vec<PathBuf> = entry.quantizations[0]
+            .files()
+            .map(|file| {
+                let name = file.rsplit('/').next().expect("a file has a name");
+                let size = sizes
+                    .lines()
+                    .find_map(|line| {
+                        let mut parts = line.split('\t');
+                        (parts.next() == Some(entry.id) && parts.next() == Some(name))
+                            .then(|| parts.nth(1)?.parse().ok())?
+                    })
+                    .expect("the file has a size");
+                let head = fs_err::read(heads.join(entry.id).join(format!("{name}.head")))
+                    .expect("the file has a header");
+                let path = folder.path().join(name);
+                placeholder(&path, &head, size);
+                path
+            })
+            .collect();
+        let path = CString::new(files[0].to_str().expect("a UTF-8 path")).expect("no NUL");
+        let size = Size {
+            sequences: 1,
+            context: if entry.kind == Some(OCR) {
+                4096
+            } else {
+                32_768
+            },
+            images: false,
+        };
+        // An image Gemma 4 decodes must fit in one micro-batch.
+        let batches: &[u32] = if entry.id.starts_with("gemma4") {
+            &[512, 2048]
+        } else {
+            &[512]
+        };
+        for &n_ubatch in batches {
+            for &others in &others {
+                for limited in [false, true] {
+                    let mut row = unsafe {
+                        fitted(&path, device, size, others, limited).map_or_else(
+                            |failed| failed,
+                            |fitted| reserve(&path, device, &fitted, n_ubatch, limited, false),
+                        )
+                    };
+                    row["id"] = json!(entry.id);
+                    row["n_ubatch"] = json!(n_ubatch);
+                    row["others"] = json!(others);
+                    row["limited"] = json!(limited);
+                    println!(
+                        "{} | {n_ubatch} | {others} | {} | {} of {} layers, {} moved | context {} | target {:?} | draft {:?}",
+                        entry.id,
+                        if limited { "change" } else { "today" },
+                        row["gpu_layers"],
+                        row["layers"],
+                        row["overrides"],
+                        row["context"],
+                        compute(&row, "target"),
+                        compute(&row, "draft"),
+                    );
+                    rows.push(row);
+                }
+            }
+        }
+        // An uncensored version has its model's layers.
+        if let Some(others) = real.filter(|_| !entry.id.contains("uncensored")) {
+            let cut = cuts.lines().find_map(|line| {
+                let mut parts = line.strip_prefix(entry.id)?.strip_prefix('\t')?.split('\t');
+                let mut next = || parts.next()?.parse::<u64>().ok();
+                Some(Cut {
+                    size: next()?,
+                    layers: next()? as i32,
+                    more: next()? as i32,
+                    keep: next()? as i32,
+                    gpu: next()?,
+                })
+            });
+            let whole = files
+                .iter()
+                .map(|file| {
+                    fs_err::metadata(file)
+                        .expect("the placeholder is there")
+                        .len()
+                })
+                .sum();
+            let gpu = cut.as_ref().map_or(whole, |cut| cut.gpu);
+            for limited in [false, true] {
+                let row = unsafe { fitted(&path, device, size, others, limited) };
+                // Whole, only a small model, and with 3 GiB to spare.
+                let row = if gpu > 7 << 30 || device.memory().free < gpu + (3 << 30) {
+                    Err(json!({ "log": ["not loaded: too large"] }))
+                } else {
+                    row
+                };
+                let mut row = row.map_or_else(
+                    |failed| failed,
+                    |fitted| {
+                        let Some(cut) = &cut else {
+                            return unsafe { reserve(&path, device, &fitted, 512, limited, true) };
+                        };
+                        let head = fs_err::read(heads.join(entry.id).join("cut.head"))
+                            .expect("the cut has a header");
+                        let file = folder.path().join("cut.gguf");
+                        placeholder(&file, &head, cut.size);
+                        let path =
+                            CString::new(file.to_str().expect("a UTF-8 path")).expect("no NUL");
+                        let share = fitted.of(cut);
+                        let mut row = unsafe { reserve(&path, device, &share, 512, limited, true) };
+                        fs_err::remove_file(&file).expect("the placeholder goes");
+                        row["layers"] = json!(cut.layers);
+                        row["gpu_layers"] = json!(fitted.gpu_layers);
+                        row["overrides"] = json!(fitted.overrides.len());
+                        row
+                    },
+                );
+                row["id"] = json!(entry.id);
+                row["n_ubatch"] = json!(512);
+                row["others"] = json!(others);
+                row["limited"] = json!(limited);
+                println!(
+                    "{} | real | {others} | {} | target {:?} | draft {:?}",
+                    entry.id,
+                    if limited { "change" } else { "today" },
+                    compute(&row, "target"),
+                    compute(&row, "draft"),
+                );
+                reals.push(row);
+            }
+        }
+        for file in files {
+            fs_err::remove_file(file).expect("the placeholder goes");
+        }
+        println!("{} took {:.1} s", entry.id, clock.elapsed().as_secs_f64());
+    }
+    if let Some(out) = std::env::var_os("KOHARU_DRY_RUN_OUT") {
+        let report = json!({
+            "device": device.description,
+            "free": memory.free >> 20,
+            "total": memory.total >> 20,
+            "rows": rows,
+            "real": reals,
+        });
+        fs_err::write(
+            out,
+            serde_json::to_vec_pretty(&report).expect("the report is JSON"),
+        )
+        .expect("the report writes");
+    }
+    println!(
+        "SHORT {}, {} MiB free",
+        device.description,
+        memory.free >> 20
+    );
+    short(&rows);
+    if !reals.is_empty() {
+        println!("REAL");
+        short(&reals);
     }
     println!("took {:.0} s", started.elapsed().as_secs_f64());
 }
