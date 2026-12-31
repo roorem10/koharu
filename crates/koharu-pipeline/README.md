@@ -290,9 +290,9 @@ changing the model or the instructions, loses nothing.
   after its last request [Ollama keep_alive], so filling again doesn't load it
   again.
 - **One call at a time** on that thread, so peak memory is every loaded model
-  plus the largest working set, and running out never depends on timing. While
-  a model on ggml is loaded, a call's working set goes back to the device as it
-  ends, where libtorch would keep it cached and the device count it as used. A
+  plus the largest working set, and running out never depends on timing. Before
+  a call into a model on ggml, as before a load, libtorch's cache goes back to
+  the device, which counts it as used and would leave that model less. A
   local language model decodes on its own thread beside it, taking turns on the
   GPU with stable-diffusion.cpp's models on CUDA, and with every model on ROCm.
   So does PaddleOCR-VL, which llama.cpp runs too.

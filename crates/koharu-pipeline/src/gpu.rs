@@ -80,14 +80,6 @@ impl Gpu {
                     }
                     if let Some(call) = queue.pop() {
                         (call.work)(&mut models);
-                        // libtorch's caching allocator keeps what the call's
-                        // tensors freed, growing as pages need different
-                        // sizes, and the device counts it as used
-                        // (koharu-rs/koharu#1484): a model on ggml was fitted
-                        // to the memory free without it, and works beside.
-                        if models.loaded.keys().any(|key| key.library == Library::Ggml) {
-                            models.empty_cache();
-                        }
                     }
                 }
             })
@@ -203,6 +195,13 @@ impl Models {
             })?;
             self.device = Some(device);
             self.loaded.insert(key.clone(), Box::new(model));
+        } else if key.library == Library::Ggml {
+            // A model on ggml fits its work to the memory free when it's
+            // called, as it fitted itself when it loaded, and libtorch's
+            // caching allocator keeps what the calls before it freed, which
+            // the device counts as used (koharu-rs/koharu#1484): the cache
+            // goes back to the device first, as before a load.
+            self.empty_cache();
         }
         // libtorch reads some choices from the thread's current device, not
         // from the tensors': `scaled_dot_product_attention` picks its kernel
