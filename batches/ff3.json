@@ -1,0 +1,39 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "ff3-1-F",
+   "program": "run-full-main",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "ff3-2-U",
+   "program": "run-full-before-use",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "ff3-3-W",
+   "program": "run-full-idle",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ],
+ "prime": [
+  "<test folder>/home/Library/Caches/koharu/store/huggingface/models/IndexTeam--Index-Translate-9B-GGUF/snapshots/645939fbab839a656f1bc39975a872bc8ad749f8/Index-Translate-9B.Q4_K_M.gguf"
+ ]
+}

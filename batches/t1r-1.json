@@ -1,0 +1,30 @@
+{
+ "gap": 30,
+ "stop_on_failure": true,
+ "runs": [
+  {
+   "name": "t1r-1-B0",
+   "program": "run-before",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "t1r-2-A0",
+   "program": "run-after",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  }
+ ]
+}

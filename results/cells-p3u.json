@@ -1,0 +1,60 @@
+{
+ "prefix": "p3u-",
+ "left_out": [],
+ "rows": [
+  {
+   "cell": "B0",
+   "label": "today's code",
+   "runs": [
+    "p3u-1-B",
+    "p3u-4-B"
+   ],
+   "seconds": [
+    171.3,
+    169.6
+   ],
+   "seconds_mean": 170.4,
+   "peak_mib": 8005,
+   "peaks_mib": [
+    8005,
+    7951
+   ],
+   "average_mib": 7083,
+   "averages_mib": [
+    7087,
+    7079
+   ],
+   "pictures_identical": 400,
+   "pictures": 400,
+   "text_identical": true,
+   "lines": 1124
+  },
+  {
+   "cell": "A0",
+   "label": "idle memory change alone",
+   "runs": [
+    "p3u-2-A",
+    "p3u-3-A"
+   ],
+   "seconds": [
+    187.1,
+    186.5
+   ],
+   "seconds_mean": 186.8,
+   "peak_mib": 6927,
+   "peaks_mib": [
+    6844,
+    6927
+   ],
+   "average_mib": 4815,
+   "averages_mib": [
+    4792,
+    4837
+   ],
+   "pictures_identical": 400,
+   "pictures": 400,
+   "text_identical": true,
+   "lines": 1124
+  }
+ ]
+}

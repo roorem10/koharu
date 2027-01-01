@@ -1,0 +1,18 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "pu5-1-V",
+   "program": "run-full-before-other",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ]
+}

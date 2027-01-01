@@ -1,0 +1,54 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "pu4-1-U",
+   "program": "run-full-before-use",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pu4-2-F",
+   "program": "run-full-main",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pu4-3-F",
+   "program": "run-full-main",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pu4-4-U",
+   "program": "run-full-before-use",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ]
+}

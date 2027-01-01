@@ -1,0 +1,32 @@
+{
+ "gap": 30,
+ "stop_on_failure": true,
+ "runs": [
+  {
+   "name": "m4r-1-A",
+   "program": "run-after-mem",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "KOHARU_TORCH_MEMORY": "1"
+   }
+  },
+  {
+   "name": "m4r-2-B",
+   "program": "run-before-mem",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "KOHARU_TORCH_MEMORY": "1"
+   }
+  }
+ ]
+}

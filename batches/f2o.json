@@ -1,0 +1,36 @@
+{
+ "gap": 20,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "f2o-1-B1",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "1",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "f2o-2-B0",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  }
+ ]
+}

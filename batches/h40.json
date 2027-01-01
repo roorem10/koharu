@@ -1,0 +1,24 @@
+{
+ "gap": 20,
+ "stop_on_failure": true,
+ "runs": [
+  {
+   "name": "h40-0303",
+   "program": "harness",
+   "args": ["forced_tokens", "--ignored", "--nocapture"],
+   "env": {
+    "KOHARU_TEST_DEVICE": "best",
+    "KOHARU_TEST_MODEL": "index-translate-9b",
+    "KOHARU_TEST_CONTEXT": "32768",
+    "KOHARU_TEST_PAGES_FILE": "<test folder>/runs/sets/pages/regular100.json",
+    "KOHARU_TEST_PAGES": "40",
+    "KOHARU_TEST_RESET": "25",
+    "KOHARU_TEST_HISTORY": "first",
+    "KOHARU_TEST_MODES": "0,3,0,3",
+    "KOHARU_TEST_LOG": "1",
+    "KOHARU_TEST_QUIET": "1",
+    "KOHARU_TEST_OUT": "<test folder>/runs/h40-0303/out.json"
+   }
+  }
+ ]
+}

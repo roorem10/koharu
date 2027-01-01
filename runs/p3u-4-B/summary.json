@@ -1,0 +1,291 @@
+{
+ "run": "p3u-4-B",
+ "env": {
+  "KOHARU_FORCED": "0",
+  "KOHARU_OUTPUTS": "0",
+  "KOHARU_SEED": "1"
+ },
+ "program": "run-before",
+ "args": [
+  "--stages",
+  "detect,recognize,inpaint",
+  "<test folder>/images-up"
+ ],
+ "exit": 0,
+ "process_seconds": 188.01,
+ "final": {
+  "cpu_seconds": 100.16,
+  "system_cpu_seconds": 23.82,
+  "performance_core_share": 0.912,
+  "cycles_per_cpu_second": 3122252830,
+  "instructions": 1018217769113,
+  "runnable_seconds": 108.43,
+  "lifetime_peak_footprint_mib": 7951,
+  "pageins": 1273
+ },
+ "nice_priority": "0  31",
+ "machine_before": {
+  "time": "2026-12-30 12:44:55 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 1.01 1.26 1.40 }",
+  "swap_used_mib": 242,
+  "swapouts_total": 252589,
+  "swapins_total": 161040,
+  "free_mib": 8555,
+  "gpu": "\"Alloc system memory\"=1716862976 \"recoveryCount\"=1 \"In use system memory\"=13828096"
+ },
+ "machine_after": {
+  "time": "2026-12-30 12:48:03 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 0.91 1.06 1.28 }",
+  "swap_used_mib": 242,
+  "swapouts_total": 252589,
+  "swapins_total": 161040,
+  "free_mib": 9294,
+  "gpu": "\"Alloc system memory\"=1724579840 \"recoveryCount\"=1 \"In use system memory\"=13828096"
+ },
+ "log": {
+  "pipeline_start": 0.897259,
+  "pipeline_end": 170.530028125,
+  "pipeline_seconds": 169.633,
+  "last_stamp": 170.530028125,
+  "gpu_calls": 298,
+  "gpu_calls_unclosed": 0,
+  "stages": {
+   "detect": {
+    "calls": 100,
+    "busy": 109.73,
+    "busy_no_load": 108.182,
+    "calls_no_load": 99,
+    "waited": 228.467,
+    "median_ms_no_load": 1087.52,
+    "pages": 100,
+    "wall": 169.218,
+    "first_start": 0.948,
+    "last_end": 170.166,
+    "page_seconds_sum": 117.786
+   },
+   "recognize": {
+    "calls": 99,
+    "busy": 22.881,
+    "busy_no_load": 22.468,
+    "calls_no_load": 98,
+    "waited": 72.498,
+    "median_ms_no_load": 215.95,
+    "pages": 99,
+    "wall": 165.733,
+    "first_start": 4.667,
+    "last_end": 170.4,
+    "page_seconds_sum": 23.045
+   },
+   "inpaint": {
+    "calls": 99,
+    "busy": 36.899,
+    "busy_no_load": 36.372,
+    "calls_no_load": 98,
+    "waited": 20.865,
+    "median_ms_no_load": 329.02,
+    "pages": 99,
+    "wall": 165.45,
+    "first_start": 5.08,
+    "last_end": 170.53,
+    "page_seconds_sum": 37.608
+   }
+  },
+  "gaps_between_queued_calls": {
+   "all": {
+    "n": 296,
+    "sum": 10.666,
+    "mean": 0.036,
+    "median": 0.022,
+    "p90": 0.045,
+    "max": 1.763
+   },
+   "by_stage_before": {
+    "detect": {
+     "n": 99,
+     "sum": 6.574,
+     "mean": 0.066,
+     "median": 0.039,
+     "p90": 0.057,
+     "max": 1.763
+    },
+    "recognize": {
+     "n": 99,
+     "sum": 1.808,
+     "mean": 0.018,
+     "median": 0.017,
+     "p90": 0.022,
+     "max": 0.042
+    },
+    "inpaint": {
+     "n": 98,
+     "sum": 2.283,
+     "mean": 0.023,
+     "median": 0.021,
+     "p90": 0.033,
+     "max": 0.062
+    }
+   },
+   "lower_bounds": {},
+   "unit": "ms (sum in ms)"
+  },
+  "ocr_ms": {
+   "n": 99,
+   "sum": 22679.4,
+   "mean": 229.085,
+   "median": 216.0,
+   "p90": 307.0,
+   "max": 725.0
+  },
+  "redraw_ms": {
+   "n": 275,
+   "sum": 36173.6,
+   "mean": 131.54,
+   "median": 117.0,
+   "p90": 157.0,
+   "max": 860.0
+  },
+  "redraw_sizes": 271,
+  "redraw_megapixels": 71.95,
+  "loads": [
+   [
+    "Koharu Layout HighRes",
+    0.358
+   ],
+   [
+    "Hayai OCR",
+    0.194
+   ],
+   [
+    "LaMa",
+    0.202
+   ]
+  ],
+  "replies": 0,
+  "replies_forced": 0,
+  "replies_cut_off": 0,
+  "reply_sums": {
+   "prompt_tokens": 0,
+   "reused": 0,
+   "output_tokens": 0,
+   "passes": 0,
+   "batches": 0,
+   "drafted": 0,
+   "accepted": 0,
+   "guessed": 0,
+   "kept": 0,
+   "tokenize_ms": 0,
+   "prompt_ms": 0,
+   "reply_ms": 0,
+   "draft_ms": 0,
+   "decode_ms": 0,
+   "process_ms": 0,
+   "pick_ms": 0
+  },
+  "page_sums": {
+   "read_ms": 0,
+   "fetch_ms": 0,
+   "llm_ms": 0,
+   "place_ms": 0,
+   "write_ms": 0,
+   "gap_ms": 0
+  },
+  "counts": {
+   "asking_again": 0,
+   "echo_retry": 0,
+   "context_again": 0,
+   "cache_not_emptied": 0,
+   "assert": 0,
+   "oom": 0
+  },
+  "llama": {
+   "compute_gpu_first": null,
+   "compute_gpu_last": null,
+   "compute_gpu_values": [],
+   "outputs_max": [],
+   "n_ctx": [],
+   "n_ubatch": [],
+   "contexts_made": 0,
+   "offloaded": [],
+   "free_at_load": []
+  },
+  "error_count": 0,
+  "warning_count": 0
+ },
+ "ended": {
+  "seconds": 169.6,
+  "outcome": "Done"
+ },
+ "summarize_replies": {
+  "replies": 0,
+  "prompt_tokens": 0,
+  "reused": 0,
+  "output_tokens": 0,
+  "passes": 0,
+  "batches": 0,
+  "drafted": 0,
+  "accepted": 0,
+  "guessed": 0,
+  "kept": 0,
+  "tokenize_ms": 0,
+  "prompt_ms": 0,
+  "reply_ms": 0,
+  "draft_ms": 0,
+  "decode_ms": 0,
+  "process_ms": 0,
+  "pick_ms": 0,
+  "cut_off": 0
+ },
+ "memory_mib": {
+  "samples": 341,
+  "window_seconds": 170.5,
+  "footprint_max": 7944,
+  "footprint_mean": 7078.6,
+  "footprint_median": 7471.0,
+  "footprint_mean_second_half": 7688.0,
+  "footprint_min_second_half": 7396,
+  "resident_max": 2478,
+  "resident_mean": 2031.2,
+  "footprint_peak_between_samples": 7951,
+  "graphics_max": 5685,
+  "graphics_mean": 5217.7,
+  "graphics_mean_second_half": 5512.3,
+  "graphics_min_second_half": 5415,
+  "internal_max": 2216,
+  "internal_mean": 1771.3,
+  "internal_mean_second_half": 2002.9,
+  "compressed_max": 515,
+  "swapouts_during": 0,
+  "pressure_max": 1,
+  "thermal_max": 0,
+  "free_min": 56,
+  "pageins": 1269,
+  "swap_first": 242,
+  "swap_last": 242,
+  "swap_max": 242,
+  "footprint_last_inside": 7855,
+  "footprint_min_after": 3913,
+  "footprint_first_after": 4401,
+  "graphics_last_inside": 5475,
+  "graphics_first_after": 1660
+ },
+ "files": {
+  "png": 400,
+  "texts": true
+ },
+ "texts": {
+  "pages": 100,
+  "pages_with_text": 99,
+  "lines": 1124,
+  "untranslated": 1124
+ }
+}

@@ -1,0 +1,75 @@
+{
+ "run": "h40b-0303",
+ "program": "harness",
+ "args": [
+  "forced_tokens",
+  "--ignored",
+  "--nocapture"
+ ],
+ "env": {
+  "KOHARU_TEST_CONTEXT": "32768",
+  "KOHARU_TEST_DEVICE": "best",
+  "KOHARU_TEST_HISTORY": "first",
+  "KOHARU_TEST_LOG": "1",
+  "KOHARU_TEST_MODEL": "index-translate-9b",
+  "KOHARU_TEST_MODES": "0,3,0,3",
+  "KOHARU_TEST_OUT": "<test folder>/runs/h40b-0303/out.json",
+  "KOHARU_TEST_PAGES": "40",
+  "KOHARU_TEST_PAGES_FILE": "<test folder>/runs/sets/pages/regular100.json",
+  "KOHARU_TEST_QUIET": "1",
+  "KOHARU_TEST_RESET": "25"
+ },
+ "before": {
+  "time": "2026-12-30 20:21:20 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 0.74 0.95 1.06 }",
+  "swap_used_mib": 1354,
+  "swapouts_total": 3317716,
+  "swapins_total": 2159308,
+  "free_mib": 11092,
+  "gpu": "\"Alloc system memory\"=1159544832 \"recoveryCount\"=1 \"In use system memory\"=23838720",
+  "gpu_utilization_percent": 0,
+  "screen_saver_running": false
+ },
+ "pid": 33680,
+ "nice_priority": "0  31",
+ "exit": -6,
+ "process_seconds": 665.01,
+ "display_asleep_states": [
+  1
+ ],
+ "screen_saver_states": [
+  0
+ ],
+ "disturbed": false,
+ "final": {
+  "cpu_seconds": 47.08,
+  "system_cpu_seconds": 14.67,
+  "performance_core_share": 0.988,
+  "cycles_per_cpu_second": 3086458163,
+  "instructions": 446411610362,
+  "runnable_seconds": 51.8,
+  "lifetime_peak_footprint_mib": 1734,
+  "pageins": 452
+ },
+ "after": {
+  "time": "2026-12-30 20:32:25 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 0.61 0.82 0.90 }",
+  "swap_used_mib": 1296,
+  "swapouts_total": 3317976,
+  "swapins_total": 2163419,
+  "free_mib": 10423,
+  "gpu": "\"Alloc system memory\"=1159593984 \"recoveryCount\"=1 \"In use system memory\"=11534336",
+  "gpu_utilization_percent": 0,
+  "screen_saver_running": false
+ }
+}

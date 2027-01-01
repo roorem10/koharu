@@ -1,0 +1,32 @@
+{
+ "prefix": "q2w",
+ "left_out": [],
+ "rows": [
+  {
+   "cell": "B0",
+   "label": "today's code",
+   "runs": [
+    "q2w-1-B"
+   ],
+   "seconds": [
+    67.1
+   ],
+   "seconds_mean": 67.1,
+   "peak_mib": 4531,
+   "peaks_mib": [
+    4531
+   ],
+   "average_mib": 3461,
+   "averages_mib": [
+    3461
+   ],
+   "pictures_identical": 8,
+   "pictures": 8,
+   "text_identical": true,
+   "lines": 22,
+   "exits": [
+    -6
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "fw1-1-W",
+   "program": "run-full-idle",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+ "prefix": "t1u-",
+ "left_out": [],
+ "rows": [
+  {
+   "cell": "B0",
+   "label": "today's code",
+   "runs": [
+    "t1u-1-B0"
+   ],
+   "seconds": [
+    796.5
+   ],
+   "seconds_mean": 796.5,
+   "peak_mib": 9604,
+   "peaks_mib": [
+    9604
+   ],
+   "average_mib": 9092,
+   "averages_mib": [
+    9092
+   ],
+   "pictures_identical": 400,
+   "pictures": 400,
+   "text_identical": true,
+   "lines": 1124
+  },
+  {
+   "cell": "B1",
+   "label": "translator change alone",
+   "runs": [
+    "t1u-4-B1"
+   ],
+   "seconds": [
+    799.7
+   ],
+   "seconds_mean": 799.7,
+   "peak_mib": 9568,
+   "peaks_mib": [
+    9568
+   ],
+   "average_mib": 9076,
+   "averages_mib": [
+    9076
+   ],
+   "pictures_identical": 400,
+   "pictures": 400,
+   "text_identical": true,
+   "lines": 1124
+  },
+  {
+   "cell": "A0",
+   "label": "idle memory change alone",
+   "runs": [
+    "t1u-2-A0"
+   ],
+   "seconds": [
+    797.1
+   ],
+   "seconds_mean": 797.1,
+   "peak_mib": 8384,
+   "peaks_mib": [
+    8384
+   ],
+   "average_mib": 5231,
+   "averages_mib": [
+    5231
+   ],
+   "pictures_identical": 400,
+   "pictures": 400,
+   "text_identical": true,
+   "lines": 1124
+  },
+  {
+   "cell": "A1",
+   "label": "both changes",
+   "runs": [
+    "t1u-3-A1"
+   ],
+   "seconds": [
+    798.2
+   ],
+   "seconds_mean": 798.2,
+   "peak_mib": 8312,
+   "peaks_mib": [
+    8312
+   ],
+   "average_mib": 5219,
+   "averages_mib": [
+    5219
+   ],
+   "pictures_identical": 400,
+   "pictures": 400,
+   "text_identical": true,
+   "lines": 1124
+  }
+ ]
+}

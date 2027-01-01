@@ -1,0 +1,68 @@
+{
+ "run": "gv4c-4-S",
+ "program": "run-full-beside",
+ "args": [
+  "--inpainter",
+  "flux3-klein",
+  "--translator",
+  "koharu/gemma4-26b-a4b-uncensored",
+  "<test folder>/runs/sets/set4"
+ ],
+ "env": {
+  "KOHARU_SEED": "1",
+  "RUST_LOG": "info,stable-diffusion.cpp=debug"
+ },
+ "before": {
+  "time": "2026-12-30 20:06:29 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 1.03 0.98 1.08 }",
+  "swap_used_mib": 1839,
+  "swapouts_total": 3245816,
+  "swapins_total": 2090088,
+  "free_mib": 4603,
+  "gpu": "\"Alloc system memory\"=1159462912 \"recoveryCount\"=1 \"In use system memory\"=23887872",
+  "gpu_utilization_percent": 0,
+  "screen_saver_running": false
+ },
+ "pid": 32809,
+ "nice_priority": "0  46",
+ "exit": -6,
+ "process_seconds": 194.51,
+ "display_asleep_states": [
+  1
+ ],
+ "screen_saver_states": [
+  0
+ ],
+ "disturbed": false,
+ "final": {
+  "cpu_seconds": 71.49,
+  "system_cpu_seconds": 64.43,
+  "performance_core_share": 0.994,
+  "cycles_per_cpu_second": 3255990043,
+  "instructions": 811221096478,
+  "runnable_seconds": 73.41,
+  "lifetime_peak_footprint_mib": 5161,
+  "pageins": 449724
+ },
+ "after": {
+  "time": "2026-12-30 20:09:43 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 1.18 0.91 1.02 }",
+  "swap_used_mib": 2386,
+  "swapouts_total": 3317716,
+  "swapins_total": 2127148,
+  "free_mib": 9510,
+  "gpu": "\"Alloc system memory\"=1358397440 \"recoveryCount\"=1 \"In use system memory\"=149831680",
+  "gpu_utilization_percent": 0,
+  "screen_saver_running": false
+ }
+}

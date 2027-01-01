@@ -1,0 +1,50 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "r20f-1-F",
+   "program": "run-full-main",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "r20f-2-B0",
+   "program": "run-before",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20f-3-B0",
+   "program": "run-before",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20f-4-F",
+   "program": "run-full-main",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ]
+}

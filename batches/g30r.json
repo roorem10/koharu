@@ -1,0 +1,62 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "g30r-1-B0",
+   "program": "run-before",
+   "args": [
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set30"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "g30r-2-A0",
+   "program": "run-after",
+   "args": [
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set30"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "g30r-3-A1",
+   "program": "run-after",
+   "args": [
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set30"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "1"
+   }
+  },
+  {
+   "name": "g30r-4-B1",
+   "program": "run-before",
+   "args": [
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set30"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "1"
+   }
+  }
+ ]
+}

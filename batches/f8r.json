@@ -1,0 +1,66 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "f8r-1-B",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "f8r-2-A",
+   "program": "run-after",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "f8r-3-A",
+   "program": "run-after",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "f8r-4-B",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  }
+ ]
+}

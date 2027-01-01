@@ -1,0 +1,56 @@
+{
+ "run": "p3u-2-A",
+ "program": "run-after",
+ "args": [
+  "--stages",
+  "detect,recognize,inpaint",
+  "<test folder>/images-up"
+ ],
+ "env": {
+  "KOHARU_FORCED": "0",
+  "KOHARU_OUTPUTS": "0",
+  "KOHARU_SEED": "1"
+ },
+ "before": {
+  "time": "2026-12-30 12:37:24 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 1.25 1.21 1.39 }",
+  "swap_used_mib": 242,
+  "swapouts_total": 252589,
+  "swapins_total": 161040,
+  "free_mib": 9697,
+  "gpu": "\"Alloc system memory\"=1712685056 \"recoveryCount\"=1 \"In use system memory\"=13828096"
+ },
+ "pid": 98039,
+ "nice_priority": "0  46",
+ "exit": 0,
+ "process_seconds": 205.01,
+ "final": {
+  "cpu_seconds": 120.83,
+  "system_cpu_seconds": 42.12,
+  "performance_core_share": 0.925,
+  "cycles_per_cpu_second": 3087841202,
+  "instructions": 1174214585213,
+  "runnable_seconds": 132.89,
+  "lifetime_peak_footprint_mib": 6844,
+  "pageins": 19999
+ },
+ "after": {
+  "time": "2026-12-30 12:40:49 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 2.60 1.88 1.62 }",
+  "swap_used_mib": 242,
+  "swapouts_total": 252589,
+  "swapins_total": 161040,
+  "free_mib": 8160,
+  "gpu": "\"Alloc system memory\"=1716895744 \"recoveryCount\"=1 \"In use system memory\"=13828096"
+ }
+}

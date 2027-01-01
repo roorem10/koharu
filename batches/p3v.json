@@ -1,0 +1,64 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "p3v-1-Q",
+   "program": "run-after-q",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3v-2-T",
+   "program": "run-before-mem",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "KOHARU_TORCH_TRIM": "4096"
+   }
+  },
+  {
+   "name": "p3v-3-T",
+   "program": "run-before-mem",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "KOHARU_TORCH_TRIM": "4096"
+   }
+  },
+  {
+   "name": "p3v-4-Q",
+   "program": "run-after-q",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  }
+ ]
+}

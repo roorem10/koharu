@@ -1,0 +1,30 @@
+{
+ "gap": 20,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "o2r-1-O",
+   "program": "run-outputs",
+   "args": [
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "o2r-2-M",
+   "program": "run-main",
+   "args": [
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  }
+ ]
+}

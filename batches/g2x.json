@@ -1,0 +1,22 @@
+{
+ "gap": 5,
+ "stop_on_failure": true,
+ "runs": [
+  {
+   "name": "g2x-1-B0",
+   "program": "run-before",
+   "args": [
+    "--stages",
+    "detect,recognize,translate",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  }
+ ]
+}

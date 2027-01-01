@@ -1,0 +1,34 @@
+{
+ "gap": 20,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "v2-1-B0",
+   "program": "run-before-mem",
+   "args": [
+    "--vision",
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "KOHARU_TORCH_MEMORY": "1"
+   }
+  },
+  {
+   "name": "v2-2-B1",
+   "program": "run-before-mem",
+   "args": [
+    "--vision",
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "1",
+    "KOHARU_TORCH_MEMORY": "1"
+   }
+  }
+ ]
+}

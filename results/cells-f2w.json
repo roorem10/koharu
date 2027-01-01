@@ -1,0 +1,32 @@
+{
+ "prefix": "f2w",
+ "left_out": [],
+ "rows": [
+  {
+   "cell": "B0",
+   "label": "today's code",
+   "runs": [
+    "f2w-1-B"
+   ],
+   "seconds": [
+    123.1
+   ],
+   "seconds_mean": 123.1,
+   "peak_mib": 3445,
+   "peaks_mib": [
+    3445
+   ],
+   "average_mib": 2615,
+   "averages_mib": [
+    2615
+   ],
+   "pictures_identical": 8,
+   "pictures": 8,
+   "text_identical": true,
+   "lines": 22,
+   "exits": [
+    -6
+   ]
+  }
+ ]
+}

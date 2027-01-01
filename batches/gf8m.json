@@ -1,0 +1,42 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "gf8m-1-B0",
+   "program": "run-before-mem",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "KOHARU_TORCH_MEMORY": "1",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "gf8m-2-A0",
+   "program": "run-after-mem",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "KOHARU_TORCH_MEMORY": "1",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  }
+ ]
+}

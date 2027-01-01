@@ -1,0 +1,16 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "fs1-1-S",
+   "program": "run-full-beside",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ]
+}

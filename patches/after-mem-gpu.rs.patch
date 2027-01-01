@@ -1,0 +1,48 @@
+# on top of commit 639cd39439dfa0bfe1ea3037099bf87695b09df7
+diff --git a/crates/koharu-pipeline/src/gpu.rs b/crates/koharu-pipeline/src/gpu.rs
+index d6508b7f..c127d17b 100644
+--- a/crates/koharu-pipeline/src/gpu.rs
++++ b/crates/koharu-pipeline/src/gpu.rs
+@@ -179,7 +179,9 @@ impl Models {
+         let Some(device) = self.device else {
+             return;
+         };
+-        if (!*LOGGED && TRIM.is_none()) || Cuda::device_count() == 0 {
++        // Local measurement patch for the Mac: libtorch's accelerator is MPS
++        // there, so the CUDA device count is 0 and nothing was logged.
++        if !*LOGGED && TRIM.is_none() {
+             return;
+         }
+         let held = |what: &str| {
+@@ -264,6 +266,31 @@ impl Models {
+     /// project opening stops what isn't running.
+     fn empty_cache(&self) {
+         let _turn = koharu_runtime::Turn::take(Library::Torch);
++        // Local measurement patch for the Mac: with KOHARU_TORCH_MEMORY set,
++        // the emptying's wait for the device apart from the release, and what
++        // the allocator holds after it. Without the switch, as the commit.
++        static LOGGED: LazyLock<bool> =
++            LazyLock::new(|| std::env::var_os("KOHARU_TORCH_MEMORY").is_some());
++        if *LOGGED && let Some(device) = self.device {
++            let started = std::time::Instant::now();
++            let _ = Cuda::synchronize(device.index as i64);
++            let waited = started.elapsed();
++            if let Err(error) = koharu_torch::empty_cache() {
++                tracing::warn!("libtorch's cache wasn't emptied: {error}");
++            }
++            let released = started.elapsed() - waited;
++            if let Ok(held) = Cuda::memory(device.index as i64) {
++                tracing::info!(
++                    "torch emptying: waited {} us, released in {} us, left reserved {} MiB, active {} MiB, device free {} MiB",
++                    waited.as_micros(),
++                    released.as_micros(),
++                    held.reserved >> 20,
++                    held.active >> 20,
++                    device.memory().free >> 20
++                );
++            }
++            return;
++        }
+         if self.device.is_some()
+             && let Err(error) = koharu_torch::empty_cache()
+         {

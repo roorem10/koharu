@@ -1,0 +1,18 @@
+{
+ "gap": 30,
+ "stop_on_failure": true,
+ "runs": [
+  {
+   "name": "t1q-1-Q0",
+   "program": "run-after-q",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  }
+ ]
+}

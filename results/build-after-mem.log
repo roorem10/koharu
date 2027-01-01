@@ -1,0 +1,13 @@
+   Compiling koharu-torch-sys v0.128.0 (<test folder>/src/after-mem/crates/koharu-torch-sys)
+   Compiling koharu-llama-sys v0.128.0 (<test folder>/src/after-mem/crates/koharu-llama-sys)
+   Compiling koharu-diffusion-sys v0.128.0 (<test folder>/src/after-mem/crates/koharu-diffusion-sys)
+   Compiling koharu-llama v0.128.0 (<test folder>/src/after-mem/crates/koharu-llama)
+   Compiling koharu-torch v0.128.0 (<test folder>/src/after-mem/crates/koharu-torch)
+   Compiling koharu-runtime v0.128.0 (<test folder>/src/after-mem/crates/koharu-runtime)
+   Compiling koharu-diffusion v0.128.0 (<test folder>/src/after-mem/crates/koharu-diffusion)
+   Compiling koharu-llm v0.128.0 (<test folder>/src/after-mem/crates/koharu-llm)
+   Compiling koharu-renderer v0.128.0 (<test folder>/src/after-mem/crates/koharu-renderer)
+   Compiling koharu-ml v0.128.0 (<test folder>/src/after-mem/crates/koharu-ml)
+   Compiling koharu-pipeline v0.128.0 (<test folder>/src/after-mem/crates/koharu-pipeline)
+    Finished `release` profile [optimized + debuginfo] target(s) in 48.35s
+exit 0

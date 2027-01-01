@@ -1,0 +1,74 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "gf8s-1-A0",
+   "program": "run-after",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "gf8s-2-B0",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "gf8s-3-A1",
+   "program": "run-after",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "1",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "gf8s-4-B1",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "1",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  }
+ ]
+}

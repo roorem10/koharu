@@ -1,0 +1,4251 @@
+{
+  "device": "Apple M2 Max",
+  "free": 25558,
+  "total": 25559,
+  "rows": [
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   607.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    95.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    95.53 MiB"
+      ],
+      "id": "gemma4-e2b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   117.78 MiB",
+        "sched_reserve:        CPU compute buffer size =    62.59 MiB",
+        "sched_reserve:        CPU compute buffer size =    62.59 MiB"
+      ],
+      "id": "gemma4-e2b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2442.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   394.13 MiB",
+        "sched_reserve:        CPU compute buffer size =   394.13 MiB"
+      ],
+      "id": "gemma4-e2b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   452.55 MiB",
+        "sched_reserve:        CPU compute buffer size =   256.18 MiB",
+        "sched_reserve:        CPU compute buffer size =   256.18 MiB"
+      ],
+      "id": "gemma4-e2b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   619.03 MiB",
+        "sched_reserve:        CPU compute buffer size =   107.03 MiB",
+        "sched_reserve:        CPU compute buffer size =   107.03 MiB"
+      ],
+      "id": "gemma4-e4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   148.47 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.09 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.09 MiB"
+      ],
+      "id": "gemma4-e4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2488.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   440.13 MiB",
+        "sched_reserve:        CPU compute buffer size =   440.13 MiB"
+      ],
+      "id": "gemma4-e4b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   654.74 MiB",
+        "sched_reserve:        CPU compute buffer size =   302.18 MiB",
+        "sched_reserve:        CPU compute buffer size =   302.18 MiB"
+      ],
+      "id": "gemma4-e4b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   575.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB"
+      ],
+      "id": "gemma4-12b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   153.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB"
+      ],
+      "id": "gemma4-12b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2308.10 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.12 MiB"
+      ],
+      "id": "gemma4-12b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   620.09 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.11 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.11 MiB"
+      ],
+      "id": "gemma4-12b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   567.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB"
+      ],
+      "id": "gemma4-26b-a4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   186.19 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB"
+      ],
+      "id": "gemma4-26b-a4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2276.10 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.12 MiB"
+      ],
+      "id": "gemma4-26b-a4b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   750.73 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.11 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.11 MiB"
+      ],
+      "id": "gemma4-26b-a4b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   587.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB"
+      ],
+      "id": "gemma4-31b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   237.87 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB"
+      ],
+      "id": "gemma4-31b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2356.10 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.12 MiB"
+      ],
+      "id": "gemma4-31b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   812.09 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.11 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.11 MiB"
+      ],
+      "id": "gemma4-31b-it",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   607.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    95.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    95.53 MiB"
+      ],
+      "id": "gemma4-e2b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   117.78 MiB",
+        "sched_reserve:        CPU compute buffer size =    62.59 MiB",
+        "sched_reserve:        CPU compute buffer size =    62.59 MiB"
+      ],
+      "id": "gemma4-e2b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2442.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   394.13 MiB",
+        "sched_reserve:        CPU compute buffer size =   394.13 MiB"
+      ],
+      "id": "gemma4-e2b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   452.55 MiB",
+        "sched_reserve:        CPU compute buffer size =   256.18 MiB",
+        "sched_reserve:        CPU compute buffer size =   256.18 MiB"
+      ],
+      "id": "gemma4-e2b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   619.03 MiB",
+        "sched_reserve:        CPU compute buffer size =   107.03 MiB",
+        "sched_reserve:        CPU compute buffer size =   107.03 MiB"
+      ],
+      "id": "gemma4-e4b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   148.47 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.09 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.09 MiB"
+      ],
+      "id": "gemma4-e4b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2488.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   440.13 MiB",
+        "sched_reserve:        CPU compute buffer size =   440.13 MiB"
+      ],
+      "id": "gemma4-e4b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   654.74 MiB",
+        "sched_reserve:        CPU compute buffer size =   302.18 MiB",
+        "sched_reserve:        CPU compute buffer size =   302.18 MiB"
+      ],
+      "id": "gemma4-e4b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   575.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB"
+      ],
+      "id": "gemma4-12b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   153.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    63.53 MiB"
+      ],
+      "id": "gemma4-12b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2308.10 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.12 MiB"
+      ],
+      "id": "gemma4-12b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   620.09 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.11 MiB",
+        "sched_reserve:        CPU compute buffer size =   260.11 MiB"
+      ],
+      "id": "gemma4-12b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   567.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB"
+      ],
+      "id": "gemma4-26b-a4b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   186.19 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    55.53 MiB"
+      ],
+      "id": "gemma4-26b-a4b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2276.10 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.12 MiB"
+      ],
+      "id": "gemma4-26b-a4b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 31/31 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   750.73 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.11 MiB",
+        "sched_reserve:        CPU compute buffer size =   228.11 MiB"
+      ],
+      "id": "gemma4-26b-a4b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   587.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB"
+      ],
+      "id": "gemma4-31b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   237.87 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    75.53 MiB"
+      ],
+      "id": "gemma4-31b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  2356.10 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.12 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.12 MiB"
+      ],
+      "id": "gemma4-31b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 61/61 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   812.09 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.11 MiB",
+        "sched_reserve:        CPU compute buffer size =   308.11 MiB"
+      ],
+      "id": "gemma4-31b-uncensored",
+      "n_ubatch": 2048,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   525.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.03 MiB"
+      ],
+      "id": "qwen3.5-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    69.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB"
+      ],
+      "id": "qwen3.5-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   533.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB"
+      ],
+      "id": "qwen3.5-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    84.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "qwen3.5-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   537.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "id": "qwen3.5-4b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   111.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.5-4b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   549.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.03 MiB"
+      ],
+      "id": "qwen3.5-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   136.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB"
+      ],
+      "id": "qwen3.5-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   557.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "id": "qwen3.5-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   174.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "qwen3.5-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   533.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB"
+      ],
+      "id": "qwen3.5-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.08 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "qwen3.5-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   557.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "id": "qwen3.6-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   174.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "qwen3.6-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   533.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB"
+      ],
+      "id": "qwen3.6-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.08 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "qwen3.6-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 66/66 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   557.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.8-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 66/66 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   174.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.8-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": 42,
+      "overrides": 3,
+      "context": 4096,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 42/42 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB",
+        "load_tensors:          CPU model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   528.81 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.19 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.19 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   261.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.15 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.15 MiB"
+      ],
+      "id": "qwen4-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": 42,
+      "overrides": 2,
+      "context": 4096,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 42/42 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB",
+        "load_tensors:          CPU model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   135.85 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.19 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.19 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   261.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.15 MiB",
+        "sched_reserve:        CPU compute buffer size =    21.15 MiB"
+      ],
+      "id": "qwen4-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 52,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 53/53 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.77 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   481.15 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB"
+      ],
+      "id": "muse-glimmer-1.5-30b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 52,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 53/53 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.77 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   203.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB"
+      ],
+      "id": "muse-glimmer-1.5-30b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.76 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  4949.68 MiB",
+        "sched_reserve:        CPU compute buffer size =   151.01 MiB",
+        "sched_reserve:        CPU compute buffer size =   151.01 MiB"
+      ],
+      "id": "inkling-2-mini",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.76 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =  4949.68 MiB",
+        "sched_reserve:        CPU compute buffer size =   151.01 MiB",
+        "sched_reserve:        CPU compute buffer size =   151.01 MiB"
+      ],
+      "id": "inkling-2-mini",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   533.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB"
+      ],
+      "id": "qwen3.5-2b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    84.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "qwen3.5-2b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   537.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "id": "qwen3.5-4b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   111.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.5-4b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   549.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.03 MiB"
+      ],
+      "id": "qwen3.5-9b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   136.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB"
+      ],
+      "id": "qwen3.5-9b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   557.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "id": "qwen3.6-27b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   174.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "qwen3.6-27b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   533.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB"
+      ],
+      "id": "qwen3.6-35b-a3b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.08 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "qwen3.6-35b-a3b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 66/66 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   557.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.8-27b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 66/66 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   174.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.8-27b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 42/42 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB",
+        "load_tensors:          CPU model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   516.77 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.60 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.60 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   137.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.56 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.56 MiB"
+      ],
+      "id": "qwen4-35b-a3b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 42/42 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB",
+        "load_tensors:          CPU model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   144.45 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.60 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.60 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   137.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.56 MiB",
+        "sched_reserve:        CPU compute buffer size =    28.56 MiB"
+      ],
+      "id": "qwen4-35b-a3b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 52,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 53/53 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.77 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   481.15 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB"
+      ],
+      "id": "muse-glimmer-1.5-30b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 52,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 53/53 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.77 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   203.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.53 MiB"
+      ],
+      "id": "muse-glimmer-1.5-30b-uncensored",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 26/26 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   533.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    64.42 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB"
+      ],
+      "id": "index-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 26/26 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    92.16 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    64.42 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB"
+      ],
+      "id": "index-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 34/34 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   549.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    97.23 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "index-translate-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 34/34 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   136.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    97.23 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "index-translate-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 42/42 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   533.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   112.04 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB"
+      ],
+      "id": "index-translate-35b-a3b-preview",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 42/42 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   140.08 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   112.04 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    40.02 MiB"
+      ],
+      "id": "index-translate-35b-a3b-preview",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   283.99 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "hy-mt3-1.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    84.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "hy-mt3-1.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.49 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   314.34 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB"
+      ],
+      "id": "hy-mt3-7b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.49 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   148.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    64.02 MiB"
+      ],
+      "id": "hy-mt3-7b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   284.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "hy-mt3-30b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 49/49 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   117.57 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    48.02 MiB"
+      ],
+      "id": "hy-mt3-30b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 16,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 17/17 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   256.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    46.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    46.53 MiB"
+      ],
+      "id": "plamo-3-translate-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 16,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 17/17 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    82.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    46.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    46.53 MiB"
+      ],
+      "id": "plamo-3-translate-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   264.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    54.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    54.53 MiB"
+      ],
+      "id": "plamo-3-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   114.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    54.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    54.53 MiB"
+      ],
+      "id": "plamo-3-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   276.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    66.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    66.53 MiB"
+      ],
+      "id": "plamo-3-translate-8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   162.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    66.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    66.53 MiB"
+      ],
+      "id": "plamo-3-translate-8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   284.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.53 MiB"
+      ],
+      "id": "plamo-3-translate-31b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 65/65 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   224.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.53 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.53 MiB"
+      ],
+      "id": "plamo-3-translate-31b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.58 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   368.77 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "sakura-14b-v2.0-beta1",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 41/41 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.58 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   174.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "sakura-14b-v2.0-beta1",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 18,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 4096,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 19/19 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.39 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   214.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    12.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    12.03 MiB"
+      ],
+      "id": "paddleocr-vl-1.8-manga",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 18,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 4096,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 19/19 layers to GPU",
+        "load_tensors:          CPU model buffer size =     0.00 MiB",
+        "load_tensors:         MTL0 model buffer size =     0.00 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.39 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     0.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    28.34 MiB",
+        "sched_reserve:        CPU compute buffer size =    12.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    12.02 MiB"
+      ],
+      "id": "paddleocr-vl-1.8-manga",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    }
+  ],
+  "real": [
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =  1260.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   216.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     7.39 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   235.21 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    23.24 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    23.24 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    23.24 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.23 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   192.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    12.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   518.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    98.53 MiB"
+      ],
+      "id": "gemma4-e2b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 35,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 36/36 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =  1260.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   216.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     7.39 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   235.21 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    23.24 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    23.24 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    19.44 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    23.24 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    34.20 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    37.58 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.23 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   192.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    12.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   112.77 MiB",
+        "sched_reserve:        CPU compute buffer size =    65.59 MiB"
+      ],
+      "id": "gemma4-e2b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =  1512.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   360.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    14.78 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   409.59 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    54.19 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    54.19 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    54.19 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.38 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   512.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    40.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   522.00 MiB",
+        "sched_reserve:        CPU compute buffer size =   112.03 MiB"
+      ],
+      "id": "gemma4-e4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 42,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 43/43 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =  1512.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   360.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    14.78 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   409.59 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    49.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    57.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    54.19 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    54.19 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    48.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    54.19 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.38 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   512.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    40.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   157.46 MiB",
+        "sched_reserve:        CPU compute buffer size =    79.09 MiB"
+      ],
+      "id": "gemma4-e4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 13/13 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   540.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   660.28 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   129.79 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   129.79 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.03 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   120.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   519.50 MiB",
+        "sched_reserve:        CPU compute buffer size =    71.03 MiB"
+      ],
+      "id": "gemma4-12b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 13/13 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   540.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   660.28 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   129.79 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   120.29 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   129.79 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.03 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   120.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   146.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    71.03 MiB"
+      ],
+      "id": "gemma4-12b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 13/13 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   396.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   833.93 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   445.71 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   445.71 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.05 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   120.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   517.50 MiB",
+        "sched_reserve:        CPU compute buffer size =    61.03 MiB"
+      ],
+      "id": "gemma4-26b-a4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 30,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 13/13 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   396.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   833.93 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   445.71 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   437.97 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   445.71 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.05 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   120.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   180.68 MiB",
+        "sched_reserve:        CPU compute buffer size =    61.03 MiB"
+      ],
+      "id": "gemma4-26b-a4b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 13/13 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   756.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1012.99 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   286.54 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   286.54 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.04 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   512.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   240.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   522.50 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.03 MiB"
+      ],
+      "id": "gemma4-31b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 60,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 13/13 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   756.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1012.99 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   286.54 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   257.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   286.54 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.04 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     1.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   512.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   240.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   220.86 MiB",
+        "sched_reserve:        CPU compute buffer size =    86.03 MiB"
+      ],
+      "id": "gemma4-31b-it",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   198.93 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   522.43 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    19.27 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   487.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    42.03 MiB"
+      ],
+      "id": "qwen3.5-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   198.93 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   522.43 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    19.27 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    65.08 MiB",
+        "sched_reserve:        CPU compute buffer size =    42.02 MiB"
+      ],
+      "id": "qwen3.5-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   397.85 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1267.23 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    19.27 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   493.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "id": "qwen3.5-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   397.85 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1267.23 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    19.27 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    80.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.5-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   497.31 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2766.74 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    50.25 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   490.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    57.03 MiB"
+      ],
+      "id": "qwen3.5-4b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   497.31 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2766.74 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    50.25 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   104.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    57.02 MiB"
+      ],
+      "id": "qwen3.5-4b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   545.62 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   795.72 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1081.95 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    12.56 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   493.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "id": "qwen3.5-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   545.62 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   795.72 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1081.95 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    12.56 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   128.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "qwen3.5-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   682.03 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   994.65 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1966.02 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    18.70 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   495.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.03 MiB"
+      ],
+      "id": "qwen3.5-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   682.03 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   994.65 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1966.02 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    18.70 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   166.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.02 MiB"
+      ],
+      "id": "qwen3.5-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   515.31 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   515.32 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  4014.49 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    12.56 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   489.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "id": "qwen3.5-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   515.31 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   515.32 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  4014.49 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    12.56 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   136.08 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.5-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   682.03 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   994.65 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2011.49 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    18.70 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   495.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.03 MiB"
+      ],
+      "id": "qwen3.6-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   682.03 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   994.65 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2011.49 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    18.70 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   166.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.02 MiB"
+      ],
+      "id": "qwen3.6-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   515.31 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   515.32 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  4114.70 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    12.56 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   489.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "id": "qwen3.6-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   515.31 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   515.32 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  4114.70 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    12.56 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   136.08 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "qwen3.6-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   682.03 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   994.65 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2106.69 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    20.40 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   495.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   495.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.03 MiB"
+      ],
+      "id": "qwen3.8-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   682.03 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   994.65 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2106.69 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    20.40 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   154.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   154.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.02 MiB"
+      ],
+      "id": "qwen3.8-27b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": 42,
+      "overrides": 3,
+      "context": 4096,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   176.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =     1.06 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   176.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   176.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   176.00 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   272.81 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  3638.09 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =    22.31 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   313.25 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     0.69 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =     2.70 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   414.97 MiB",
+        "load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    16.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    14.29 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     4.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   521.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    25.19 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     8.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     2.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   521.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    25.19 MiB"
+      ],
+      "id": "qwen4-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": 42,
+      "overrides": 2,
+      "context": 4096,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   355.38 MiB",
+        "load_tensors:   CPU_Mapped model buffer size =   272.81 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  4150.72 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   590.97 MiB",
+        "load_tensors:   CPU_Mapped model buffer size = 10986.57 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    16.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    14.29 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     4.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   117.70 MiB",
+        "sched_reserve:        CPU compute buffer size =    25.19 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     8.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =     2.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   261.03 MiB",
+        "sched_reserve:        CPU compute buffer size =    25.19 MiB"
+      ],
+      "id": "qwen4-35b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 52,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   721.42 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   721.42 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2077.60 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.77 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    64.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    15.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   407.62 MiB",
+        "sched_reserve:        CPU compute buffer size =    99.53 MiB"
+      ],
+      "id": "muse-glimmer-1.5-30b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 52,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   721.42 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   721.42 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2077.60 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.77 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    64.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    15.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   190.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    99.53 MiB"
+      ],
+      "id": "muse-glimmer-1.5-30b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "log": [
+        "not loaded: too large"
+      ],
+      "id": "inkling-2-mini",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "log": [
+        "not loaded: too large"
+      ],
+      "id": "inkling-2-mini",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 26/26 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   397.85 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1240.92 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    22.09 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   493.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    64.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   493.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "id": "index-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 26/26 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   397.85 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1240.92 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   384.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    22.09 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    80.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    64.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    80.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "index-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   545.62 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   795.72 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1168.74 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    13.88 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   493.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   493.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.03 MiB"
+      ],
+      "id": "index-translate-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   545.62 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   795.72 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1168.74 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   256.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    13.88 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   128.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   128.02 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "index-translate-9b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   272.81 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   397.86 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  4560.06 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    13.88 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   489.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    64.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   489.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.03 MiB"
+      ],
+      "id": "index-translate-35b-a3b-preview",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": true,
+      "load": [
+        "load_tensors: offloaded 10/10 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   272.81 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   397.86 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  4560.06 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_memory_recurrent:       MTL0 RS buffer size =    13.88 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   131.10 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "draft": [
+        "llama_context:        CPU  output buffer size =     0.95 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    64.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   131.10 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "index-translate-35b-a3b-preview",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   193.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1281.11 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  2048.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   239.97 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "hy-mt3-1.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 33/33 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   193.57 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1281.11 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  2048.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    76.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "hy-mt3-1.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   531.94 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1595.09 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.49 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   258.33 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "hy-mt3-7b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   531.94 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1595.09 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.49 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   132.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    72.02 MiB"
+      ],
+      "id": "hy-mt3-7b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   472.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   472.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2689.64 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   512.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   240.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "hy-mt3-30b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 48,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   472.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   472.01 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2689.64 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.46 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   512.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   112.32 MiB",
+        "sched_reserve:        CPU compute buffer size =    52.02 MiB"
+      ],
+      "id": "hy-mt3-30b-a3b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 16,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 17/17 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =    88.59 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   129.21 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   326.29 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    32.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    17.50 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   213.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    49.53 MiB"
+      ],
+      "id": "plamo-3-translate-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 16,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 17/17 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =    88.59 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   129.21 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   326.29 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    32.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    17.50 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    79.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    49.53 MiB"
+      ],
+      "id": "plamo-3-translate-0.8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   147.66 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   215.34 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1357.99 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   192.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   105.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   215.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    59.53 MiB"
+      ],
+      "id": "plamo-3-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 24,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 25/25 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   147.66 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   215.34 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1357.99 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   192.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   105.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   109.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    59.53 MiB"
+      ],
+      "id": "plamo-3-translate-2b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 17/17 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   236.25 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   344.55 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2226.27 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    70.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   218.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.53 MiB"
+      ],
+      "id": "plamo-3-translate-8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 32,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 17/17 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   236.25 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   344.55 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2226.27 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    70.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   154.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    74.53 MiB"
+      ],
+      "id": "plamo-3-translate-8b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   430.66 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2884.75 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    70.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   220.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    84.53 MiB"
+      ],
+      "id": "plamo-3-translate-31b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 64,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   430.66 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  2884.75 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.41 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =   128.00 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    70.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   214.52 MiB",
+        "sched_reserve:        CPU compute buffer size =    84.53 MiB"
+      ],
+      "id": "plamo-3-translate-31b",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   417.30 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   608.59 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1557.04 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.58 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   306.75 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.02 MiB"
+      ],
+      "id": "sakura-14b-v2.0-beta1",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 40,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 32768,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 9/9 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   417.30 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   608.59 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =  1557.04 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.58 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =  1024.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   154.01 MiB",
+        "sched_reserve:        CPU compute buffer size =    82.02 MiB"
+      ],
+      "id": "sakura-14b-v2.0-beta1",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    },
+    {
+      "layers": 18,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 4096,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 19/19 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   202.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   202.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   421.39 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.39 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    72.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =   204.00 MiB",
+        "sched_reserve:        CPU compute buffer size =    14.03 MiB"
+      ],
+      "id": "paddleocr-vl-1.8-manga",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": false
+    },
+    {
+      "layers": 18,
+      "gpu_layers": -1,
+      "overrides": 0,
+      "context": 4096,
+      "drafts": false,
+      "load": [
+        "load_tensors: offloaded 19/19 layers to GPU",
+        "load_tensors:   CPU_Mapped model buffer size =   202.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   202.00 MiB",
+        "load_tensors:  MTL0_Mapped model buffer size =   421.39 MiB"
+      ],
+      "target": [
+        "llama_context:        CPU  output buffer size =     0.39 MiB",
+        "llama_kv_cache:       MTL0 KV buffer size =    72.00 MiB",
+        "sched_reserve:       MTL0 compute buffer size =    24.33 MiB",
+        "sched_reserve:        CPU compute buffer size =    14.02 MiB"
+      ],
+      "id": "paddleocr-vl-1.8-manga",
+      "n_ubatch": 512,
+      "others": 1160,
+      "limited": true
+    }
+  ]
+}

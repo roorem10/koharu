@@ -1,0 +1,242 @@
+
+running 1 test
+ggml_metal_has_tensor: tensor API disabled for pre-M5 and pre-A19 devices
+ggml_metal_library_init: using embedded metal library
+ggml_metal_library_compile_all: compiled 'fa_aux' library in 0.002 sec
+ggml_metal_library_compile_all: compiled 'fa_f8_e4m3' library in 0.003 sec
+ggml_metal_library_compile_all: compiled 'fa_f16' library in 0.002 sec
+ggml_metal_library_compile_all: compiled 'fa_f32' library in 0.002 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_0' library in 0.016 sec
+ggml_metal_library_compile_all: compiled 'fa_q4_1' library in 0.014 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_0' library in 0.002 sec
+ggml_metal_library_compile_all: compiled 'fa_q5_1' library in 0.012 sec
+ggml_metal_library_compile_all: compiled 'fa_q8_0' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'fa_tensor' library in 0.003 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f8_e4m3' library in 0.012 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f16' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_f32' library in 0.016 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_0' library in 0.009 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q4_1' library in 0.007 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_0' library in 0.005 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q5_1' library in 0.008 sec
+ggml_metal_library_compile_all: compiled 'fa_vec_q8_0' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'mul_mv' library in 0.003 sec
+ggml_metal_library_compile_all: compiled 'mul_mv_mma' library in 0.013 sec
+ggml_metal_library_compile_all: compiled 'mul_mm' library in 0.016 sec
+ggml_metal_library_compile_all: compiled 'mul_mm_tensor' library in 0.002 sec
+ggml_metal_library_compile_all: compiled 'quantize' library in 0.012 sec
+ggml_metal_library_compile_all: compiled 'softmax' library in 0.013 sec
+ggml_metal_library_compile_all: compiled 'norm' library in 0.015 sec
+ggml_metal_library_compile_all: compiled 'unary' library in 0.002 sec
+ggml_metal_library_compile_all: compiled 'binbcast' library in 0.016 sec
+ggml_metal_library_compile_all: compiled 'reduce' library in 0.011 sec
+ggml_metal_library_compile_all: compiled 'tri' library in 0.016 sec
+ggml_metal_library_compile_all: compiled 'ssm' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'wkv' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'gated_delta_net' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'solve_tri' library in 0.010 sec
+ggml_metal_library_compile_all: compiled 'rope' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'conv' library in 0.003 sec
+ggml_metal_library_compile_all: compiled 'upscale' library in 0.006 sec
+ggml_metal_library_compile_all: compiled 'argsort' library in 0.015 sec
+ggml_metal_library_compile_all: compiled 'pool' library in 0.015 sec
+ggml_metal_library_compile_all: compiled 'misc' library in 0.003 sec
+ggml_metal_library_compile_all: loaded 39 libraries from embedded data in 0.017 sec (max single = 0.016 sec)
+ggml_metal_rsets_init: creating a residency set collection (keep_alive = 180 s)
+ggml_metal_device_init: GPU name:   MTL0 (Apple M2 Max)
+ggml_metal_device_init: GPU family: MTLGPUFamilyApple8  (1008)
+ggml_metal_device_init: GPU family: MTLGPUFamilyMetal4  (5002)
+ggml_metal_device_init: simdgroup reduction   = true
+ggml_metal_device_init: simdgroup matrix mul. = true
+ggml_metal_device_init: has unified memory    = true
+ggml_metal_device_init: has bfloat            = true
+ggml_metal_device_init: has tensor            = false
+ggml_metal_device_init: use residency sets    = true
+ggml_metal_device_init: use shared buffers    = true
+ggml_metal_device_init: recommendedMaxWorkingSetSize  = 26800.60 MB
+Apple M2 Max: 25558 of 25559 MiB free
+gemma4-e2b-it | 512 | 1160 | today | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 607.53), ("CPU", 95.53), ("CPU", 95.53)] | draft []
+gemma4-e2b-it | 512 | 1160 | change | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 117.78), ("CPU", 62.59), ("CPU", 62.59)] | draft []
+gemma4-e2b-it | 2048 | 1160 | today | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 2442.12), ("CPU", 394.13), ("CPU", 394.13)] | draft []
+gemma4-e2b-it | 2048 | 1160 | change | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 452.55), ("CPU", 256.18), ("CPU", 256.18)] | draft []
+gemma4-e2b-it took 0.1 s
+gemma4-e4b-it | 512 | 1160 | today | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 619.03), ("CPU", 107.03), ("CPU", 107.03)] | draft []
+gemma4-e4b-it | 512 | 1160 | change | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 148.47), ("CPU", 74.09), ("CPU", 74.09)] | draft []
+gemma4-e4b-it | 2048 | 1160 | today | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 2488.12), ("CPU", 440.13), ("CPU", 440.13)] | draft []
+gemma4-e4b-it | 2048 | 1160 | change | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 654.74), ("CPU", 302.18), ("CPU", 302.18)] | draft []
+gemma4-e4b-it took 0.2 s
+gemma4-12b-it | 512 | 1160 | today | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 575.53), ("CPU", 63.53), ("CPU", 63.53)] | draft []
+gemma4-12b-it | 512 | 1160 | change | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 153.52), ("CPU", 63.53), ("CPU", 63.53)] | draft []
+gemma4-12b-it | 2048 | 1160 | today | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 2308.1), ("CPU", 260.12), ("CPU", 260.12)] | draft []
+gemma4-12b-it | 2048 | 1160 | change | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 620.09), ("CPU", 260.11), ("CPU", 260.11)] | draft []
+gemma4-12b-it took 0.2 s
+gemma4-26b-a4b-it | 512 | 1160 | today | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 567.53), ("CPU", 55.53), ("CPU", 55.53)] | draft []
+gemma4-26b-a4b-it | 512 | 1160 | change | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 186.19), ("CPU", 55.53), ("CPU", 55.53)] | draft []
+gemma4-26b-a4b-it | 2048 | 1160 | today | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 2276.1), ("CPU", 228.12), ("CPU", 228.12)] | draft []
+gemma4-26b-a4b-it | 2048 | 1160 | change | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 750.73), ("CPU", 228.11), ("CPU", 228.11)] | draft []
+gemma4-26b-a4b-it took 0.1 s
+gemma4-31b-it | 512 | 1160 | today | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 587.53), ("CPU", 75.53), ("CPU", 75.53)] | draft []
+gemma4-31b-it | 512 | 1160 | change | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 237.87), ("CPU", 75.53), ("CPU", 75.53)] | draft []
+gemma4-31b-it | 2048 | 1160 | today | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 2356.1), ("CPU", 308.12), ("CPU", 308.12)] | draft []
+gemma4-31b-it | 2048 | 1160 | change | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 812.09), ("CPU", 308.11), ("CPU", 308.11)] | draft []
+gemma4-31b-it took 0.3 s
+gemma4-e2b-uncensored | 512 | 1160 | today | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 607.53), ("CPU", 95.53), ("CPU", 95.53)] | draft []
+gemma4-e2b-uncensored | 512 | 1160 | change | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 117.78), ("CPU", 62.59), ("CPU", 62.59)] | draft []
+gemma4-e2b-uncensored | 2048 | 1160 | today | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 2442.12), ("CPU", 394.13), ("CPU", 394.13)] | draft []
+gemma4-e2b-uncensored | 2048 | 1160 | change | -1 of 35 layers, 0 moved | context 32768 | target [("MTL0", 452.55), ("CPU", 256.18), ("CPU", 256.18)] | draft []
+gemma4-e2b-uncensored took 0.1 s
+gemma4-e4b-uncensored | 512 | 1160 | today | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 619.03), ("CPU", 107.03), ("CPU", 107.03)] | draft []
+gemma4-e4b-uncensored | 512 | 1160 | change | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 148.47), ("CPU", 74.09), ("CPU", 74.09)] | draft []
+gemma4-e4b-uncensored | 2048 | 1160 | today | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 2488.12), ("CPU", 440.13), ("CPU", 440.13)] | draft []
+gemma4-e4b-uncensored | 2048 | 1160 | change | -1 of 42 layers, 0 moved | context 32768 | target [("MTL0", 654.74), ("CPU", 302.18), ("CPU", 302.18)] | draft []
+gemma4-e4b-uncensored took 0.2 s
+gemma4-12b-uncensored | 512 | 1160 | today | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 575.53), ("CPU", 63.53), ("CPU", 63.53)] | draft []
+gemma4-12b-uncensored | 512 | 1160 | change | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 153.52), ("CPU", 63.53), ("CPU", 63.53)] | draft []
+gemma4-12b-uncensored | 2048 | 1160 | today | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 2308.1), ("CPU", 260.12), ("CPU", 260.12)] | draft []
+gemma4-12b-uncensored | 2048 | 1160 | change | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 620.09), ("CPU", 260.11), ("CPU", 260.11)] | draft []
+gemma4-12b-uncensored took 0.2 s
+gemma4-26b-a4b-uncensored | 512 | 1160 | today | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 567.53), ("CPU", 55.53), ("CPU", 55.53)] | draft []
+gemma4-26b-a4b-uncensored | 512 | 1160 | change | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 186.19), ("CPU", 55.53), ("CPU", 55.53)] | draft []
+gemma4-26b-a4b-uncensored | 2048 | 1160 | today | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 2276.1), ("CPU", 228.12), ("CPU", 228.12)] | draft []
+gemma4-26b-a4b-uncensored | 2048 | 1160 | change | -1 of 30 layers, 0 moved | context 32768 | target [("MTL0", 750.73), ("CPU", 228.11), ("CPU", 228.11)] | draft []
+gemma4-26b-a4b-uncensored took 0.2 s
+gemma4-31b-uncensored | 512 | 1160 | today | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 587.53), ("CPU", 75.53), ("CPU", 75.53)] | draft []
+gemma4-31b-uncensored | 512 | 1160 | change | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 237.87), ("CPU", 75.53), ("CPU", 75.53)] | draft []
+gemma4-31b-uncensored | 2048 | 1160 | today | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 2356.1), ("CPU", 308.12), ("CPU", 308.12)] | draft []
+gemma4-31b-uncensored | 2048 | 1160 | change | -1 of 60 layers, 0 moved | context 32768 | target [("MTL0", 812.09), ("CPU", 308.11), ("CPU", 308.11)] | draft []
+gemma4-31b-uncensored took 0.3 s
+qwen3.5-0.8b | 512 | 1160 | today | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 525.02), ("CPU", 40.03), ("CPU", 40.03)] | draft []
+qwen3.5-0.8b | 512 | 1160 | change | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 69.02), ("CPU", 40.02), ("CPU", 40.02)] | draft []
+qwen3.5-0.8b took 0.0 s
+qwen3.5-2b | 512 | 1160 | today | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 533.02), ("CPU", 48.03), ("CPU", 48.03)] | draft []
+qwen3.5-2b | 512 | 1160 | change | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 84.02), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+qwen3.5-2b took 0.0 s
+qwen3.5-4b | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 537.02), ("CPU", 52.03), ("CPU", 52.03)] | draft []
+qwen3.5-4b | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 111.02), ("CPU", 52.02), ("CPU", 52.02)] | draft []
+qwen3.5-4b took 0.0 s
+qwen3.5-9b | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 549.02), ("CPU", 64.03), ("CPU", 64.03)] | draft []
+qwen3.5-9b | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 136.02), ("CPU", 64.02), ("CPU", 64.02)] | draft []
+qwen3.5-9b took 0.0 s
+qwen3.5-27b | 512 | 1160 | today | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 557.02), ("CPU", 72.03), ("CPU", 72.03)] | draft []
+qwen3.5-27b | 512 | 1160 | change | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 174.02), ("CPU", 72.02), ("CPU", 72.02)] | draft []
+qwen3.5-27b took 0.2 s
+qwen3.5-35b-a3b | 512 | 1160 | today | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 533.02), ("CPU", 48.03), ("CPU", 48.03)] | draft []
+qwen3.5-35b-a3b | 512 | 1160 | change | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 140.08), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+qwen3.5-35b-a3b took 0.1 s
+qwen3.6-27b | 512 | 1160 | today | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 557.02), ("CPU", 72.03), ("CPU", 72.03)] | draft []
+qwen3.6-27b | 512 | 1160 | change | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 174.02), ("CPU", 72.02), ("CPU", 72.02)] | draft []
+qwen3.6-27b took 0.2 s
+qwen3.6-35b-a3b | 512 | 1160 | today | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 533.02), ("CPU", 48.03), ("CPU", 48.03)] | draft []
+qwen3.6-35b-a3b | 512 | 1160 | change | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 140.08), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+qwen3.6-35b-a3b took 0.1 s
+qwen3.8-27b | 512 | 1160 | today | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 557.02), ("CPU", 72.03), ("CPU", 72.03)] | draft [("MTL0", 140.02), ("CPU", 52.02), ("CPU", 52.02)]
+qwen3.8-27b | 512 | 1160 | change | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 174.02), ("CPU", 72.02), ("CPU", 72.02)] | draft [("MTL0", 140.02), ("CPU", 52.02), ("CPU", 52.02)]
+qwen3.8-27b took 0.2 s
+qwen4-35b-a3b | 512 | 1160 | today | 42 of 40 layers, 3 moved | context 4096 | target [("MTL0", 528.81), ("CPU", 21.19), ("CPU", 21.19)] | draft [("MTL0", 261.03), ("CPU", 21.15), ("CPU", 21.15)]
+qwen4-35b-a3b | 512 | 1160 | change | 42 of 40 layers, 2 moved | context 4096 | target [("MTL0", 135.85), ("CPU", 21.19), ("CPU", 21.19)] | draft [("MTL0", 261.03), ("CPU", 21.15), ("CPU", 21.15)]
+qwen4-35b-a3b took 1.1 s
+muse-glimmer-1.5-30b | 512 | 1160 | today | -1 of 52 layers, 0 moved | context 32768 | target [("MTL0", 481.15), ("CPU", 86.53), ("CPU", 86.53)] | draft []
+muse-glimmer-1.5-30b | 512 | 1160 | change | -1 of 52 layers, 0 moved | context 32768 | target [("MTL0", 203.52), ("CPU", 86.53), ("CPU", 86.53)] | draft []
+muse-glimmer-1.5-30b took 0.1 s
+inkling-2-mini | 512 | 1160 | today | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 4949.68), ("CPU", 151.01), ("CPU", 151.01)] | draft []
+inkling-2-mini | 512 | 1160 | change | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 4949.68), ("CPU", 151.01), ("CPU", 151.01)] | draft []
+inkling-2-mini took 0.8 s
+qwen3.5-2b-uncensored | 512 | 1160 | today | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 533.02), ("CPU", 48.03), ("CPU", 48.03)] | draft []
+qwen3.5-2b-uncensored | 512 | 1160 | change | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 84.02), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+qwen3.5-2b-uncensored took 0.0 s
+qwen3.5-4b-uncensored | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 537.02), ("CPU", 52.03), ("CPU", 52.03)] | draft []
+qwen3.5-4b-uncensored | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 111.02), ("CPU", 52.02), ("CPU", 52.02)] | draft []
+qwen3.5-4b-uncensored took 0.0 s
+qwen3.5-9b-uncensored | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 549.02), ("CPU", 64.03), ("CPU", 64.03)] | draft []
+qwen3.5-9b-uncensored | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 136.02), ("CPU", 64.02), ("CPU", 64.02)] | draft []
+qwen3.5-9b-uncensored took 0.0 s
+qwen3.6-27b-uncensored | 512 | 1160 | today | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 557.02), ("CPU", 72.03), ("CPU", 72.03)] | draft []
+qwen3.6-27b-uncensored | 512 | 1160 | change | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 174.02), ("CPU", 72.02), ("CPU", 72.02)] | draft []
+qwen3.6-27b-uncensored took 0.2 s
+qwen3.6-35b-a3b-uncensored | 512 | 1160 | today | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 533.02), ("CPU", 48.03), ("CPU", 48.03)] | draft []
+qwen3.6-35b-a3b-uncensored | 512 | 1160 | change | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 140.08), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+qwen3.6-35b-a3b-uncensored took 0.1 s
+qwen3.8-27b-uncensored | 512 | 1160 | today | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 557.02), ("CPU", 72.03), ("CPU", 72.03)] | draft [("MTL0", 140.02), ("CPU", 52.02), ("CPU", 52.02)]
+qwen3.8-27b-uncensored | 512 | 1160 | change | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 174.02), ("CPU", 72.02), ("CPU", 72.02)] | draft [("MTL0", 140.02), ("CPU", 52.02), ("CPU", 52.02)]
+qwen3.8-27b-uncensored took 0.2 s
+qwen4-35b-a3b-uncensored | 512 | 1160 | today | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 516.77), ("CPU", 28.6), ("CPU", 28.6)] | draft [("MTL0", 137.53), ("CPU", 28.56), ("CPU", 28.56)]
+qwen4-35b-a3b-uncensored | 512 | 1160 | change | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 144.45), ("CPU", 28.6), ("CPU", 28.6)] | draft [("MTL0", 137.53), ("CPU", 28.56), ("CPU", 28.56)]
+qwen4-35b-a3b-uncensored took 0.2 s
+muse-glimmer-1.5-30b-uncensored | 512 | 1160 | today | -1 of 52 layers, 0 moved | context 32768 | target [("MTL0", 481.15), ("CPU", 86.53), ("CPU", 86.53)] | draft []
+muse-glimmer-1.5-30b-uncensored | 512 | 1160 | change | -1 of 52 layers, 0 moved | context 32768 | target [("MTL0", 203.52), ("CPU", 86.53), ("CPU", 86.53)] | draft []
+muse-glimmer-1.5-30b-uncensored took 0.1 s
+index-translate-2b | 512 | 1160 | today | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 533.02), ("CPU", 48.03), ("CPU", 48.03)] | draft [("MTL0", 64.42), ("CPU", 40.02), ("CPU", 40.02)]
+index-translate-2b | 512 | 1160 | change | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 92.16), ("CPU", 48.02), ("CPU", 48.02)] | draft [("MTL0", 64.42), ("CPU", 40.02), ("CPU", 40.02)]
+index-translate-2b took 0.0 s
+index-translate-9b | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 549.02), ("CPU", 64.03), ("CPU", 64.03)] | draft [("MTL0", 97.23), ("CPU", 48.02), ("CPU", 48.02)]
+index-translate-9b | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 136.02), ("CPU", 64.02), ("CPU", 64.02)] | draft [("MTL0", 97.23), ("CPU", 48.02), ("CPU", 48.02)]
+index-translate-9b took 0.1 s
+index-translate-35b-a3b-preview | 512 | 1160 | today | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 533.02), ("CPU", 48.03), ("CPU", 48.03)] | draft [("MTL0", 112.04), ("CPU", 40.02), ("CPU", 40.02)]
+index-translate-35b-a3b-preview | 512 | 1160 | change | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 140.08), ("CPU", 48.02), ("CPU", 48.02)] | draft [("MTL0", 112.04), ("CPU", 40.02), ("CPU", 40.02)]
+index-translate-35b-a3b-preview took 0.2 s
+hy-mt3-1.8b | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 283.99), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+hy-mt3-1.8b | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 84.01), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+hy-mt3-1.8b took 0.0 s
+hy-mt3-7b | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 314.34), ("CPU", 64.02), ("CPU", 64.02)] | draft []
+hy-mt3-7b | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 148.01), ("CPU", 64.02), ("CPU", 64.02)] | draft []
+hy-mt3-7b took 0.1 s
+hy-mt3-30b-a3b | 512 | 1160 | today | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 284.02), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+hy-mt3-30b-a3b | 512 | 1160 | change | -1 of 48 layers, 0 moved | context 32768 | target [("MTL0", 117.57), ("CPU", 48.02), ("CPU", 48.02)] | draft []
+hy-mt3-30b-a3b took 0.2 s
+plamo-3-translate-0.8b | 512 | 1160 | today | -1 of 16 layers, 0 moved | context 32768 | target [("MTL0", 256.52), ("CPU", 46.53), ("CPU", 46.53)] | draft []
+plamo-3-translate-0.8b | 512 | 1160 | change | -1 of 16 layers, 0 moved | context 32768 | target [("MTL0", 82.52), ("CPU", 46.53), ("CPU", 46.53)] | draft []
+plamo-3-translate-0.8b took 0.0 s
+plamo-3-translate-2b | 512 | 1160 | today | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 264.52), ("CPU", 54.53), ("CPU", 54.53)] | draft []
+plamo-3-translate-2b | 512 | 1160 | change | -1 of 24 layers, 0 moved | context 32768 | target [("MTL0", 114.52), ("CPU", 54.53), ("CPU", 54.53)] | draft []
+plamo-3-translate-2b took 0.0 s
+plamo-3-translate-8b | 512 | 1160 | today | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 276.52), ("CPU", 66.53), ("CPU", 66.53)] | draft []
+plamo-3-translate-8b | 512 | 1160 | change | -1 of 32 layers, 0 moved | context 32768 | target [("MTL0", 162.52), ("CPU", 66.53), ("CPU", 66.53)] | draft []
+plamo-3-translate-8b took 0.0 s
+plamo-3-translate-31b | 512 | 1160 | today | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 284.52), ("CPU", 74.53), ("CPU", 74.53)] | draft []
+plamo-3-translate-31b | 512 | 1160 | change | -1 of 64 layers, 0 moved | context 32768 | target [("MTL0", 224.52), ("CPU", 74.53), ("CPU", 74.53)] | draft []
+plamo-3-translate-31b took 0.1 s
+sakura-14b-v2.0-beta1 | 512 | 1160 | today | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 368.77), ("CPU", 72.02), ("CPU", 72.02)] | draft []
+sakura-14b-v2.0-beta1 | 512 | 1160 | change | -1 of 40 layers, 0 moved | context 32768 | target [("MTL0", 174.01), ("CPU", 72.02), ("CPU", 72.02)] | draft []
+sakura-14b-v2.0-beta1 took 0.1 s
+paddleocr-vl-1.8-manga | 512 | 1160 | today | -1 of 18 layers, 0 moved | context 4096 | target [("MTL0", 214.02), ("CPU", 12.03), ("CPU", 12.03)] | draft []
+paddleocr-vl-1.8-manga | 512 | 1160 | change | -1 of 18 layers, 0 moved | context 4096 | target [("MTL0", 28.34), ("CPU", 12.02), ("CPU", 12.02)] | draft []
+paddleocr-vl-1.8-manga took 0.0 s
+SHORT Apple M2 Max, 25558 MiB free
+u512 o1160: 607.5 > 117.8 = gemma4-e2b-it gemma4-e2b-uncensored
+u2048 o1160: 2442.1 > 452.6 = gemma4-e2b-it gemma4-e2b-uncensored
+u512 o1160: 619.0 > 148.5 = gemma4-e4b-it gemma4-e4b-uncensored
+u2048 o1160: 2488.1 > 654.7 = gemma4-e4b-it gemma4-e4b-uncensored
+u512 o1160: 575.5 > 153.5 = gemma4-12b-it gemma4-12b-uncensored
+u2048 o1160: 2308.1 > 620.1 = gemma4-12b-it gemma4-12b-uncensored
+u512 o1160: 567.5 > 186.2 = gemma4-26b-a4b-it gemma4-26b-a4b-uncensored
+u2048 o1160: 2276.1 > 750.7 = gemma4-26b-a4b-it gemma4-26b-a4b-uncensored
+u512 o1160: 587.5 > 237.9 = gemma4-31b-it gemma4-31b-uncensored
+u2048 o1160: 2356.1 > 812.1 = gemma4-31b-it gemma4-31b-uncensored
+u512 o1160: 525.0 > 69.0 = qwen3.5-0.8b
+u512 o1160: 533.0 > 84.0 = qwen3.5-2b qwen3.5-2b-uncensored
+u512 o1160: 537.0 > 111.0 = qwen3.5-4b qwen3.5-4b-uncensored
+u512 o1160: 549.0 > 136.0 = qwen3.5-9b qwen3.5-9b-uncensored
+u512 o1160: 557.0 > 174.0 = qwen3.5-27b qwen3.6-27b qwen3.6-27b-uncensored
+u512 o1160: 533.0 > 140.1 = qwen3.5-35b-a3b qwen3.6-35b-a3b qwen3.6-35b-a3b-uncensored
+u512 o1160: 557.0+140.0 > 174.0+140.0 = qwen3.8-27b qwen3.8-27b-uncensored
+u512 o1160: 528.8+261.0 L42/40m3 c4096 > 135.8+261.0 L42/40m2 c4096 = qwen4-35b-a3b
+u512 o1160: 481.1 > 203.5 = muse-glimmer-1.5-30b muse-glimmer-1.5-30b-uncensored
+u512 o1160: 4949.7 > 4949.7 = inkling-2-mini
+u512 o1160: 516.8+137.5 > 144.4+137.5 = qwen4-35b-a3b-uncensored
+u512 o1160: 533.0+64.4 > 92.2+64.4 = index-translate-2b
+u512 o1160: 549.0+97.2 > 136.0+97.2 = index-translate-9b
+u512 o1160: 533.0+112.0 > 140.1+112.0 = index-translate-35b-a3b-preview
+u512 o1160: 284.0 > 84.0 = hy-mt3-1.8b
+u512 o1160: 314.3 > 148.0 = hy-mt3-7b
+u512 o1160: 284.0 > 117.6 = hy-mt3-30b-a3b
+u512 o1160: 256.5 > 82.5 = plamo-3-translate-0.8b
+u512 o1160: 264.5 > 114.5 = plamo-3-translate-2b
+u512 o1160: 276.5 > 162.5 = plamo-3-translate-8b
+u512 o1160: 284.5 > 224.5 = plamo-3-translate-31b
+u512 o1160: 368.8 > 174.0 = sakura-14b-v2.0-beta1
+u512 o1160: 214.0 c4096 > 28.3 c4096 = paddleocr-vl-1.8-manga
+took 7 s
+test local::engine::load::dry_run::dry_run ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 54 filtered out; finished in 6.74s
+

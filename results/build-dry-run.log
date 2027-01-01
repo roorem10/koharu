@@ -1,0 +1,9 @@
+   Compiling koharu-bindgen v0.128.0 (<test folder>/src/dry-run/crates/koharu-bindgen)
+   Compiling koharu-config v0.128.0 (<test folder>/src/dry-run/crates/koharu-config)
+   Compiling koharu-llama-sys v0.128.0 (<test folder>/src/dry-run/crates/koharu-llama-sys)
+   Compiling koharu-diffusion-sys v0.128.0 (<test folder>/src/dry-run/crates/koharu-diffusion-sys)
+   Compiling koharu-torch-sys v0.128.0 (<test folder>/src/dry-run/crates/koharu-torch-sys)
+   Compiling koharu-llama v0.128.0 (<test folder>/src/dry-run/crates/koharu-llama)
+   Compiling koharu-runtime v0.128.0 (<test folder>/src/dry-run/crates/koharu-runtime)
+   Compiling koharu-llm v0.128.0 (<test folder>/src/dry-run/crates/koharu-llm)
+    Finished `release` profile [optimized + debuginfo] target(s) in 28.93s

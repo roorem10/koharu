@@ -1,0 +1,73 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "q8r-1-B",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "qwen-image",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "q8r-2-A",
+   "program": "run-after",
+   "args": [
+    "--inpainter",
+    "qwen-image",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "q8r-3-A",
+   "program": "run-after",
+   "args": [
+    "--inpainter",
+    "qwen-image",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  },
+  {
+   "name": "q8r-4-B",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "qwen-image",
+    "<test folder>/runs/sets/set8"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  }
+ ],
+ "prime": [
+  "<test folder>/home/Library/Caches/koharu/store/huggingface/models/unsloth--Qwen-Image-2.1-Turbo-GGUF/snapshots/bd53e520a64472adaff780da0b2f2d7eb1605e30/qwen-image-2.1-turbo-Q4_K_M.gguf",
+  "<test folder>/home/Library/Caches/koharu/store/huggingface/models/Qwen--Qwen3-VL-8B-Instruct-GGUF/snapshots/f982a07559d4a2f6c8744d840bf6fccab30eea96/Qwen3VL-8B-Instruct-Q4_K_M.gguf",
+  "<test folder>/home/Library/Caches/koharu/store/huggingface/models/Qwen--Qwen3-VL-8B-Instruct-GGUF/snapshots/f982a07559d4a2f6c8744d840bf6fccab30eea96/mmproj-Qwen3VL-8B-Instruct-F16.gguf",
+  "<test folder>/home/Library/Caches/koharu/store/huggingface/models/Comfy-Org--Qwen-Image-2.1/snapshots/aacf31a6d48e707f352ecba714cee0680da3479b/vae/qwen_image_2.1_vae_bf16.safetensors",
+  "<test folder>/home/Library/Caches/koharu/store/huggingface/models/IndexTeam--Index-Translate-9B-GGUF/snapshots/645939fbab839a656f1bc39975a872bc8ad749f8/Index-Translate-9B.Q4_K_M.gguf"
+ ]
+}

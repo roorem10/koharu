@@ -1,0 +1,118 @@
+{
+ "gap": 20,
+ "stop_on_failure": true,
+ "runs": [
+  {
+   "name": "p3r-1-B",
+   "program": "run-before",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3r-2-A",
+   "program": "run-after",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3r-3-A",
+   "program": "run-after",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3r-4-B",
+   "program": "run-before",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3r-5-B",
+   "program": "run-before",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3r-6-A",
+   "program": "run-after",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3r-7-A",
+   "program": "run-after",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "p3r-8-B",
+   "program": "run-before",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "gap": 30,
+ "stop_on_failure": true,
+ "runs": [
+  {
+   "name": "f2w-1-B",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  }
+ ]
+}

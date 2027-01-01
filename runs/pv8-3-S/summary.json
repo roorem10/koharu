@@ -1,0 +1,296 @@
+{
+ "run": "pv8-3-S",
+ "env": {
+  "KOHARU_SEED": "1"
+ },
+ "program": "run-full-beside",
+ "args": [
+  "--stages",
+  "detect,recognize,inpaint",
+  "<test folder>/images/Koharu Test Images"
+ ],
+ "exit": 0,
+ "process_seconds": 150.04,
+ "final": {
+  "cpu_seconds": 47.27,
+  "system_cpu_seconds": 15.97,
+  "performance_core_share": 0.918,
+  "cycles_per_cpu_second": 3076353907,
+  "instructions": 404132607962,
+  "runnable_seconds": 53.02,
+  "lifetime_peak_footprint_mib": 6628,
+  "pageins": 0
+ },
+ "nice_priority": "0  31",
+ "disturbed": false,
+ "machine_before": {
+  "time": "2026-12-30 18:41:10 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 1.94 2.66 2.54 }",
+  "swap_used_mib": 1180,
+  "swapouts_total": 2250647,
+  "swapins_total": 1546313,
+  "free_mib": 10817,
+  "gpu": "\"Alloc system memory\"=1163804672 \"recoveryCount\"=1 \"In use system memory\"=25739264",
+  "gpu_utilization_percent": 0,
+  "screen_saver_running": false
+ },
+ "machine_after": {
+  "time": "2026-12-30 18:43:40 -0600",
+  "power": "Now drawing from 'AC Power'",
+  "powermode": "powermode            2",
+  "thermal_pressure_level": 0,
+  "memory_pressure_level": 1,
+  "recommended_cores": 4095,
+  "load": "{ 0.84 1.93 2.26 }",
+  "swap_used_mib": 1172,
+  "swapouts_total": 2250647,
+  "swapins_total": 1546962,
+  "free_mib": 10067,
+  "gpu": "\"Alloc system memory\"=1152286720 \"recoveryCount\"=1 \"In use system memory\"=11534336",
+  "gpu_utilization_percent": 0,
+  "screen_saver_running": false
+ },
+ "log": {
+  "pipeline_start": 0.14298275,
+  "pipeline_end": 143.586136583,
+  "pipeline_seconds": 143.443,
+  "last_stamp": 143.586136583,
+  "gpu_calls": 298,
+  "gpu_calls_unclosed": 0,
+  "stages": {
+   "detect": {
+    "calls": 100,
+    "busy": 107.258,
+    "busy_no_load": 105.718,
+    "calls_no_load": 99,
+    "waited": 199.83,
+    "median_ms_no_load": 1066.29,
+    "pages": 100,
+    "wall": 143.149,
+    "first_start": 0.152,
+    "last_end": 143.301,
+    "page_seconds_sum": 109.835
+   },
+   "recognize": {
+    "calls": 99,
+    "busy": 16.634,
+    "busy_no_load": 16.204,
+    "calls_no_load": 98,
+    "waited": 62.036,
+    "median_ms_no_load": 156.55,
+    "pages": 99,
+    "wall": 140.678,
+    "first_start": 2.758,
+    "last_end": 143.436,
+    "page_seconds_sum": 16.8
+   },
+   "inpaint": {
+    "calls": 99,
+    "busy": 19.512,
+    "busy_no_load": 19.138,
+    "calls_no_load": 98,
+    "waited": 16.966,
+    "median_ms_no_load": 178.71,
+    "pages": 99,
+    "wall": 140.258,
+    "first_start": 3.328,
+    "last_end": 143.586,
+    "page_seconds_sum": 19.918
+   }
+  },
+  "gaps_between_queued_calls": {
+   "all": {
+    "n": 296,
+    "sum": 6.957,
+    "mean": 0.024,
+    "median": 0.019,
+    "p90": 0.038,
+    "max": 0.064
+   },
+   "by_stage_before": {
+    "detect": {
+     "n": 99,
+     "sum": 3.433,
+     "mean": 0.035,
+     "median": 0.034,
+     "p90": 0.045,
+     "max": 0.064
+    },
+    "recognize": {
+     "n": 99,
+     "sum": 1.675,
+     "mean": 0.017,
+     "median": 0.016,
+     "p90": 0.02,
+     "max": 0.029
+    },
+    "inpaint": {
+     "n": 98,
+     "sum": 1.849,
+     "mean": 0.019,
+     "median": 0.018,
+     "p90": 0.024,
+     "max": 0.039
+    }
+   },
+   "lower_bounds": {},
+   "unit": "ms (sum in ms)"
+  },
+  "ocr_ms": {
+   "n": 99,
+   "sum": 16433.6,
+   "mean": 165.996,
+   "median": 157.0,
+   "p90": 237.0,
+   "max": 465.0
+  },
+  "redraw_ms": {
+   "n": 254,
+   "sum": 19061.9,
+   "mean": 75.047,
+   "median": 73.2,
+   "p90": 102.0,
+   "max": 207.0
+  },
+  "redraw_sizes": 249,
+  "redraw_megapixels": 34.62,
+  "loads": [
+   [
+    "Koharu Layout HighRes",
+    0.352
+   ],
+   [
+    "Hayai OCR",
+    0.193
+   ],
+   [
+    "LaMa",
+    0.204
+   ]
+  ],
+  "replies": 0,
+  "replies_forced": 0,
+  "replies_cut_off": 0,
+  "reply_sums": {
+   "prompt_tokens": 0,
+   "reused": 0,
+   "output_tokens": 0,
+   "passes": 0,
+   "batches": 0,
+   "drafted": 0,
+   "accepted": 0,
+   "guessed": 0,
+   "kept": 0,
+   "tokenize_ms": 0,
+   "prompt_ms": 0,
+   "reply_ms": 0,
+   "draft_ms": 0,
+   "decode_ms": 0,
+   "process_ms": 0,
+   "pick_ms": 0
+  },
+  "page_sums": {
+   "read_ms": 0,
+   "fetch_ms": 0,
+   "llm_ms": 0,
+   "place_ms": 0,
+   "write_ms": 0,
+   "gap_ms": 0
+  },
+  "counts": {
+   "asking_again": 0,
+   "echo_retry": 0,
+   "context_again": 0,
+   "cache_not_emptied": 0,
+   "assert": 0,
+   "oom": 0
+  },
+  "llama": {
+   "compute_gpu_first": null,
+   "compute_gpu_last": null,
+   "compute_gpu_values": [],
+   "outputs_max": [],
+   "n_ctx": [],
+   "n_ubatch": [],
+   "contexts_made": 0,
+   "offloaded": [],
+   "free_at_load": []
+  },
+  "error_count": 0,
+  "warning_count": 0
+ },
+ "ended": {
+  "seconds": 143.4,
+  "outcome": "Done"
+ },
+ "summarize_replies": {
+  "replies": 0,
+  "prompt_tokens": 0,
+  "reused": 0,
+  "output_tokens": 0,
+  "passes": 0,
+  "batches": 0,
+  "drafted": 0,
+  "accepted": 0,
+  "guessed": 0,
+  "kept": 0,
+  "tokenize_ms": 0,
+  "prompt_ms": 0,
+  "reply_ms": 0,
+  "draft_ms": 0,
+  "decode_ms": 0,
+  "process_ms": 0,
+  "pick_ms": 0,
+  "cut_off": 0
+ },
+ "memory_mib": {
+  "samples": 286,
+  "window_seconds": 143.6,
+  "footprint_max": 6613,
+  "footprint_mean": 6089.3,
+  "footprint_median": 6426.5,
+  "footprint_mean_second_half": 6520.1,
+  "footprint_min_second_half": 6401,
+  "resident_max": 1423,
+  "resident_mean": 1220.8,
+  "footprint_peak_between_samples": 6613,
+  "graphics_max": 5529,
+  "graphics_mean": 5138.8,
+  "graphics_mean_second_half": 5445.1,
+  "graphics_min_second_half": 5401,
+  "internal_max": 1163,
+  "internal_mean": 961.6,
+  "internal_mean_second_half": 1087.4,
+  "compressed_max": 0,
+  "swapouts_during": 0,
+  "pressure_max": 1,
+  "thermal_max": 0,
+  "thermal_seconds_1_or_more": 0.0,
+  "thermal_seconds_2_or_more": 0.0,
+  "free_min": 1784,
+  "pageins": 0,
+  "swap_first": 1180,
+  "swap_last": 1172,
+  "swap_max": 1180,
+  "footprint_last_inside": 6585,
+  "footprint_min_after": 2531,
+  "footprint_first_after": 2827,
+  "graphics_last_inside": 5436,
+  "graphics_first_after": 1500
+ },
+ "files": {
+  "png": 400,
+  "texts": true
+ },
+ "texts": {
+  "pages": 100,
+  "pages_with_text": 99,
+  "lines": 1119,
+  "untranslated": 1119
+ }
+}

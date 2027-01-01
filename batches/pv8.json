@@ -1,0 +1,102 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "pv8-1-F",
+   "program": "run-full-main",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pv8-2-G",
+   "program": "run-full-both",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pv8-3-S",
+   "program": "run-full-beside",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pv8-4-W",
+   "program": "run-full-idle",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pv8-5-W",
+   "program": "run-full-idle",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pv8-6-S",
+   "program": "run-full-beside",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pv8-7-G",
+   "program": "run-full-both",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  },
+  {
+   "name": "pv8-8-F",
+   "program": "run-full-main",
+   "args": [
+    "--stages",
+    "detect,recognize,inpaint",
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "r20-1-M",
+   "program": "run-main",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20-2-B0",
+   "program": "run-before",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20-3-Q0",
+   "program": "run-after-q",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20-4-A0",
+   "program": "run-after",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20-5-A0",
+   "program": "run-after",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20-6-Q0",
+   "program": "run-after-q",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20-7-B0",
+   "program": "run-before",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  },
+  {
+   "name": "r20-8-M",
+   "program": "run-main",
+   "args": [
+    "<test folder>/runs/sets/set20"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0"
+   }
+  }
+ ]
+}

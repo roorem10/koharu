@@ -1,0 +1,23 @@
+{
+ "gap": 20,
+ "stop_on_failure": false,
+ "runs": [
+  {
+   "name": "gf2w-1-B0",
+   "program": "run-before",
+   "args": [
+    "--inpainter",
+    "flux3-klein",
+    "--translator",
+    "koharu/gemma4-26b-a4b-uncensored",
+    "<test folder>/runs/sets/first2"
+   ],
+   "env": {
+    "KOHARU_SEED": "1",
+    "KOHARU_FORCED": "0",
+    "KOHARU_OUTPUTS": "0",
+    "RUST_LOG": "info,stable-diffusion.cpp=debug"
+   }
+  }
+ ]
+}

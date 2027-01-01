@@ -1,0 +1,68 @@
+{
+ "prefix": "f8r",
+ "left_out": [],
+ "rows": [
+  {
+   "cell": "B0",
+   "label": "today's code",
+   "runs": [
+    "f8r-1-B",
+    "f8r-4-B"
+   ],
+   "seconds": [
+    666.5,
+    664.1
+   ],
+   "seconds_mean": 665.3,
+   "peak_mib": 6870,
+   "peaks_mib": [
+    6870,
+    6851
+   ],
+   "average_mib": 6116,
+   "averages_mib": [
+    6119,
+    6114
+   ],
+   "pictures_identical": 32,
+   "pictures": 32,
+   "text_identical": true,
+   "lines": 87,
+   "exits": [
+    -6,
+    -6
+   ]
+  },
+  {
+   "cell": "A0",
+   "label": "idle memory change alone",
+   "runs": [
+    "f8r-2-A",
+    "f8r-3-A"
+   ],
+   "seconds": [
+    664.7,
+    663.6
+   ],
+   "seconds_mean": 664.2,
+   "peak_mib": 6783,
+   "peaks_mib": [
+    6321,
+    6783
+   ],
+   "average_mib": 3467,
+   "averages_mib": [
+    3461,
+    3473
+   ],
+   "pictures_identical": 32,
+   "pictures": 32,
+   "text_identical": true,
+   "lines": 87,
+   "exits": [
+    -6,
+    -6
+   ]
+  }
+ ]
+}

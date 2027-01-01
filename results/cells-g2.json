@@ -1,0 +1,37 @@
+{
+ "prefix": "g2",
+ "left_out": [],
+ "rows": [
+  {
+   "cell": "B0",
+   "label": "today's code",
+   "runs": [
+    "g2w-1-B0",
+    "g2x-1-B0"
+   ],
+   "seconds": [
+    342.2,
+    19.7
+   ],
+   "seconds_mean": 181.0,
+   "peak_mib": 3450,
+   "peaks_mib": [
+    3448,
+    3450
+   ],
+   "average_mib": 1651,
+   "averages_mib": [
+    1427,
+    1876
+   ],
+   "pictures_identical": 0,
+   "pictures": 0,
+   "text_identical": true,
+   "lines": 22,
+   "exits": [
+    -6,
+    0
+   ]
+  }
+ ]
+}

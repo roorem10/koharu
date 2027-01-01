@@ -1,0 +1,21 @@
+{
+ "gap": 30,
+ "stop_on_failure": false,
+ "runs": [],
+ "prime": [
+  "<test folder>/home/Library/Caches/koharu/store/huggingface/models/IndexTeam--Index-Translate-9B-GGUF/snapshots/645939fbab839a656f1bc39975a872bc8ad749f8/Index-Translate-9B.Q4_K_M.gguf"
+ ],
+ "dropped_runs": [
+  {
+   "name": "ff4-1-V",
+   "program": "run-full-before-other",
+   "args": [
+    "<test folder>/images/Koharu Test Images"
+   ],
+   "env": {
+    "KOHARU_SEED": "1"
+   }
+  }
+ ],
+ "note": "The full run of d6a60e3 was dropped at 9:20 PM in favour of more tight-case runs, after a tight-case run of 'before use' stopped out of graphics memory."
+}

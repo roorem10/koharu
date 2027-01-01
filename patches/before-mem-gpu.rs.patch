@@ -1,0 +1,16 @@
+# on top of commit facfaff8f8511c6770bb4337d3a7ea9967f509ba
+diff --git a/crates/koharu-pipeline/src/gpu.rs b/crates/koharu-pipeline/src/gpu.rs
+index 4623a2b6..9e03b2d7 100644
+--- a/crates/koharu-pipeline/src/gpu.rs
++++ b/crates/koharu-pipeline/src/gpu.rs
+@@ -181,7 +181,9 @@ impl Models {
+         let Some(device) = self.device else {
+             return;
+         };
+-        if (!*LOGGED && TRIM.is_none()) || Cuda::device_count() == 0 {
++        // Local measurement patch for the Mac: libtorch's accelerator is MPS
++        // there, so the CUDA device count is 0 and nothing was logged.
++        if !*LOGGED && TRIM.is_none() {
+             return;
+         }
+         let held = |what: &str| {

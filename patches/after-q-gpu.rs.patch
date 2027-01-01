@@ -1,0 +1,24 @@
+# on top of commit 639cd39439dfa0bfe1ea3037099bf87695b09df7
+diff --git a/crates/koharu-pipeline/src/gpu.rs b/crates/koharu-pipeline/src/gpu.rs
+index d6508b7f..4a2aeecb 100644
+--- a/crates/koharu-pipeline/src/gpu.rs
++++ b/crates/koharu-pipeline/src/gpu.rs
+@@ -86,7 +86,17 @@ impl Gpu {
+                         // sizes, and the device counts it as used
+                         // (koharu-rs/koharu#1484): a language model decoding
+                         // beside was fitted to the memory free without it.
+-                        models.empty_cache();
++                        //
++                        // LOCAL EXPERIMENT ON THE MAC, NEVER PUSHED: the cache
++                        // is emptied only when no call is waiting, so calls
++                        // that follow one another reuse it.
++                        for (turn, work) in receiver.try_iter() {
++                            queue.push(Call { turn, sent, work });
++                            sent += 1;
++                        }
++                        if queue.is_empty() {
++                            models.empty_cache();
++                        }
+                     }
+                 }
+             })
